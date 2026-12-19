@@ -82,56 +82,25 @@
   transform: scale(1.04);
 }
 
-.rcard__offer {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 9px;
-  background: #fff;
-  border: 1px solid var(--line-amber);
-  border-radius: var(--r);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--amber);
-  box-shadow: var(--shadow-sm);
-}
 
 .rcard__body {
   padding: 22px 22px 24px;
 }
 
-.rcard__row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.rcard__row h3 {
+.rcard__title {
   font-size: 1.15rem;
 }
 
-.rcard__rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.78rem;
-  color: var(--gold);
-}
-
-.rcard__cuisine {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.rcard__tagline {
   margin-top: 8px;
-  font-size: 0.72rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
   color: var(--bone-3);
 }
+
+
+
+
 
 .rcard__cta {
   display: inline-flex;

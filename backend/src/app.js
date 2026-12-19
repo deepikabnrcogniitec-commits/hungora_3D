@@ -141,6 +141,7 @@ app.use('/api/commissions', commissionRoutes);
 app.use('/api/settlements', settlementRoutes);
 app.use('/api/bill-payments', require('./routes/billPayment.routes'));
 app.use('/api/settings', require('./routes/settings.routes'));
+app.use('/api/partner-applications', require('./routes/partnerApplication.routes'));
 
 // ─── Error Handling ───────────────────────────────────────────────────────────
 app.use(notFound);

@@ -228,11 +228,9 @@
   justify-content: space-between;
 }
 
-.scr__brand {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
+.scr__brand-img {
+  height: 14px;
+  width: auto;
 }
 
 .scr__loc {

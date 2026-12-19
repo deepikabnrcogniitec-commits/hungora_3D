@@ -84,6 +84,8 @@
 .partner .partner__cta {
   background: var(--mark-gold);
   color: var(--bone);
+  border: none;
+  cursor: pointer;
   box-shadow: 0 12px 26px -12px rgba(249, 169, 27, 0.55);
 }
 

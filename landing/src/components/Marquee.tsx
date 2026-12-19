@@ -1,16 +1,18 @@
 import './Marquee.css'
 
 const items = [
-  'Ember & Oak',
-  'Basilico',
-  'Umami House',
-  'Spice Route',
-  'Coastal Table',
-  'The Green Fork',
-  'Saffron Room',
-  'Copper Pot',
-  'Nolita',
-  'Bay Leaf',
+  'T. Nagar',
+  'Anna Nagar',
+  'Adyar',
+  'Velachery',
+  'Nungambakkam',
+  'Mylapore',
+  'OMR',
+  'ECR',
+  'Guindy',
+  'Porur',
+  'Besant Nagar',
+  'Alwarpet',
 ]
 
 export default function Marquee() {

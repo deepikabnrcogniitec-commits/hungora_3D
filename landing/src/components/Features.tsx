@@ -52,7 +52,7 @@ export default function Features() {
   return (
     <section id="features" className="section band features">
       <div className="display-head">
-        <span className="display-tag">Features</span>
+        <span className="display-tag">Platform Features</span>
         <h2 className="display-title">
           Everything a table needs,
           <span className="display-title-accent">built in.</span>

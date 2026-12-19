@@ -8,8 +8,8 @@ const logo = '/loggggooo.png'
 const links = [
   { label: 'About us', href: '#about' },
   { label: 'How it works', href: '/how-it-works' },
-  { label: 'Partner with us', href: '/partner' },
-  { label: 'Features', href: '/features' },
+  { label: 'Grow with Hungora', href: '/grow-with-hungora' },
+  { label: 'Platform Features', href: '/platform-features' },
   { label: 'Contact', href: '/contact' },
 ]
 

@@ -80,12 +80,14 @@
 }
 
 html {
+  background: var(--bone); /* navy behind the page, so no light edge shows at the window frame or on overscroll */
   scroll-behavior: smooth;
   scroll-padding-top: 90px; /* keep anchored sections clear of the fixed navbar */
   -webkit-text-size-adjust: 100%;
 }
 
 body {
+  overflow-x: clip; /* full-width (100vw) bands must not add a sideways scroll strip */
   background: var(--ink);
   color: var(--bone);
   font-family: var(--font-body);
@@ -372,9 +374,16 @@ h4 {
 
 .panel {
   position: relative;
-  background: var(--ink-1);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
+  background: #fff;
+  border: 1px solid rgba(12, 47, 78, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px -8px rgba(12, 47, 78, 0.08);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s var(--ease);
+}
+
+.panel:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -12px rgba(12, 47, 78, 0.14);
 }
 
 .panel--raised {

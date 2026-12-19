@@ -272,14 +272,37 @@ function Lifecycle() {
 
 /* ---------------------------------------------------------------- transparent earnings */
 
-const chain = [
-  { label: 'Food bill (gross)', value: '₹1,000', kind: 'base' },
-  { label: 'Offer funded by you (20%)', value: '− ₹200', kind: 'minus' },
-  { label: 'Offer funded by Hungora (10%)', value: 'Not deducted', kind: 'note' },
-  { label: 'Commission base', value: '₹800', kind: 'base' },
-  { label: 'Commission @ 10%', value: '− ₹80', kind: 'minus' },
-  { label: 'You receive', value: '₹720', kind: 'total' },
+const commissionPoints = [
+  {
+    icon: IconScale,
+    title: 'Lower Commission',
+    body: 'HUNGORA offers a significantly lower commission rate compared to competing platforms.',
+  },
+  {
+    icon: IconReceipt,
+    title: 'Fair Commission Calculation',
+    body: 'Commission is charged only on the eligible transaction value after deducting restaurant-funded discounts.',
+  },
+  {
+    icon: IconShield,
+    title: 'HUNGORA-Funded Offers',
+    body: "Promotional offers funded by HUNGORA or its banking partners are fully absorbed by HUNGORA and never reduce the restaurant's earnings.",
+  },
+  {
+    icon: IconEye,
+    title: 'Complete Transparency',
+    body: 'Every transaction invoice provides a clear, itemised breakdown of the food value, discounts, commission and final settlement amount.',
+  },
 ]
+
+/** Illustrative figures for the sample invoice only. They are not rates or business calculations. */
+const invoiceLines = [
+  { label: 'Food value', note: 'Menu price of items ordered', value: '₹1,000.00', kind: 'base' },
+  { label: 'Restaurant-funded discount', note: 'Offer run by your restaurant', value: '− ₹200.00', kind: 'minus' },
+  { label: 'HUNGORA-funded offer', note: 'Absorbed by HUNGORA, not deducted from you', value: '₹100.00', kind: 'absorbed' },
+  { label: 'Eligible transaction value', note: 'Commission is charged on this', value: '₹800.00', kind: 'eligible' },
+  { label: 'HUNGORA commission', note: 'On eligible value only', value: '− ₹80.00', kind: 'minus' },
+] as const
 
 const payoutSteps = ['Pending', 'Processing', 'Generated', 'Paid']
 
@@ -291,10 +314,19 @@ function Earnings() {
       <div className="biz-earn__copy" ref={copyRef}>
         <span className="eyebrow">Beyond reservations</span>
         <h2>Know exactly what you earn, on every bill.</h2>
-        <p>
-          Commission is charged only on the amount after the discounts you fund. Offers paid for by Hungora or a bank
-          partner never reduce your share. Every invoice shows the full breakup.
-        </p>
+        <ul className="biz-earn__points">
+          {commissionPoints.map(({ icon: Icon, title, body }) => (
+            <li key={title}>
+              <span className="biz-earn__point-icon">
+                <Icon size={18} />
+              </span>
+              <div>
+                <strong>{title}</strong>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
         <div className="biz-earn__payout">
           <span className="mono biz-earn__payout-label">Settlement cycle</span>
           <ol>
@@ -311,19 +343,58 @@ function Earnings() {
         </div>
       </div>
 
-      <div className="biz-earn__card panel--raised ticks" ref={cardRef}>
-        <span className="mono biz-earn__card-title">
-          <IconWallet size={15} /> Example invoice
-        </span>
-        <ul>
-          {chain.map((c) => (
-            <li key={c.label} className={`biz-earn__row biz-earn__row--${c.kind}`}>
-              <span>{c.label}</span>
-              <span className="mono">{c.value}</span>
+      <div className="biz-invoice" ref={cardRef} aria-label="Sample restaurant settlement invoice with illustrative values">
+        <div className="biz-invoice__head">
+          <div className="biz-invoice__brand">
+            <img src="/loggggooo.png" alt="" width={44} height={44} />
+            <div>
+              <strong>HUNGORA</strong>
+              <span className="mono">Restaurant settlement invoice</span>
+            </div>
+          </div>
+          <span className="biz-invoice__status mono">
+            <IconCheck size={12} /> Settled
+          </span>
+        </div>
+
+        <dl className="biz-invoice__meta">
+          <div>
+            <dt className="mono">Invoice no.</dt>
+            <dd>HG-INV-000418</dd>
+          </div>
+          <div>
+            <dt className="mono">Restaurant</dt>
+            <dd>Your Restaurant, Chennai</dd>
+          </div>
+          <div>
+            <dt className="mono">Booking</dt>
+            <dd>Dine-in · Table for 4</dd>
+          </div>
+        </dl>
+
+        <ul className="biz-invoice__lines">
+          {invoiceLines.map((l) => (
+            <li key={l.label} className={`biz-invoice__line biz-invoice__line--${l.kind}`}>
+              <span>
+                {l.label}
+                <small>{l.note}</small>
+              </span>
+              <span className="mono">{l.value}</span>
             </li>
           ))}
         </ul>
-        <p className="biz-earn__foot mono">Guest pays ₹700 + GST · Hungora absorbs its ₹100 offer</p>
+
+        <div className="biz-invoice__total">
+          <span>
+            Final settlement
+            <small className="mono">Paid to your bank account</small>
+          </span>
+          <strong className="mono">₹720.00</strong>
+        </div>
+
+        <p className="biz-invoice__foot mono">
+          <IconWallet size={13} /> Sample invoice · illustrative values only
+        </p>
       </div>
     </section>
   )
@@ -432,25 +503,70 @@ function Faq() {
 
 /* ---------------------------------------------------------------- demo form */
 
+const DEMO_ENDPOINT = '/api/partner-applications/demo'
+
+type DemoStatus = 'idle' | 'sending' | 'done' | 'error'
+
 function Demo() {
   const cardRef = useRevealSelf<HTMLDivElement>()
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<DemoStatus>('idle')
+  const [message, setMessage] = useState('')
 
-  // No lead endpoint on the backend yet, so the form opens a pre-filled email to the team.
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  // Sends the request to the backend, where it is stored with the partner applications. If the server cannot be
+  // reached, it falls back to the pre-filled email the form used before, so no request is lost.
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const d = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    const d = new FormData(form)
     const get = (k: string) => String(d.get(k) ?? '').trim()
-    const body = [
-      `Name: ${get('name')}`,
-      `Restaurant: ${get('restaurant')}`,
-      `City: ${get('city')}`,
-      `Phone: ${get('phone')}`,
-      `Outlets: ${get('outlets')}`,
-    ].join('\n')
-    const subject = `Demo request — ${get('restaurant') || 'Hungora for Business'}`
-    window.location.href = `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    const payload = {
+      name: get('name'),
+      restaurant: get('restaurant'),
+      city: get('city'),
+      phone: get('phone'),
+      outlets: get('outlets'),
+      notes: get('notes'),
+    }
+
+    setStatus('sending')
+    setMessage('')
+    try {
+      const res = await fetch(DEMO_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok) {
+        form.reset()
+        setStatus('done')
+        setMessage(data?.message || 'Thanks! Our team will call you to schedule your demo.')
+        return
+      }
+      if (res.status === 422 || res.status === 400 || res.status === 429) {
+        setStatus('error')
+        setMessage(
+          res.status === 429
+            ? 'Too many requests from this connection. Please try again later.'
+            : data?.message || 'Please check your details and try again.',
+        )
+        return
+      }
+      throw new Error(`HTTP ${res.status}`)
+    } catch {
+      const body = [
+        `Name: ${payload.name}`,
+        `Restaurant: ${payload.restaurant}`,
+        `City: ${payload.city}`,
+        `Phone: ${payload.phone}`,
+        `Outlets: ${payload.outlets}`,
+        `Notes: ${payload.notes}`,
+      ].join('\n')
+      const subject = `Demo request — ${payload.restaurant || 'Hungora for Business'}`
+      window.location.href = `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      setStatus('error')
+      setMessage('We could not reach our server, so we opened a pre-filled email to our team instead.')
+    }
   }
 
   return (
@@ -473,7 +589,11 @@ function Demo() {
           </p>
         </div>
 
-        <form className="biz-demo__form" onSubmit={onSubmit}>
+        <form
+          className="biz-demo__form"
+          onSubmit={onSubmit}
+          onInput={() => status !== 'sending' && status !== 'idle' && setStatus('idle')}
+        >
           <label>
             <span className="mono">Your name</span>
             <input name="name" required autoComplete="name" />
@@ -500,10 +620,23 @@ function Demo() {
             <span className="mono">Phone</span>
             <input name="phone" type="tel" required autoComplete="tel" pattern="[0-9+\s\-]{8,15}" />
           </label>
-          <button type="submit" className="btn btn-primary biz-demo__submit">
-            {sent ? (
+          <label>
+            <span className="mono">
+              Tell us about your requirements. <em>(optional)</em>
+            </span>
+            <textarea
+              name="notes"
+              rows={4}
+              maxLength={2000}
+              placeholder="Share your questions, restaurant details or requirements with us."
+            />
+          </label>
+          <button type="submit" className="btn btn-primary biz-demo__submit" disabled={status === 'sending'}>
+            {status === 'sending' ? (
+              <>Sending…</>
+            ) : status === 'done' ? (
               <>
-                <IconCheck size={16} /> Opening your email…
+                <IconCheck size={16} /> Request received
               </>
             ) : (
               <>
@@ -511,6 +644,11 @@ function Demo() {
               </>
             )}
           </button>
+          {message && (
+            <p className={`biz-demo__status biz-demo__status--${status}`} role="status">
+              {message}
+            </p>
+          )}
         </form>
       </div>
     </section>

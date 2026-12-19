@@ -1,9 +1,8 @@
+import { useEffect, useState } from 'react'
 import { useRevealSelf, useStaggerReveal } from '../hooks/useReveal'
+import PartnerForm from './PartnerForm'
 import { IconArrowRight, IconCalendar, IconFork, IconReceipt, IconStar, IconTag, IconUsers } from './Icons'
 import './PartnerWithUs.css'
-
-/** Where "Become a partner" sends people — swap for the real sign-up form or mailto: link. */
-const PARTNER_HREF = '/contact'
 
 const cafe = 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=74&auto=format&fit=crop'
 
@@ -25,12 +24,18 @@ const tools = [
 export default function PartnerWithUs() {
   const cardRef = useRevealSelf<HTMLDivElement>()
   const toolsRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.07 })
+  const [formOpen, setFormOpen] = useState(false)
+
+  // /grow-with-hungora#apply opens the form straight away, so other pages and emails can link to it.
+  useEffect(() => {
+    if (window.location.hash === '#apply') setFormOpen(true)
+  }, [])
 
   return (
     <section id="partner" className="section band partner">
       <div className="partner__card" ref={cardRef}>
         <div className="partner__copy">
-          <span className="eyebrow partner__eyebrow">Partner with us</span>
+          <span className="eyebrow partner__eyebrow">Grow With HUNGORA</span>
           <h2>
             More guests at your tables. <span>Full control of your restaurant.</span>
           </h2>
@@ -51,9 +56,9 @@ export default function PartnerWithUs() {
             ))}
           </ol>
 
-          <a href={PARTNER_HREF} className="btn btn-primary partner__cta">
+          <button type="button" className="btn btn-primary partner__cta" onClick={() => setFormOpen(true)}>
             Become a partner <IconArrowRight size={16} />
-          </a>
+          </button>
         </div>
 
         <div className="partner__media">
@@ -82,6 +87,8 @@ export default function PartnerWithUs() {
           </div>
         ))}
       </div>
+
+      <PartnerForm open={formOpen} onClose={() => setFormOpen(false)} />
     </section>
   )
 }

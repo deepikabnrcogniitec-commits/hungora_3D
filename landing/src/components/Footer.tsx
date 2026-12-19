@@ -4,31 +4,37 @@ import './Footer.css'
 
 const logo = '/loggggooo.png'
 
-const columns = [
+type FooterLink = { label: string; href?: string; external?: boolean }
+
+const columns: { title: string; links: FooterLink[] }[] = [
   {
-    title: 'Company',
+    title: 'Explore HUNGORA',
     links: [
       { label: 'About us', href: '#about' },
-      { label: 'Contact', href: '/contact' },
       { label: 'How it works', href: '/how-it-works' },
-      { label: 'Features', href: '/features' },
+      { label: 'Grow With HUNGORA', href: '/grow-with-hungora' },
+      { label: 'Platform Features', href: '/platform-features' },
+      { label: 'FAQs', href: '#faq' },
+      { label: 'Connect', href: '/contact' },
     ],
   },
   {
-    title: 'Partners',
+    title: 'For Restaurants',
     links: [
-      { label: 'Partner with us', href: '/partner' },
-      { label: 'Hungora for Business', href: '/business' },
-      { label: 'Owner dashboard', href: '/owner/' },
-      { label: 'Help & support', href: '#' },
+      { label: 'Grow With HUNGORA', href: '/grow-with-hungora' },
+      { label: 'Restaurant Partnership Model', href: '/business' },
+      { label: 'Owner dashboard', href: 'http://localhost:3001', external: true },
+      { label: 'Help Centre', href: '/contact' },
     ],
   },
   {
-    title: 'Legal',
+    title: 'Legal and Policies',
     links: [
-      { label: 'Terms of service', href: '/legal/terms-and-conditions.pdf', external: true },
-      { label: 'Privacy policy', href: '/legal/privacy-policy.pdf', external: true },
-      { label: 'Cookie policy', href: '/legal/cookie-policy.pdf', external: true },
+      { label: 'Terms of Service', href: '/legal/terms-and-conditions.pdf', external: true },
+      { label: 'Privacy Policy', href: '/legal/privacy-policy.pdf', external: true },
+      { label: 'Cookie Policy', href: '/legal/cookie-policy.pdf', external: true },
+      // no Content Guidelines document is published yet: shown as text until one exists
+      { label: 'Content Guidelines' },
     ],
   },
 ]
@@ -46,14 +52,32 @@ const pdfLink = { target: '_blank', rel: 'noopener noreferrer' }
 export default function Footer({ onHome = true }: { onHome?: boolean }) {
   return (
     <footer id="contact" className="footer">
-      <div className="footer__cta section">
+      {/* Download CTA */}
+      <div className="footer__download section">
         <h2>
-          Ready to skip the wait? <span className="accent">Download Hungora.</span>
+          Ready to skip the wait? <span className="accent-gold">Download Hungora.</span>
         </h2>
         <a href="#download" className="btn btn-primary">
           Get the app <IconArrowRight size={16} />
         </a>
       </div>
+
+      {/* For Restaurants CTA - only on business pages */}
+      {!onHome && (
+        <div className="footer__cta section">
+          <span className="footer__cta-eyebrow mono">For Restaurants</span>
+          <h2>
+            Grow Your Restaurant <span className="accent">With HUNGORA</span>
+          </h2>
+          <p className="footer__cta-lead">
+            Reach more diners, increase your visibility and grow your restaurant business with HUNGORA&rsquo;s smarter
+            dining platform.
+          </p>
+          <a href="/grow-with-hungora" className="btn btn-primary">
+            Partner With Us <IconArrowRight size={16} />
+          </a>
+        </div>
+      )}
 
       <div className="footer__main">
         <div className="footer__inner">
@@ -62,15 +86,6 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
               <img src={logo} alt="Hungora" />
             </a>
             <p className="footer__tagline">The smartest way to dine</p>
-            <ul className="footer__socials">
-              {socials.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Hungora on ${label}`} title={label}>
-                    <Icon size={18} />
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="footer__columns">
@@ -80,7 +95,9 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
                 <ul>
                   {c.links.map((l) => (
                     <li key={l.label}>
-                      {'external' in l ? (
+                      {!l.href ? (
+                        <span className="footer__text-link">{l.label}</span>
+                      ) : l.external ? (
                         <a href={l.href} {...pdfLink}>
                           {l.label}
                         </a>
@@ -92,6 +109,22 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
                 </ul>
               </div>
             ))}
+
+            <div>
+              <h4 className="mono">Connect With Us</h4>
+              <ul className="footer__socials">
+                {socials.map(({ label, href, Icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Hungora on ${label}`}>
+                      <span className="footer__social-icon">
+                        <Icon size={16} />
+                      </span>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -105,9 +138,7 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
             <a href="/legal/privacy-policy.pdf" {...pdfLink}>Privacy Policy</a>, and Content Guidelines. All third-party trademarks, logos, and brand assets
             displayed are the property of their respective owners.
           </p>
-          <span className="mono">
-            © 2025–{new Date().getFullYear()} Hungora™ (Hungora Technologies Private Ltd.). All rights reserved.
-          </span>
+          <span className="mono">© 2026 HUNGORA™ (Hungora Technologies Private Ltd.). All rights reserved.</span>
         </div>
       </div>
     </footer>

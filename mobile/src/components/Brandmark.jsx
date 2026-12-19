@@ -20,7 +20,7 @@ export default function Brandmark({ style }) {
       />
 
       <Image
-        source={require('../../assets/bg-remove -logo.png')}
+        source={require('../../assets/hungora-wordmark.png')}
         style={styles.logo}
         resizeMode="contain"
         accessibilityRole="image"
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     borderRadius: 1,
   },
   logo: {
-    width: 150,
-    height: 26,
+    width: 180,
+    height: 42,
   },
 });

@@ -4,10 +4,32 @@ import { fileURLToPath } from 'node:url'
 
 const page = (file: string) => fileURLToPath(new URL(file, import.meta.url))
 
-/** Serve the clean page URLs (/how-it-works, /features, /partner, /contact, /business) from their .html files in dev and preview (nginx does the same via try_files). */
+/** Pages that moved to a new address: old path → [new path, file that serves it]. The old path redirects. */
+const moved: Record<string, [string, string]> = {
+  partner: ['grow-with-hungora', 'partner.html'],
+  features: ['platform-features', 'features.html'],
+}
+
+/** Serve the clean page URLs (/how-it-works, /platform-features, /grow-with-hungora, /contact, /business) from their .html files in dev and preview (nginx does the same), and redirect the moved ones. */
 const cleanUrls = (): Plugin => {
-  const rewrite = (req: { url?: string }, _res: unknown, next: () => void) => {
-    const m = req.url?.match(/^\/(how-it-works|features|partner|contact|business)(?=[?#]|$)/)
+  const rewrite = (
+    req: { url?: string },
+    res: { statusCode: number; setHeader: (k: string, v: string) => void; end: () => void },
+    next: () => void,
+  ) => {
+    for (const [from, [to, file]] of Object.entries(moved)) {
+      const re = (p: string) => new RegExp(`^/${p}(?=[?#]|$)`)
+      if (req.url && re(from).test(req.url)) {
+        res.statusCode = 301
+        res.setHeader('Location', req.url.replace(re(from), `/${to}`))
+        return res.end()
+      }
+      if (req.url && re(to).test(req.url)) {
+        req.url = req.url.replace(re(to), `/${file}`)
+        return next()
+      }
+    }
+    const m = req.url?.match(/^\/(how-it-works|contact|business)(?=[?#]|$)/)
     if (m) req.url = req.url!.replace(m[0], `${m[0]}.html`)
     next()
   }

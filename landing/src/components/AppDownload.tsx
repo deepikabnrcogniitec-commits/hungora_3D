@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useRevealSelf } from '../hooks/useReveal'
 import { IconApple, IconCheck, IconPin, IconPlay, IconQr, IconStar, IconTag } from './Icons'
+import wordmark from '../assets/hungora-wordmark.png'
 import './AppDownload.css'
 
 export default function AppDownload() {
@@ -79,7 +80,7 @@ export default function AppDownload() {
                   <div className="phone__island" />
                   <div className="phone__screen">
                     <div className="scr__top">
-                      <span className="scr__brand">Hungora</span>
+                      <img src={wordmark} alt="Hungora" className="scr__brand-img" />
                       <span className="scr__loc">
                         <IconPin size={11} /> Chennai
                       </span>

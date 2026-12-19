@@ -19,18 +19,20 @@
 /* rail runs through the centre of the node column */
 .how__rail {
   position: absolute;
-  left: 31px;
+  left: 33px;
   top: 24px;
   bottom: 24px;
-  width: 1px;
-  background: var(--line);
+  width: 2px;
+  background: linear-gradient(180deg, rgba(249,169,27,0.3), rgba(249,169,27,0.1));
+  border-radius: 2px;
 }
 
 .how__rail-fill {
   position: absolute;
   inset: 0;
-  background: var(--amber);
+  background: linear-gradient(180deg, #f9a91b, #e88a0c);
   transform: scaleY(0);
+  border-radius: 2px;
 }
 
 .how__node {
@@ -40,46 +42,81 @@
   height: 64px;
   display: grid;
   place-items: center;
-  background: #fff;
-  border: 1px solid var(--line-2);
-  border-radius: var(--r);
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(145deg, #fff8f0, #ffeed9);
+  border: none;
+  border-radius: 16px;
+  box-shadow:
+    4px 4px 12px rgba(249, 169, 27, 0.15),
+    -3px -3px 10px rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.how__step:hover .how__node {
+  transform: scale(1.03);
+  box-shadow:
+    6px 6px 16px rgba(249, 169, 27, 0.2),
+    -4px -4px 12px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .how__node-num {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--amber);
+  color: #e88a0c;
 }
 
 .how__card {
-  padding: 30px 32px;
+  padding: 32px 36px;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid rgba(12, 47, 78, 0.06);
+  box-shadow: 0 4px 24px -8px rgba(12, 47, 78, 0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.how__step:hover .how__card {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px -12px rgba(12, 47, 78, 0.12);
 }
 
 .how__card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .how__card-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--line-amber);
-  border-radius: var(--r);
-  background: var(--ink-2);
-  color: var(--amber);
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff8f0, #ffeed9);
+  border: none;
+  color: #e88a0c;
+  box-shadow:
+    4px 4px 12px rgba(249, 169, 27, 0.15),
+    -3px -3px 10px rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.how__step:hover .how__card-icon {
+  transform: scale(1.05);
+  box-shadow:
+    6px 6px 16px rgba(249, 169, 27, 0.2),
+    -4px -4px 12px rgba(255, 255, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .how__card-meta {
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--bone-3);
+  color: var(--bone);
 }
 
 .how__card h3 {
@@ -99,29 +136,30 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .how__points li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 22px;
 }
 
 .how__points li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.55em;
-  width: 6px;
-  height: 6px;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--mark-gold);
+  box-shadow: 0 2px 6px rgba(249, 169, 27, 0.4);
 }
 
 .how__points strong {
   display: block;
-  margin-bottom: 4px;
-  font-size: 0.98rem;
+  margin-bottom: 6px;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--bone);
 }
