@@ -358,18 +358,6 @@ function Earnings() {
         </div>
       </div>
 
-      <div className="biz-splash" ref={cardRef}>
-        <div className="biz-splash__image">
-          <img
-            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=600&fit=crop"
-            alt="Restaurant interior"
-            loading="lazy"
-          />
-        </div>
-        <div className="biz-splash__overlay">
-          <span className="biz-splash__badge mono">Trusted by 100+ restaurants</span>
-        </div>
-      </div>
     </section>
   )
 }
