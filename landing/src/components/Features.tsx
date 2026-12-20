@@ -29,7 +29,7 @@ const features = [
     title: 'Hungora Wallet',
     highlight: 'instant refunds',
     body: 'Top up once, pay everywhere. Refunds on cancelled bookings land back instantly.',
-    img: 'https://images.unsplash.com/photo-1556742111-a301076d9d18?w=600&h=400&fit=crop',
+    img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
   },
   {
     icon: IconBolt,
