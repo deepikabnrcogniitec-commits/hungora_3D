@@ -52,24 +52,26 @@ export default function Testimonials() {
         <span className="display-rule" aria-hidden="true" />
       </div>
 
-      <div className="testimonials__grid" ref={grid}>
-        {testimonials.map((t) => (
-          <figure className="tcard panel ticks" key={t.name}>
-            <div className="tcard__stars">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <IconStar key={i} size={13} />
-              ))}
-            </div>
-            <blockquote>{t.quote}</blockquote>
-            <figcaption>
-              <span className="tcard__avatar mono">{initials(t.name)}</span>
-              <span className="tcard__who">
-                <strong>{t.name}</strong>
-                <span className="mono">{t.role}</span>
-              </span>
-            </figcaption>
-          </figure>
-        ))}
+      <div className="testimonials__track">
+        <div className="testimonials__grid" ref={grid}>
+          {[...testimonials, ...testimonials].map((t, idx) => (
+            <figure className="tcard" key={`${t.name}-${idx}`}>
+              <div className="tcard__stars">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <IconStar key={i} size={14} />
+                ))}
+              </div>
+              <blockquote>{t.quote}</blockquote>
+              <figcaption>
+                <span className="tcard__avatar mono">{initials(t.name)}</span>
+                <span className="tcard__who">
+                  <strong>{t.name}</strong>
+                  <span className="mono">{t.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   )
