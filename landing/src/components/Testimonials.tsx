@@ -6,17 +6,32 @@ const testimonials = [
   {
     quote: 'We used to wait 15 minutes just to get the check split right. Now the whole table pays in under a minute.',
     name: 'Priya Nair',
-    role: 'Regular diner · Bengaluru',
+    role: 'Regular diner · T. Nagar',
   },
   {
     quote: 'Booked on my commute, table was ready the second we walked in. The hold feature is the whole game.',
-    name: 'Rohan Mehta',
-    role: 'Product Manager · Pune',
+    name: 'Rohan Kumar',
+    role: 'Software Engineer · Anna Nagar',
   },
   {
     quote: 'Offers stack automatically so I never miss a discount. It feels like the app is doing the math for me.',
     name: 'Ananya Iyer',
-    role: 'Food blogger · Chennai',
+    role: 'Food blogger · Velachery',
+  },
+  {
+    quote: 'Finally an app that understands Indian dining. Split bills, reservations, discounts — all in one place.',
+    name: 'Karthik Rajan',
+    role: 'Business Owner · Adyar',
+  },
+  {
+    quote: 'My family dinners are stress-free now. Book, eat, pay — no waiting for the waiter to bring the bill.',
+    name: 'Meera Suresh',
+    role: 'Working Professional · Mylapore',
+  },
+  {
+    quote: 'The real-time offers are amazing. Saved ₹500 on my anniversary dinner without hunting for coupons.',
+    name: 'Arun Prakash',
+    role: 'Tech Lead · OMR',
   },
 ]
 
