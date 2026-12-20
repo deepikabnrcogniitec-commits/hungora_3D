@@ -360,7 +360,7 @@ function Earnings() {
 
       <div className="biz-earn__image" ref={cardRef}>
         <img
-          src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=500&fit=crop"
+          src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=500&fit=crop"
           alt="Restaurant business success"
           loading="lazy"
         />
