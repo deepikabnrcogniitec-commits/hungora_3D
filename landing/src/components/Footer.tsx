@@ -138,7 +138,7 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
             <a href="/legal/privacy-policy.pdf" {...pdfLink}>Privacy Policy</a>, and Content Guidelines. All third-party trademarks, logos, and brand assets
             displayed are the property of their respective owners.
           </p>
-          <span className="mono"><span style={{fontSize: '1.1em'}}>©</span> 2026 HUNGORA™ (Hungora Technologies Private Ltd.). All rights reserved.</span>
+          <span className="mono"><span style={{fontSize: '1.4em', verticalAlign: 'middle'}}>©</span> 2026 HUNGORA™ (Hungora Technologies Private Ltd.). All rights reserved.</span>
         </div>
       </div>
     </footer>
