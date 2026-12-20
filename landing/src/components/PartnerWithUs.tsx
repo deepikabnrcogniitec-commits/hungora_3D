@@ -13,12 +13,48 @@ const steps = [
 ]
 
 const tools = [
-  { icon: IconCalendar, title: 'Live bookings', body: 'See every reservation the moment it is confirmed, with guest and table details.' },
-  { icon: IconUsers, title: 'Table management', body: 'Set up your floor, seating and slots so the right tables fill at the right times.' },
-  { icon: IconFork, title: 'Menu & pricing', body: 'You control your menu and prices. Guests pay the real menu price, nothing inflated.' },
-  { icon: IconTag, title: 'Offers you control', body: 'Run your own discounts and see how they perform before you commit to more.' },
-  { icon: IconStar, title: 'Reviews', body: 'Read what guests say after they dine and build your reputation on real feedback.' },
-  { icon: IconReceipt, title: 'Reports & settlements', body: 'Clear invoices and settlement reports, with a fair, low-commission model.' },
+  {
+    icon: IconCalendar,
+    title: 'Live bookings',
+    highlight: 'real-time updates',
+    body: 'Accept or decline requests, then mark guests seated and completed. Every step notifies the guest automatically.',
+    img: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=400&fit=crop',
+  },
+  {
+    icon: IconUsers,
+    title: 'Table management',
+    highlight: 'floor control',
+    body: 'Set up floors, capacities and time slots for every branch, and see availability in real time.',
+    img: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&h=400&fit=crop',
+  },
+  {
+    icon: IconFork,
+    title: 'Menu & pricing',
+    highlight: 'full control',
+    body: 'Update dishes, prices and availability whenever you like. Guests always see your real menu price.',
+    img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&h=400&fit=crop',
+  },
+  {
+    icon: IconTag,
+    title: 'Offers you control',
+    highlight: 'your discounts',
+    body: 'Create percentage, flat or BOGO offers with limits, valid days and funding split.',
+    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop',
+  },
+  {
+    icon: IconStar,
+    title: 'Reviews',
+    highlight: 'verified feedback',
+    body: 'Guests are asked to review after their meal, so you hear real feedback from verified diners.',
+    img: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&h=400&fit=crop',
+  },
+  {
+    icon: IconReceipt,
+    title: 'Reports & settlements',
+    highlight: 'transparent earnings',
+    body: 'Every completed visit becomes a locked invoice with a full discount and commission breakup.',
+    img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop',
+  },
 ]
 
 export default function PartnerWithUs() {
@@ -76,14 +112,23 @@ export default function PartnerWithUs() {
         </div>
       </div>
 
-      <div className="partner__tools" ref={toolsRef}>
-        {tools.map(({ icon: Icon, title, body }) => (
-          <div className="partner__tool panel" key={title}>
-            <span className="chip-icon partner__tool-icon">
-              <Icon size={20} />
-            </span>
-            <h3>{title}</h3>
-            <p>{body}</p>
+      <div className="partner__timeline" ref={toolsRef}>
+        {tools.map(({ icon: Icon, title, highlight, body, img }, i) => (
+          <div className={`partner__row ${i % 2 === 1 ? 'partner__row--reverse' : ''}`} key={title}>
+            <div className="partner__content">
+              <span className="partner__num">{String(i + 1).padStart(2, '0')}</span>
+              <div className="partner__icon">
+                <Icon size={24} />
+              </div>
+              <h3>{title}</h3>
+              <span className="partner__highlight">{highlight}</span>
+              <p>{body}</p>
+            </div>
+            <div className="partner__image">
+              <div className="partner__image-wrap">
+                <img src={img} alt={title} loading="lazy" />
+              </div>
+            </div>
           </div>
         ))}
       </div>
