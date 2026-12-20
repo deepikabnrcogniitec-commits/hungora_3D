@@ -167,54 +167,56 @@ function Pillars() {
   )
 }
 
-/* ---------------------------------------------------------------- feature grid */
+/* ---------------------------------------------------------------- feature zigzag timeline */
 
 const features = [
   {
     icon: IconCalendar,
     title: 'Live bookings',
+    highlight: 'real-time updates',
     body: 'Accept or decline requests, then mark guests seated and completed. Every step notifies the guest automatically.',
-  },
-  {
-    icon: IconClock,
-    title: '5-minute table hold',
-    body: 'A table is locked while the guest checks out, then released on its own if they drop off. No double bookings.',
+    img: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=400&fit=crop',
   },
   {
     icon: IconUsers,
-    title: 'Tables & branches',
+    title: 'Table management',
+    highlight: 'floor control',
     body: 'Set up floors, capacities and time slots for every branch, and see availability in real time.',
+    img: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&h=400&fit=crop',
   },
   {
     icon: IconFork,
-    title: 'Menu management',
+    title: 'Menu & pricing',
+    highlight: 'full control',
     body: 'Update dishes, prices and availability whenever you like. Guests always see your real menu price.',
+    img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&h=400&fit=crop',
   },
   {
     icon: IconTag,
     title: 'Offers you control',
+    highlight: 'your discounts',
     body: 'Create percentage, flat or BOGO offers with limits, valid days and funding split between you, Hungora or a bank.',
-  },
-  {
-    icon: IconQr,
-    title: 'QR pay-at-table',
-    body: 'Guests scan, apply offers and pay through Razorpay or wallet. The bill is marked paid on your screen instantly.',
-  },
-  {
-    icon: IconReceipt,
-    title: 'Invoices & reports',
-    body: 'Every completed visit becomes a locked invoice with a full discount and commission breakup.',
+    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop',
   },
   {
     icon: IconStar,
     title: 'Reviews',
+    highlight: 'verified feedback',
     body: 'Guests are asked to review after their meal, so you hear real feedback from verified diners.',
+    img: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&h=400&fit=crop',
+  },
+  {
+    icon: IconReceipt,
+    title: 'Reports & settlements',
+    highlight: 'transparent earnings',
+    body: 'Every completed visit becomes a locked invoice with a full discount and commission breakup.',
+    img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop',
   },
 ]
 
 function FeatureGrid() {
   const headRef = useRevealSelf<HTMLDivElement>()
-  const gridRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.06 })
+  const gridRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.15 })
   return (
     <section className="section band biz-features" id="features">
       <div className="display-head" ref={headRef}>
@@ -225,20 +227,25 @@ function FeatureGrid() {
         </h2>
         <span className="display-rule" aria-hidden="true" />
       </div>
-      <div className="biz-features__list" ref={gridRef}>
-        {features.map(({ icon: Icon, title, body }, i) => (
-          <article className="biz-feature-row" key={title}>
-            <div className="biz-feature-left">
+      <div className="biz-features__timeline" ref={gridRef}>
+        {features.map(({ icon: Icon, title, highlight, body, img }, i) => (
+          <div className={`biz-feature-row ${i % 2 === 1 ? 'biz-feature-row--reverse' : ''}`} key={title}>
+            <div className="biz-feature-content">
               <span className="biz-feature-num">{String(i + 1).padStart(2, '0')}</span>
               <div className="biz-feature-icon">
-                <Icon size={18} />
+                <Icon size={24} />
+              </div>
+              <h3>{title}</h3>
+              <p className="biz-feature-highlight">{highlight}</p>
+              <p className="biz-feature-desc">{body}</p>
+            </div>
+            <div className="biz-feature-image">
+              <div className="biz-feature-image-wrap">
+                <img src={img} alt={title} loading="lazy" />
+                <div className="biz-feature-image-overlay" />
               </div>
             </div>
-            <div className="biz-feature-right">
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          </article>
+          </div>
         ))}
       </div>
     </section>

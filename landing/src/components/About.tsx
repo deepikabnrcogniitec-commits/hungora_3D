@@ -5,7 +5,7 @@ import './About.css'
 
 const values = [
   ['Transparency', 'The menu price you see is the price you pay.'],
-  ['Customer first', 'Every decision starts with what's best for the diner.'],
+  ['Customer first', "Every decision starts with what's best for the diner."],
   ['Fair partnership', 'Low, honest commission — we grow when you grow.'],
   ['Innovation', 'The whole dining journey, quietly simplified.'],
   ['Trust', 'Relationships that outlast a single reservation.'],
@@ -71,6 +71,9 @@ export default function About() {
         {/* Editorial split layout */}
         <div className="about__editorial" ref={splitRef}>
           <article className="about__editorial-block">
+            <div className="about__splash about__splash--1">
+              <span className="about__splash-dot" />
+            </div>
             <div className="about__editorial-header">
               <span className="about__editorial-num">01</span>
               <div className="about__editorial-label">
@@ -91,9 +94,10 @@ export default function About() {
             </div>
           </article>
 
-          <div className="about__editorial-divider" />
-
           <article className="about__editorial-block">
+            <div className="about__splash about__splash--2">
+              <span className="about__splash-dot" />
+            </div>
             <div className="about__editorial-header">
               <span className="about__editorial-num">02</span>
               <div className="about__editorial-label">
@@ -121,6 +125,7 @@ export default function About() {
           <div className="about__values" ref={valuesRef}>
             {values.map(([title, body], i) => (
               <div className="about__value" key={title}>
+                <div className="about__value-glow" />
                 <span className="about__value-num">{String(i + 1).padStart(2, '0')}</span>
                 <div className="about__value-content">
                   <h4>{title}</h4>
