@@ -358,58 +358,17 @@ function Earnings() {
         </div>
       </div>
 
-      <div className="biz-invoice" ref={cardRef} aria-label="Sample restaurant settlement invoice with illustrative values">
-        <div className="biz-invoice__head">
-          <div className="biz-invoice__brand">
-            <img src="/loggggooo.png" alt="" width={44} height={44} />
-            <div>
-              <strong>HUNGORA</strong>
-              <span className="mono">Restaurant settlement invoice</span>
-            </div>
-          </div>
-          <span className="biz-invoice__status mono">
-            <IconCheck size={12} /> Settled
-          </span>
+      <div className="biz-splash" ref={cardRef}>
+        <div className="biz-splash__image">
+          <img
+            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=600&fit=crop"
+            alt="Restaurant interior"
+            loading="lazy"
+          />
         </div>
-
-        <dl className="biz-invoice__meta">
-          <div>
-            <dt className="mono">Invoice no.</dt>
-            <dd>HG-INV-000418</dd>
-          </div>
-          <div>
-            <dt className="mono">Restaurant</dt>
-            <dd>Your Restaurant, Chennai</dd>
-          </div>
-          <div>
-            <dt className="mono">Booking</dt>
-            <dd>Dine-in · Table for 4</dd>
-          </div>
-        </dl>
-
-        <ul className="biz-invoice__lines">
-          {invoiceLines.map((l) => (
-            <li key={l.label} className={`biz-invoice__line biz-invoice__line--${l.kind}`}>
-              <span>
-                {l.label}
-                <small>{l.note}</small>
-              </span>
-              <span className="mono">{l.value}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="biz-invoice__total">
-          <span>
-            Final settlement
-            <small className="mono">Paid to your bank account</small>
-          </span>
-          <strong className="mono">₹720.00</strong>
+        <div className="biz-splash__overlay">
+          <span className="biz-splash__badge mono">Trusted by 100+ restaurants</span>
         </div>
-
-        <p className="biz-invoice__foot mono">
-          <IconWallet size={13} /> Sample invoice · illustrative values only
-        </p>
       </div>
     </section>
   )
