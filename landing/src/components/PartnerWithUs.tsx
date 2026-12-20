@@ -53,7 +53,7 @@ const tools = [
     title: 'Reports & settlements',
     highlight: 'transparent earnings',
     body: 'Every completed visit becomes a locked invoice with a full discount and commission breakup.',
-    img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
+    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop',
   },
 ]
 
