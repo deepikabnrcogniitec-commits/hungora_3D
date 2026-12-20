@@ -32,14 +32,14 @@ const tools = [
     title: 'Menu & pricing',
     highlight: 'full control',
     body: 'Update dishes, prices and availability whenever you like. Guests always see your real menu price.',
-    img: 'https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=600&h=400&fit=crop',
+    img: 'https://images.unsplash.com/photo-1555992336-fb0d29498b13?w=600&h=400&fit=crop',
   },
   {
     icon: IconTag,
     title: 'Offers you control',
     highlight: 'your discounts',
     body: 'Create percentage, flat or BOGO offers with limits, valid days and funding split.',
-    img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=400&fit=crop',
+    img: 'https://images.unsplash.com/photo-1607082349566-187342175e2f?w=600&h=400&fit=crop',
   },
   {
     icon: IconStar,
