@@ -1,15 +1,27 @@
 import { useStaggerReveal, useRevealSelf } from '../hooks/useReveal'
-import { IconArrowRight, IconEye, IconCompass, IconFork, IconHandshake } from './Icons'
+import { IconArrowRight, IconEye, IconCompass, IconFork, IconHandshake, IconCheck } from './Icons'
 import banner from '../assets/banner.png'
 import './About.css'
 
 const values = [
   ['Transparency', 'The menu price you see is the price you pay.'],
-  ['Customer first', 'Every decision starts with what’s best for the diner.'],
+  ['Customer first', 'Every decision starts with what's best for the diner.'],
   ['Fair partnership', 'Low, honest commission — we grow when you grow.'],
   ['Innovation', 'The whole dining journey, quietly simplified.'],
   ['Trust', 'Relationships that outlast a single reservation.'],
   ['Excellence', 'An exceptional experience, every booking.'],
+]
+
+const dinerBenefits = [
+  'Pay the real menu price — no inflation, no hidden fees',
+  'Authentic, restaurant-backed offers on every booking',
+  'One of the lowest overall dining costs in India',
+]
+
+const partnerBenefits = [
+  'A fair, low-commission model that protects your margins',
+  'More visibility, more reservations, more footfall',
+  'Full control of your pricing, brand and guest experience',
 ]
 
 export default function About() {
@@ -18,7 +30,7 @@ export default function About() {
   const splitRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.12 })
   const valuesRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.05 })
   const vmHeadRef = useRevealSelf<HTMLDivElement>()
-  const vmRef =useStaggerReveal<HTMLDivElement>({ stagger: 0.12 })
+  const vmRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.12 })
 
   return (
     <>
@@ -56,39 +68,67 @@ export default function About() {
           </p>
         </div>
 
-        <div className="about__split" ref={splitRef}>
-          <div className="about__col panel">
-            <span className="about__col-icon">
-              <IconFork size={20} />
-            </span>
-            <h3>For diners</h3>
-            <ul>
-              <li><IconArrowRight size={13} /> Pay the real menu price — no inflation, no hidden fees</li>
-              <li><IconArrowRight size={13} /> Authentic, restaurant-backed offers on every booking</li>
-              <li><IconArrowRight size={13} /> One of the lowest overall dining costs in India</li>
-            </ul>
-          </div>
-          <div className="about__col panel">
-            <span className="about__col-icon">
-              <IconHandshake size={20} />
-            </span>
-            <h3>For restaurant partners</h3>
-            <ul>
-              <li><IconArrowRight size={13} /> A fair, low-commission model that protects your margins</li>
-              <li><IconArrowRight size={13} /> More visibility, more reservations, more footfall</li>
-              <li><IconArrowRight size={13} /> Full control of your pricing, brand and guest experience</li>
-            </ul>
-          </div>
+        {/* Editorial split layout */}
+        <div className="about__editorial" ref={splitRef}>
+          <article className="about__editorial-block">
+            <div className="about__editorial-header">
+              <span className="about__editorial-num">01</span>
+              <div className="about__editorial-label">
+                <IconFork size={18} />
+                <span>For diners</span>
+              </div>
+            </div>
+            <div className="about__editorial-content">
+              <h3>Dining made transparent</h3>
+              <ul className="about__editorial-list">
+                {dinerBenefits.map((item, i) => (
+                  <li key={i}>
+                    <IconCheck size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+
+          <div className="about__editorial-divider" />
+
+          <article className="about__editorial-block">
+            <div className="about__editorial-header">
+              <span className="about__editorial-num">02</span>
+              <div className="about__editorial-label">
+                <IconHandshake size={18} />
+                <span>For restaurant partners</span>
+              </div>
+            </div>
+            <div className="about__editorial-content">
+              <h3>Partnership, not commission</h3>
+              <ul className="about__editorial-list">
+                {partnerBenefits.map((item, i) => (
+                  <li key={i}>
+                    <IconCheck size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
         </div>
 
-        <div className="about__values" ref={valuesRef}>
-          {values.map(([title, body], i) => (
-            <div className="about__value" key={title}>
-              <span className="about__value-num mono">{String(i + 1).padStart(2, '0')}</span>
-              <h4>{title}</h4>
-              <p>{body}</p>
-            </div>
-          ))}
+        {/* Values as horizontal flow */}
+        <div className="about__values-section">
+          <h3 className="about__values-title">Our values</h3>
+          <div className="about__values" ref={valuesRef}>
+            {values.map(([title, body], i) => (
+              <div className="about__value" key={title}>
+                <span className="about__value-num">{String(i + 1).padStart(2, '0')}</span>
+                <div className="about__value-content">
+                  <h4>{title}</h4>
+                  <p>{body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -102,17 +142,27 @@ export default function About() {
           <span className="display-rule" aria-hidden="true" />
         </div>
 
-        <div className="about__vm" ref={vmRef}>
-          <div className="about__vm-card panel">
-            <span className="about__vm-icon"><IconEye size={20} /></span>
-            <h4>Vision</h4>
-            <p>To become India&rsquo;s most trusted digital dining ecosystem — one that enriches every dining experience and empowers every restaurant.</p>
-          </div>
-          <div className="about__vm-card panel">
-            <span className="about__vm-icon"><IconCompass size={20} /></span>
-            <h4>Mission</h4>
-            <p>To connect people with exceptional restaurants through seamless technology, trusted partnerships and authentic experiences.</p>
-          </div>
+        {/* Editorial vision/mission layout */}
+        <div className="about__vm-editorial" ref={vmRef}>
+          <article className="about__vm-block">
+            <div className="about__vm-eyebrow">
+              <IconEye size={18} />
+              <span>Our Vision</span>
+            </div>
+            <p className="about__vm-statement">
+              To become India&rsquo;s most trusted digital dining ecosystem — one that enriches every dining experience and empowers every restaurant.
+            </p>
+          </article>
+
+          <article className="about__vm-block">
+            <div className="about__vm-eyebrow">
+              <IconCompass size={18} />
+              <span>Our Mission</span>
+            </div>
+            <p className="about__vm-statement">
+              To connect people with exceptional restaurants through seamless technology, trusted partnerships and authentic experiences.
+            </p>
+          </article>
         </div>
       </section>
     </>

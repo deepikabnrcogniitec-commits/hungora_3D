@@ -149,14 +149,17 @@ function Pillars() {
         <span className="eyebrow">What sets us apart</span>
         <h2>Built for how restaurants actually run.</h2>
       </div>
-      <div className="biz-pillars__grid" ref={gridRef}>
-        {pillars.map(({ icon: Icon, title, body }) => (
-          <article className="biz-pillar panel ticks" key={title}>
-            <span className="chip-icon biz-pillar__icon">
-              <Icon size={22} />
-            </span>
-            <h3>{title}</h3>
-            <p>{body}</p>
+      <div className="biz-pillars__list" ref={gridRef}>
+        {pillars.map(({ icon: Icon, title, body }, i) => (
+          <article className="biz-pillar-item" key={title}>
+            <span className="biz-pillar-num">{String(i + 1).padStart(2, '0')}</span>
+            <div className="biz-pillar-icon">
+              <Icon size={20} />
+            </div>
+            <div className="biz-pillar-content">
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
           </article>
         ))}
       </div>
@@ -222,14 +225,19 @@ function FeatureGrid() {
         </h2>
         <span className="display-rule" aria-hidden="true" />
       </div>
-      <div className="biz-features__grid" ref={gridRef}>
-        {features.map(({ icon: Icon, title, body }) => (
-          <article className="biz-feature panel" key={title}>
-            <span className="chip-icon biz-feature__icon">
-              <Icon size={20} />
-            </span>
-            <h3>{title}</h3>
-            <p>{body}</p>
+      <div className="biz-features__list" ref={gridRef}>
+        {features.map(({ icon: Icon, title, body }, i) => (
+          <article className="biz-feature-row" key={title}>
+            <div className="biz-feature-left">
+              <span className="biz-feature-num">{String(i + 1).padStart(2, '0')}</span>
+              <div className="biz-feature-icon">
+                <Icon size={18} />
+              </div>
+            </div>
+            <div className="biz-feature-right">
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
           </article>
         ))}
       </div>
