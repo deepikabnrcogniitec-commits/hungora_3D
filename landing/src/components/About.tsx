@@ -68,22 +68,17 @@ export default function About() {
           </p>
         </div>
 
-        {/* Editorial split layout */}
-        <div className="about__editorial" ref={splitRef}>
-          <article className="about__editorial-block">
-            <div className="about__splash about__splash--1">
-              <span className="about__splash-dot" />
-            </div>
-            <div className="about__editorial-header">
-              <span className="about__editorial-num">01</span>
-              <div className="about__editorial-label">
-                <IconFork size={18} />
-                <span>For diners</span>
+        {/* Zigzag layout with images */}
+        <div className="about__zigzag" ref={splitRef}>
+          <div className="about__zigzag-row">
+            <div className="about__zigzag-content">
+              <span className="about__zigzag-num">01</span>
+              <div className="about__zigzag-icon">
+                <IconFork size={24} />
               </div>
-            </div>
-            <div className="about__editorial-content">
+              <span className="about__zigzag-label">For diners</span>
               <h3>Dining made transparent</h3>
-              <ul className="about__editorial-list">
+              <ul className="about__zigzag-list">
                 {dinerBenefits.map((item, i) => (
                   <li key={i}>
                     <IconCheck size={16} />
@@ -92,22 +87,20 @@ export default function About() {
                 ))}
               </ul>
             </div>
-          </article>
+            <div className="about__zigzag-image">
+              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop" alt="Diners enjoying meal" loading="lazy" />
+            </div>
+          </div>
 
-          <article className="about__editorial-block">
-            <div className="about__splash about__splash--2">
-              <span className="about__splash-dot" />
-            </div>
-            <div className="about__editorial-header">
-              <span className="about__editorial-num">02</span>
-              <div className="about__editorial-label">
-                <IconHandshake size={18} />
-                <span>For restaurant partners</span>
+          <div className="about__zigzag-row about__zigzag-row--reverse">
+            <div className="about__zigzag-content">
+              <span className="about__zigzag-num">02</span>
+              <div className="about__zigzag-icon about__zigzag-icon--navy">
+                <IconHandshake size={24} />
               </div>
-            </div>
-            <div className="about__editorial-content">
+              <span className="about__zigzag-label">For restaurant partners</span>
               <h3>Partnership, not commission</h3>
-              <ul className="about__editorial-list">
+              <ul className="about__zigzag-list">
                 {partnerBenefits.map((item, i) => (
                   <li key={i}>
                     <IconCheck size={16} />
@@ -116,7 +109,10 @@ export default function About() {
                 ))}
               </ul>
             </div>
-          </article>
+            <div className="about__zigzag-image">
+              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=400&fit=crop" alt="Restaurant partnership" loading="lazy" />
+            </div>
+          </div>
         </div>
 
         {/* Values as horizontal flow */}
