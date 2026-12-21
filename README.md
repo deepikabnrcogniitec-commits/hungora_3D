@@ -42,7 +42,7 @@ docker start hungora-mongo
 ### Window 2: the backend
 
 ```powershell
-cd $HOME\Downloads\Hungoraa\backend
+PS C:\Users\deepi\Downloads\hungora-changed-files\backend> 
 copy .env.example .env
 npm install
 npm run dev
@@ -55,7 +55,7 @@ The backend is ready when you see **"API running on port 5000"**.
 ### Window 3: the website
 
 ```powershell
-cd $HOME\Downloads\Hungoraa\landing
+PS C:\Users\deepi\Downloads\hungora-changed-files\landing> 
 npm install
 npm run dev
 ```
