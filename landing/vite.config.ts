@@ -43,7 +43,7 @@ const cleanUrls = (): Plugin => {
 export default defineConfig({
   plugins: [react(), cleanUrls()],
   server: {
-    port: 5180,
+    port: 5190,
     // the hero banner URL comes from the backend's public settings (nginx does this in prod)
     proxy: {
       '/api': { target: 'http://localhost:5000', changeOrigin: true },
