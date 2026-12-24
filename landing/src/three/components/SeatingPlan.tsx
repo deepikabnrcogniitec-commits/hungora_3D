@@ -126,14 +126,13 @@ export function SeatingPlan() {
         ))}
       </group>
       {chosen && (
-        <>
           <mesh position={[chosen.x, 0.012, chosen.z]} rotation-x={-Math.PI / 2}>
             <ringGeometry args={[(chosen.r + 0.62) * chosen.scale, (chosen.r + 0.7) * chosen.scale, 72]} />
             <meshBasicMaterial color="#f9a91b" side={THREE.DoubleSide} toneMapped={false} />
           </mesh>
-          <pointLight position={[chosen.x, 1.9, chosen.z]} color="#ffc27d" intensity={5} distance={4} decay={1.8} />
-        </>
       )}
+      {/* always there, only dimmed: adding a light would rebuild every material and freeze the page */}
+      <pointLight position={[chosen?.x ?? 0, 1.9, chosen?.z ?? 8]} color="#ffc27d" intensity={chosen ? 5 : 0} distance={4} decay={1.8} />
     </group>
   )
 }

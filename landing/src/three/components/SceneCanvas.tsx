@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
 import * as THREE from 'three'
 import { getQuality } from '../core/quality'
@@ -28,11 +28,40 @@ export type SceneCanvasProps = {
   onLost: () => void
 }
 
+/**
+ * Has the graphics driver build every material in the background before the first frame. Drawing straight away
+ * would make the browser wait for all of them at once and freeze the page for seconds.
+ */
+function Warmup({ offscreen, onDone }: { offscreen: boolean; onDone: () => void }) {
+  const { gl, scene, camera } = useThree()
+  useEffect(() => {
+    // materials are built differently for a render target, which is where the effects draw
+    const target = offscreen ? new THREE.WebGLRenderTarget(1, 1) : null
+    gl.setRenderTarget(target)
+    gl.compile(scene, camera)
+    gl.setRenderTarget(null)
+    target?.dispose()
+    const began = performance.now()
+    const id = window.setInterval(() => {
+      const programs = (gl.info.programs ?? []) as unknown as { isReady: () => boolean }[]
+      if (programs.every((p) => p.isReady()) || performance.now() - began > 20000) {
+        window.clearInterval(id)
+        onDone()
+      }
+    }, 40)
+    return () => window.clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return null
+}
+
 /** The WebGL canvas shared by every page: renderer, camera, reflections, film finish and performance guard. */
 export default function SceneCanvas({ shots, opening, children, onReady, onLost }: SceneCanvasProps) {
   const q = getQuality()
   const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, q.dpr[1]))
-  const [effects, setEffects] = useState(q.bloom)
+  const effects = q.bloom
+  const [lean, setLean] = useState(false)
+  const [warm, setWarm] = useState(false)
   const drops = useRef(0)
   const wrapper = useRef<HTMLDivElement>(null)
   const lost = useRef(onLost)
@@ -50,6 +79,7 @@ export default function SceneCanvas({ shots, opening, children, onReady, onLost 
     <div ref={wrapper} style={{ position: 'absolute', inset: 0 }}>
       <Canvas
         dpr={dpr}
+        frameloop={warm ? 'always' : 'never'}
         shadows={q.shadows ? 'soft' : false}
         gl={{ antialias: !effects, powerPreference: 'high-performance', toneMapping: effects ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping, stencil: false }}
         camera={{ near: 0.03, far: 160, fov: 38 }}
@@ -62,27 +92,18 @@ export default function SceneCanvas({ shots, opening, children, onReady, onLost 
           onDecline={() => {
             drops.current++
             setDpr((d) => Math.max(q.dpr[0], d * 0.8))
-            if (drops.current >= 3) setEffects(false)
+            if (drops.current >= 3) setLean(true)
           }}
         />
         <CameraRig shots={shots} opening={opening} />
         <Suspense fallback={null}>
           <DuskEnvironment />
           {children}
-          {effects && <Effects />}
+          {effects && <Effects lean={lean} />}
+          <Warmup offscreen={effects} onDone={() => setWarm(true)} />
           <Ready onReady={onReady} />
         </Suspense>
-        <ToneMap film={!effects} />
       </Canvas>
     </div>
   )
-}
-
-/** Hands tone mapping back to the renderer when the effects are dropped. */
-function ToneMap({ film }: { film: boolean }) {
-  useFrame(({ gl }) => {
-    const want = film ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping
-    if (gl.toneMapping !== want) gl.toneMapping = want
-  })
-  return null
 }
