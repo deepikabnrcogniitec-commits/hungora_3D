@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
 import { Batch, type At } from '../components/Batch'
+import { Logo } from '../components/Logo'
 import { getQuality } from '../core/quality'
 import { mat } from '../core/materials'
 import { box, type Part } from '../core/geometry'
@@ -77,6 +78,7 @@ function BackBar() {
       <mesh position={[0, 0.07, B - 1.54]} material={mat('strip')}>
         <boxGeometry args={[9.6, 0.012, 0.012]} />
       </mesh>
+      <Logo size={0.56} position={[0, 0.57, B - 1.525]} turn={Math.PI} />
     </group>
   )
 }

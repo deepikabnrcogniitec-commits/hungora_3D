@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- The Hungora app's own screens, redrawn from mobile/src (theme/tokens.js and the screens named below), for the phone on
+     the website. Photograph each .s at 390 x 844 to refresh public/3d/app/*.webp. Names and prices are examples. -->
+<html>
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500;1,700&display=swap" rel="stylesheet" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#888;display:flex;gap:20px;font:400 14px/21px Inter;color:#12242f}
+.s{position:relative;flex:none;width:390px;height:844px;overflow:hidden;background:#fff}
+.bar{position:absolute;z-index:5;inset:0 0 auto;height:50px;display:flex;justify-content:space-between;align-items:center;padding:8px 30px 0 38px;color:#fff;font-weight:600;font-size:16px}
+.bar span{display:flex;gap:6px;align-items:center;font-size:17px}
+.homebar{position:absolute;z-index:9;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#12242f}
+.light .homebar{background:#fff}
+.row{display:flex;align-items:center}
+.f{font-family:Fraunces;font-weight:600}
+ion-icon{flex:none;--ionicon-stroke-width:36px}
+/* home */
+.navy{position:relative;height:448px;padding-top:56px;background:radial-gradient(90% 60% at 50% 38%,#044557,#04293b);border-radius:0 0 60px 60px;overflow:hidden;color:#eef4fb}
+.navy>img.bg{position:absolute;left:0;bottom:0;width:100%;-webkit-mask-image:linear-gradient(transparent,#000 34%)}
+.promo{padding:20px 20px 0;color:#fff;font:600 13px/16px Inter;letter-spacing:.9px}.promo .row{justify-content:center;gap:9px}.promo big{font:700 38px/38px 'Playfair Display'}.gd{background:linear-gradient(100deg,#e3a94b,#fbe2a4 50%,#d99a35);-webkit-background-clip:text;color:transparent}.promo .a{padding-left:12px;border-left:1px solid #d9a648}.promo p{margin-top:12px;text-align:center;letter-spacing:0;font:italic 500 21px/26px 'Playfair Display'}.promo p b{font-weight:700}
+.navy>*{position:relative;z-index:2}.navy>img.bg{z-index:0;position:absolute}
+.brand{display:flex;justify-content:center;align-items:center;gap:12px;padding:4px 0 10px}
+.brand i{width:30px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(249,169,27,.7))}.brand i:last-child{transform:scaleX(-1)}
+.brand img{width:180px;height:42px;object-fit:contain}
+.top{justify-content:space-between;padding:8px 20px}
+.bell{position:relative;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:20px}
+.bell::after{content:'';position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:4px;background:#f9a91b;border:1.5px solid #0c2f4e}
+.av{width:38px;height:38px;border-radius:19px;background:#1c4a72;color:#fff;font-weight:700;display:grid;place-items:center}
+.search{margin:10px 20px 0;height:52px;border-radius:16px;background:#fff;color:#8b9eac;padding:0 10px 0 16px;gap:12px}
+.search b{flex:1;font-weight:400}.mic{width:32px;height:32px;border-radius:16px;background:#dbe7f4;color:#0c2f4e;display:grid;place-items:center}
+.qa{display:flex;gap:12px;margin:20px 20px 0}
+.qa div{flex:1;padding:16px;border-radius:22px;background:#0c2f4e;color:#fff;box-shadow:0 8px 14px rgba(0,0,0,.2);display:grid;gap:6px}
+.qa b{font-size:15px;font-weight:600}.qa small{font-size:11px;color:rgba(255,255,255,.78);display:flex;gap:5px;align-items:center}
+.chips{display:flex;gap:8px;padding:16px 20px;white-space:nowrap}.chips span{padding:7px 14px;border-radius:99px;border:1px solid #b4cadf;color:#566673;font-weight:600;font-size:13px}.chips .on{background:#0c2f4e;color:#fff;border-color:#0c2f4e}
+.tiles{display:flex;gap:12px;padding:12px 20px}.tiles div{position:relative;width:108px;height:108px;border-radius:16px;overflow:hidden}
+.tiles img{width:100%;height:100%;object-fit:cover}.tiles div::after{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(8,15,25,.75))}.tiles b{position:absolute;z-index:1;left:8px;bottom:6px;color:#fff;font-size:12px;font-weight:600}
+.nav{position:absolute;z-index:8;left:16px;right:16px;bottom:22px;height:64px;border-radius:22px;background:#fff;border:1px solid #c9daeb;box-shadow:0 12px 24px rgba(12,47,78,.16);display:flex;align-items:center}
+.nav div{flex:1;display:grid;justify-items:center;gap:1px;font-size:10px;line-height:14px;font-weight:500;color:#8b9eac}.nav ion-icon{font-size:22px}
+.nav .on{color:#0c2f4e;font-weight:600}.nav .mid{color:#0c2f4e;font-weight:600}.nav .mid i{width:52px;height:52px;margin-top:-26px;border-radius:26px;border:4px solid #fff;background:#0c2f4e;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(12,47,78,.42)}
+/* reserve */
+.hd{padding:58px 20px 18px;background:linear-gradient(#1b5e8f,#0c2f4e);color:#fff;gap:16px;font-size:22px}
+.hd b{display:block;font-size:18px;line-height:24px}.hd small{display:block;font-size:12px;line-height:17px;color:rgba(255,255,255,.7)}
+.steps{padding:14px 32px;gap:4px}.steps b{width:28px;height:28px;border-radius:14px;background:#b4cadf;color:#566673;font-size:11px;display:grid;place-items:center}.steps b.on{background:#0c2f4e;color:#fff}.steps i{flex:1;height:2px;background:#b4cadf}.steps i.on{background:#0c2f4e}
+.sec{padding:16px 20px 18px;border-top:8px solid #d8e5f4}.sec h4{display:flex;gap:7px;align-items:center;font-size:14px;margin-bottom:13px}.sec h4 ion-icon{font-size:16px}
+.days{display:flex;gap:12px}.days div{min-width:58px;padding:9px 0;border-radius:16px;border:1.5px solid #b4cadf;background:#eef4fa;text-align:center;font-size:11px;line-height:15px;color:#566673}.days b{display:block;font-size:20px;line-height:26px;color:#12242f}.days .on{background:#0c2f4e;border-color:#0c2f4e;color:rgba(255,255,255,.85)}.days .on b{color:#fff}
+.gs{display:flex;gap:12px}.gs b{width:44px;height:44px;border-radius:22px;border:1.5px solid #b4cadf;background:#eef4fa;color:#566673;display:grid;place-items:center}.gs .on{background:#0c2f4e;color:#fff;border-color:#0c2f4e}
+.ts{display:flex;flex-wrap:wrap;gap:10px}.ts span{padding:7px 11px;border-radius:10px;border:1.5px solid #b4cadf;background:#eef4fa;font-size:12px;line-height:17px;font-weight:500}.ts .on{background:#0c2f4e;color:#fff;border-color:#0c2f4e}.ts .off{opacity:.5;text-decoration:line-through;color:#8b9eac}
+.deal{gap:12px;border:1px solid #e8d9b5;background:#fbf4e4;border-radius:16px;padding:11px 12px}.deal i{width:30px;height:30px;border-radius:15px;background:#f3e6c8;color:#c8952b;display:grid;place-items:center}.deal b{display:block;font-size:12px;line-height:17px;color:#0c2f4e}.deal small{display:block;font-size:11px;line-height:15px;color:#566673}.deal em{margin-left:auto;font:700 11px Inter;color:#a9791d;border:1px dashed #c8952b;border-radius:6px;padding:4px 7px}
+.cta{position:absolute;inset:auto 0 0;padding:14px 20px 32px;background:#fff;border-top:1px solid #c9daeb;justify-content:space-between}.cta b{display:block;font-size:14px}.cta small{font-size:12px;color:#566673}.cta span{padding:14px 26px;border-radius:99px;background:#0c2f4e;color:#fff;font-weight:700}
+/* confirmed */
+.ok{background:linear-gradient(#1b5e8f,#0c2f4e);padding:84px 20px 0;text-align:center;color:#fff}
+.tick{width:88px;height:88px;margin:0 auto 20px;border-radius:44px;background:linear-gradient(#2e7d5b,#40916c);display:grid;place-items:center;font-size:48px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.ok h2{font-size:24px;line-height:30px}.ok>p{color:rgba(255,255,255,.74);margin:6px 0 22px}
+.pass{position:relative;background:#fff;color:#12242f;border-radius:28px;padding:20px;text-align:left;box-shadow:0 22px 40px rgba(0,0,0,.24)}
+.pass .lab{font-size:11px;line-height:16px;color:#566673}.pass .code{font-size:18px;font-weight:700;color:#0c2f4e}.pass .st{margin-left:auto;width:40px;height:40px;border-radius:20px;background:#f7edd8;color:#0c2f4e;display:grid;place-items:center;font-size:18px}
+.dash{margin:18px 0 16px;border-top:2px dashed #c9daeb;position:relative}.dash::before,.dash::after{content:'';position:absolute;top:-11px;width:20px;height:20px;border-radius:10px;background:#15496f;left:-30px}.dash::after{left:auto;right:-30px}
+.cells{display:flex}.cells div{flex:1}.cells small{font-size:10px;letter-spacing:.5px;color:#8b9eac;font-weight:500;text-transform:uppercase}.cells b{display:block;font-size:13px}
+.dc{display:inline-flex;gap:6px;align-items:center;margin-top:16px;padding:5px 11px;border-radius:99px;background:#f7edd8;color:#0c2f4e;font-size:11px;font-weight:700}
+.next{margin-top:16px;padding:18px 20px;border-radius:22px;background:#fff;color:#12242f;text-align:left}.next>b{display:block;margin-bottom:8px}.next div{gap:12px;padding:5px 0;font-size:11px;line-height:17px;color:#566673}.next i{width:30px;height:30px;border-radius:15px;background:#eef3f8;color:#0c2f4e;display:grid;place-items:center;font-size:15px}
+.gold{margin-top:18px;padding:15px;border-radius:99px;background:#f9a91b;color:#0c2f4e;font-weight:700}
+/* bill */
+.save{margin:16px 20px 0;padding:14px 16px;gap:12px;border-radius:22px;background:#e2f0e9;color:#1f6a4b}.save b{display:block}.save small{font-size:12px;line-height:17px;display:block;color:#3b7a5f}
+.rc{margin:16px 20px;padding:20px;background:#fff;border-radius:6px;box-shadow:0 12px 24px rgba(12,47,78,.12)}.rc p{display:flex;justify-content:space-between;padding:6px 0;color:#566673;font-size:13px}.rc p b{color:#12242f;font-weight:600}.rc .g{color:#2e7d5b}.rc .t{margin-top:10px;padding-top:14px;border-top:2px dashed #c9daeb;color:#0c2f4e;font:700 17px Inter}.rc .t b{color:#0c2f4e;font:600 24px Fraunces}
+.offer{margin:0 20px;padding:13px 14px;gap:12px;border-radius:16px;border:1.5px solid #0c2f4e;background:#fff}.offer b{display:block}.offer small{display:block;font-size:12px;line-height:17px;color:#566673}.best{font:700 9px Inter;background:#f9a91b;color:#0c2f4e;border-radius:5px;padding:3px 6px;margin-left:8px}
+</style>
+</head>
+<body>
+<!-- HomeScreen.jsx -->
+<div class="s" id="home">
+  <div class="bar">9:41<span><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full" style="font-size:24px"></ion-icon></span></div>
+  <div class="navy">
+    <img class="bg" src="app-banner.webp" />
+    <div class="brand"><i></i><img src="../src/assets/hungora-wordmark.png" /><i></i></div>
+    <div class="row top"><div class="row" style="gap:5px;font-weight:600;font-size:15px"><ion-icon name="location" style="color:#f9a91b"></ion-icon>Adyar, Chennai<ion-icon name="chevron-down" style="color:#9db4cb"></ion-icon></div><div class="row" style="gap:12px"><div class="bell"><ion-icon name="notifications-outline"></ion-icon></div><div class="av">A</div></div></div>
+    <div class="row search"><ion-icon name="search" style="font-size:18px"></ion-icon><b>Restaurants, cuisines, a dish…</b><div class="mic"><ion-icon name="mic-outline"></ion-icon></div></div>
+    <div class="promo"><div class="row"><span>UP TO</span><big class="gd">60%</big><span class="gd">OFF</span><span class="a">AT TOP-TIER<br>RESTAURANTS</span></div><p>Good Moments. <b class="gd">Great Food.</b></p></div>
+  </div>
+  <div class="qa"><div><ion-icon name="calendar-outline" style="font-size:22px"></ion-icon><b>Book a Table</b><small>Reserve ahead <ion-icon name="arrow-forward"></ion-icon></small></div><div><ion-icon name="restaurant-outline" style="font-size:22px"></ion-icon><b>Dine In</b><small>Walk in &amp; pay bill <ion-icon name="arrow-forward"></ion-icon></small></div></div>
+  <div class="chips"><span>North Indian</span><span>South Indian</span><span>Italian</span><span>Chinese</span></div>
+  <div class="f" style="font-size:20px;padding:0 20px">What's on your mind?</div>
+  <div class="tiles"><div><img src="https://images.unsplash.com/photo-1691171047312-d809eccef46d?w=300&h=300&fit=crop" /><b>Quick Bites</b></div><div><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=300&h=300&fit=crop" /><b>Family Dining</b></div><div><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300&h=300&fit=crop" /><b>Date Night</b></div></div>
+  <div class="nav"><div class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0c2f4e"><path d="M4 2h1.6v6h1.2V2h1.6v6h1.2V2h1.4v7a3.6 3.6 0 0 1-2.6 3.4V22H6.200V12.400A3.600 3.600 0 0 1 3.600 9V2ZM19.500 2v20H17v-7h-2.500V7c0-3 2-5 5-5Z"/></svg>Dine Out</div><div><ion-icon name="flash-outline"></ion-icon>Quick</div><div class="mid"><i><ion-icon name="receipt-outline"></ion-icon></i>Pay Bill</div><div><ion-icon name="pricetag-outline"></ion-icon>Offers</div><div><ion-icon name="calendar-outline"></ion-icon>Bookings</div></div>
+  <div class="homebar"></div>
+</div>
+<!-- BookingScreen.jsx -->
+<div class="s" id="reserve">
+  <div class="bar">9:41<span><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full" style="font-size:24px"></ion-icon></span></div>
+  <div class="row hd"><ion-icon name="arrow-back"></ion-icon><div><b>Reserve Table</b><small>Marina Terrace</small></div></div>
+  <div class="row steps"><b class="on">1</b><i class="on"></i><b class="on">2</b><i class="on"></i><b class="on">3</b><i></i><b>4</b></div>
+  <div class="sec"><h4><ion-icon name="calendar-outline"></ion-icon>Select Date</h4><div class="days"><div>Thu<b>24</b>Dec</div><div class="on">Fri<b>25</b>Dec</div><div>Sat<b>26</b>Dec</div><div>Sun<b>27</b>Dec</div><div>Mon<b>28</b>Dec</div></div></div>
+  <div class="sec"><h4><ion-icon name="people-outline"></ion-icon>Number of Guests</h4><div class="gs"><b>1</b><b class="on">2</b><b>3</b><b>4</b><b>5</b><b>6</b></div></div>
+  <div class="sec"><h4><ion-icon name="time-outline"></ion-icon>Select Time</h4><div class="ts"><span>7:00 PM</span><span class="on">7:30 PM</span><span>8:00 PM</span><span class="off">8:30 PM</span><span>9:00 PM</span><span>9:30 PM</span></div></div>
+  <div class="sec"><h4><ion-icon name="pricetag-outline"></ion-icon>Deals available</h4><div class="row deal"><i><ion-icon name="pricetag"></ion-icon></i><div><b>25% off</b><small>Weekday dinner</small></div><em>DINE25</em></div></div>
+  <div class="row cta"><div><b>Fri 25 Dec • 7:30 PM</b><small>2 guests • Marina Terrace</small></div><span>Continue →</span></div>
+  <div class="homebar"></div>
+</div>
+<!-- BookingSuccessScreen.jsx -->
+<div class="s ok light" id="confirmed">
+  <div class="bar">9:42<span><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full" style="font-size:24px"></ion-icon></span></div>
+  <div class="tick"><ion-icon name="checkmark"></ion-icon></div>
+  <h2>Booking Confirmed</h2><p>Your table is reserved. See you there!</p>
+  <div class="pass"><div class="row"><div><div class="lab">Booking ID</div><div class="code">#DS28451907</div></div><div class="st"><ion-icon name="restaurant"></ion-icon></div></div>
+    <b style="display:block;margin-top:14px">Marina Terrace</b><div class="lab">Marina Beach Road, Chennai</div><div class="dash"></div>
+    <div class="cells"><div><small>Date</small><b>Fri, 25 Dec</b></div><div><small>Time</small><b>7:30 PM</b></div><div><small>Guests</small><b>2</b></div></div>
+    <div class="dc"><ion-icon name="pricetag" style="color:#c8952b"></ion-icon>25% off</div></div>
+  <div class="next"><b>What’s next</b><div class="row"><i><ion-icon name="mail-outline"></ion-icon></i>Confirmation sent to your email and phone.</div><div class="row"><i><ion-icon name="qr-code-outline"></ion-icon></i>Show your Booking ID at the restaurant desk.</div><div class="row"><i><ion-icon name="wallet-outline"></ion-icon></i>Pay your bill via Hungora to earn reward coins.</div></div>
+  <div class="gold">View My Bookings</div>
+  <div class="homebar"></div>
+</div>
+<!-- PayBillReviewScreen.jsx -->
+<div class="s" id="bill" style="background:#eef4fa">
+  <div class="bar">9:58<span><ion-icon name="cellular"></ion-icon><ion-icon name="wifi"></ion-icon><ion-icon name="battery-full" style="font-size:24px"></ion-icon></span></div>
+  <div class="row hd"><ion-icon name="arrow-back"></ion-icon><div><b>Pay Bill</b><small>Marina Terrace</small></div></div>
+  <div class="row save"><span style="font-size:22px">🎉</span><div><b>Yay! You’re saving ₹600</b><small>25% off applied to this bill</small></div></div>
+  <div class="f" style="font-size:18px;padding:22px 20px 12px">Offers for you</div>
+  <div class="row offer"><ion-icon name="radio-button-on" style="font-size:21px;color:#0c2f4e"></ion-icon><div><b>25% off <span class="best">BEST</span></b><small>Weekday dinner</small></div><b style="margin-left:auto;color:#2e7d5b">−₹600</b></div>
+  <div class="rc"><div class="f" style="font-size:18px">Bill summary</div><div style="font-size:11px;color:#8b9eac;margin-bottom:8px">Marina Terrace · 25 Dec 2026, 9:58 PM</div><p>Bill amount<b>₹2,400</b></p><p>Offer discount<b class="g">−₹600</b></p><p>Tip for the staff<b>₹50</b></p><p class="t">To pay<b>₹1,850</b></p></div>
+  <div class="row cta"><div><b class="f" style="font-size:20px;line-height:26px">₹1,850</b><small>You save ₹600</small></div><span>Proceed to pay</span></div>
+  <div class="homebar"></div>
+</div>
+</body>
+</html>

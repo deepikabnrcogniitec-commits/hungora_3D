@@ -35,7 +35,7 @@ function Badge({ label, look, at }: { label: string; look: 'free' | 'off' | 'cho
         c.fillStyle = off ? '#a4aeb8' : '#0b1c2c'
         c.textAlign = 'center'
         c.textBaseline = 'middle'
-        c.font = `700 ${label.length > 2 ? 66 : 88}px Catamaran, sans-serif`
+        c.font = `700 ${label.length > 2 ? 66 : 88}px Figtree, sans-serif`
         c.fillText(label, 96, 104)
         if (off) {
           c.beginPath()

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Wordmark from './Wordmark'
 import Mark from '../shell/Mark'
 import { pageHref } from '../lib/links'
+import { IconCalendar } from './Icons'
 
 const links = [
   { label: 'About us', href: '#about' },
@@ -57,6 +58,9 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
         <nav className="nav__links" aria-label="Main">
           {items}
         </nav>
+        <a href="/bookings" className="nav__mine" aria-label="My bookings" title="My bookings">
+          <IconCalendar size={22} />
+        </a>
         <a href="/restaurants" className="btn btn-primary">
           Find a table
         </a>

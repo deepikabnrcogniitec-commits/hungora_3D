@@ -2,7 +2,8 @@ import { useMemo } from 'react'
 import { Batch, Model, type At } from './Batch'
 import { PhoneModel } from './PhoneModel'
 import { drawCard } from '../core/textures'
-import { bell, billFolder, coin, hourglass, padlock, pin, takeawayBag, wallet } from '../models/objects'
+import { printMark } from '../core/brand'
+import { bell, billFolder, coin, hourglass, padlock, phoneStand, pin, takeawayBag, wallet } from '../models/objects'
 import { cloche } from '../models/food'
 import { tentCard } from '../models/tableware'
 
@@ -21,17 +22,15 @@ function Card({ big, small }: { big: string; small?: string }) {
   const face = useMemo(
     () =>
       drawCard(400, 480, (c) => {
-        c.fillStyle = '#f4ecdf'
+        c.fillStyle = '#d9e1ea'
         c.fillRect(0, 0, 400, 480)
-        c.strokeStyle = '#a9813f'
-        c.lineWidth = 3
-        c.strokeRect(22, 22, 356, 436)
+        printMark(c, 178, 44, 48)
         c.fillStyle = '#0c2f4e'
         c.textAlign = 'center'
-        c.font = `${big.length > 9 ? 62 : big.length > 4 ? 74 : 138}px Marcellus, Georgia, serif`
+        c.font = `600 ${big.length > 9 ? 48 : big.length > 4 ? 62 : 118}px Sora, sans-serif`
         c.fillText(big, 200, small ? 262 : 262)
         if (small) {
-          c.font = '600 32px Catamaran, sans-serif'
+          c.font = '600 32px Figtree, sans-serif'
           c.fillText(small, 200, 328)
         }
       }),
@@ -53,18 +52,17 @@ function MenuCard() {
   const face = useMemo(
     () =>
       drawCard(600, 840, (c) => {
-        c.fillStyle = '#f4ecdf'
+        c.fillStyle = '#d9e1ea'
         c.fillRect(0, 0, 600, 840)
-        c.strokeStyle = '#a9813f'
-        c.lineWidth = 3
-        c.strokeRect(26, 26, 548, 788)
+        printMark(c, 68, 62, 74)
         c.fillStyle = '#0c2f4e'
         c.textAlign = 'center'
-        c.font = '62px Marcellus, Georgia, serif'
-        c.fillText('Menu', 300, 128)
+        c.font = '500 52px Sora, sans-serif'
+        c.textAlign = 'right'
+        c.fillText('Menu', 532, 124)
         const rows = [['Idli & filter coffee', '₹110'], ['Ghee roast dosa', '₹150'], ['Medu vada', '₹80'], ['Hyderabadi dum biryani', '₹380'], ['Banana leaf meals', '₹220'], ['Kerala sadya', '₹350'], ['Kuzhi paniyaram', '₹120'], ['Curd rice', '₹110']]
         rows.forEach(([n, p], i) => {
-          c.font = '600 31px Catamaran, sans-serif'
+          c.font = '600 31px Figtree, sans-serif'
           c.textAlign = 'left'
           c.fillText(n, 68, 226 + i * 72)
           c.textAlign = 'right'
@@ -92,16 +90,7 @@ function Bag() {
   const face = useMemo(
     () =>
       drawCard(512, 512, (c) => {
-        c.scale(0.86, 0.86)
-        c.translate(-358 + 25, -274 + 5)
-        c.fillStyle = '#0c2f4e'
-        c.beginPath()
-        c.roundRect(364, 289, 150, 563, 30)
-        c.fill()
-        c.fill(new Path2D('M500 547H865a30 30 0 0 1 30 30V822a30 30 0 0 1-30 30H779a30 30 0 0 1-30-30V663a6 6 0 0 0-6-6H500Z'))
-        c.fillRect(783, 468, 29, 82)
-        c.fillStyle = '#cd302b'
-        c.fill(new Path2D('M787 471A97 97 0 1 1 809 471V436q0-4 4-7a43 53 0 1 0-30 0q4 3 4 7Z'), 'evenodd')
+        printMark(c, 18, 5, 502)
       }),
     [],
   )
@@ -122,9 +111,12 @@ function make(name: PropName) {
   switch (name) {
     case 'phone':
       return (
-        <group position-y={0.085} rotation-x={-0.16}>
-          <PhoneModel />
-        </group>
+        <>
+          <Model parts={phoneStand()} />
+          <group position-y={0.0905} rotation-x={-0.16}>
+            <PhoneModel screen="reserve" />
+          </group>
+        </>
       )
     case 'hourglass':
       return <Model parts={hourglass()} />

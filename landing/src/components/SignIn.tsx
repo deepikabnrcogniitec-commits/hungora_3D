@@ -77,6 +77,7 @@ export default function SignIn({ title: Title = 'h3' }: { title?: 'h2' | 'h3' })
         {mode === 'register' && field('phone', 'Phone number (optional)', { type: 'tel', autoComplete: 'tel' })}
         {mode === 'email' && field('password', 'Password', { type: 'password', required: true, autoComplete: 'current-password' })}
         {mode === 'register' && field('password', 'Password, 8 or more characters with a capital letter and a number', { type: 'password', required: true, minLength: 8, autoComplete: 'new-password' })}
+        {mode === 'phone' && <p>We will text you a 6-digit code. No password needed.</p>}
         {note && <p role="status">{note}</p>}
         {error && (
           <p className="form-error" role="alert">

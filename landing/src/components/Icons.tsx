@@ -305,3 +305,30 @@ export function IconX({ size, className }: IconProps) {
     </svg>
   )
 }
+
+export function IconSearch({ size, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M16.500 16.500 21 21" />
+    </svg>
+  )
+}
+
+export function IconHome({ size, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M4 10.500 12 4l8 6.500V19a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19v-8.500Z" />
+      <path d="M9.500 20.500V14h5v6.500" />
+    </svg>
+  )
+}
+
+export function IconPhone({ size, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <rect x="6.500" y="2.500" width="11" height="19" rx="2.800" />
+      <path d="M10.500 18.500h3" />
+    </svg>
+  )
+}

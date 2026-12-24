@@ -37,7 +37,7 @@ export default function BookPage() {
   }, [tables, selected])
 
   return (
-    <Page stage={{ scene: SeatingScene, shots, poster: 'book', opening: [-0.8, 0.5, -0.8] }}>
+    <Page tabs={!restaurant} stage={{ scene: SeatingScene, shots, poster: 'book', opening: [-0.8, 0.5, -0.8] }}>
       <Reserve restaurant={restaurant} error={error} />
     </Page>
   )

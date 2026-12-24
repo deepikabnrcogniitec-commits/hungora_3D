@@ -19,7 +19,7 @@ export function Tablet() {
     () =>
       drawCard(1400, 1000, (c) => {
         const text = (s: string, x: number, y: number, size: number, colour: string, weight = 500, align: CanvasTextAlign = 'left') => {
-          c.font = `${weight} ${size}px Catamaran, sans-serif`
+          c.font = `${weight} ${size}px Figtree, sans-serif`
           c.fillStyle = colour
           c.textAlign = align
           c.fillText(s, x, y)

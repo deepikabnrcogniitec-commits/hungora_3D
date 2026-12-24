@@ -1,70 +1,114 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { useTexture } from '@react-three/drei'
+import * as THREE from 'three'
 import { Model } from './Batch'
-import { PHONE, phone } from '../models/objects'
-import { drawCard } from '../core/textures'
+import { PHONE, phone, roundedRect } from '../models/objects'
+import { APP_SCREENS, appScreenSrc, appStore, type AppScreen } from '../appScreens'
+import { prefersReducedMotion } from '../core/quality'
 
-const W = 390
-const H = 830
-
-/** Rounded-rectangle helper for the drawn phone screens. */
-function panel(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string) {
-  c.fillStyle = fill
-  c.beginPath()
-  c.roundRect(x, y, w, h, r)
-  c.fill()
+const dress = (t: THREE.Texture, sharp: number) => {
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = sharp
+  return t
 }
 
-/** The Hungora booking screen shown in the site's app section. */
-function bookingScreen(c: CanvasRenderingContext2D) {
-  const text = (s: string, x: number, y: number, size: number, colour: string, weight = 500, align: CanvasTextAlign = 'left') => {
-    c.font = `${weight} ${size}px Catamaran, system-ui, sans-serif`
-    c.fillStyle = colour
-    c.textAlign = align
-    c.fillText(s, x, y)
-  }
-  c.scale(2, 2)
-  panel(c, 0, 0, W, H, 46, '#0c2f4e')
-  text('HUNGORA', 28, 88, 27, '#f9a91b', 800)
-  text('Chennai', W - 28, 87, 17, '#c7d5e2', 500, 'right')
-  panel(c, 22, 116, W - 44, 246, 26, '#123f66')
-  const g = c.createLinearGradient(0, 116, 0, 362)
-  g.addColorStop(0, '#d98f3e')
-  g.addColorStop(0.55, '#7a3d1d')
-  g.addColorStop(1, '#1b2a3c')
-  c.fillStyle = g
-  c.beginPath()
-  c.roundRect(22, 116, W - 44, 246, 26)
-  c.fill()
-  text('Tonight', 44, 292, 16, '#ffd596', 600)
-  text('The Brass Table', 44, 322, 28, '#ffffff', 700)
-  text('4.8  Modern Indian', 44, 346, 16, '#e7dccb')
-  ;['7:00', '8:00', '8:30', '9:00'].forEach((t, i) => {
-    const x = 22 + i * 88
-    panel(c, x, 388, 80, 48, 24, i === 1 ? '#f9a91b' : '#1b4268')
-    text(t, x + 40, 419, 18, i === 1 ? '#0c2f4e' : '#dbe6f0', 700, 'center')
+/** A flat rounded panel whose picture fills it edge to edge. */
+function panel(w: number, h: number, r: number) {
+  const g = new THREE.ShapeGeometry(roundedRect(w, h, r), 16)
+  const pos = g.attributes.position
+  const uv = g.attributes.uv as THREE.BufferAttribute
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / w + 0.5, pos.getY(i) / h + 0.5)
+  return g
+}
+
+/**
+ * The visitor's phone, running the Hungora app, upright with its centre at the origin. With no `screen` it follows
+ * appStore and slides from one screen to the next, as the app does.
+ */
+export function PhoneModel({ screen }: { screen?: AppScreen }) {
+  const sharp = useThree((s) => s.gl.capabilities.getMaxAnisotropy())
+  const invalid = useRef(true)
+  const first = useTexture(appScreenSrc(screen ?? 'home'))
+  const { w, h, d, r, bezel } = PHONE
+  const glass = useMemo(() => panel(w - bezel * 2, h - bezel * 2, r - bezel), [w, h, r, bezel])
+  const island = useMemo(() => new THREE.ShapeGeometry(roundedRect(0.0225, 0.0066, 0.0033), 12), [])
+  const slide = useMemo(() => ({ uNext: { value: first }, uSlide: { value: 0 } }), [first])
+
+  // Lit from within, under a sheet of glass that still catches the room's lamps.
+  const material = useMemo(() => {
+    const m = new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: dress(first, sharp), emissiveIntensity: 1, roughness: 0.16, clearcoat: 0.5, clearcoatRoughness: 0.04, envMapIntensity: 0.55 })
+    m.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, slide)
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uNext;\nuniform float uSlide;').replace(
+        '#include <emissivemap_fragment>',
+        `vec2 hgUv = vec2(vEmissiveMapUv.x + uSlide, vEmissiveMapUv.y);
+         vec2 hgOld = vec2(vEmissiveMapUv.x + uSlide * 0.3, vEmissiveMapUv.y);
+         vec3 hgA = texture2D(emissiveMap, hgOld).rgb * (1.0 - uSlide * 0.45);
+         vec3 hgB = texture2D(uNext, vec2(hgUv.x - 1.0, hgUv.y)).rgb;
+         totalEmissiveRadiance *= hgUv.x > 1.0 ? hgB : hgA;`,
+      )
+    }
+    return m
+  }, [first, sharp, slide])
+  useEffect(() => () => material.dispose(), [material])
+
+  // The other screens arrive after the page is up.
+  useEffect(() => {
+    if (screen) return
+    const loader = new THREE.TextureLoader()
+    const loaded = new Map<AppScreen, THREE.Texture>([['home', first]])
+    let alive = true
+    let target: AppScreen = 'home'
+    const show = () => {
+      const want = appStore.get().screen
+      const t = loaded.get(want)
+      if (!t || want === target) return
+      if (slide.uSlide.value > 0) material.emissiveMap = slide.uNext.value
+      target = want
+      slide.uNext.value = t
+      slide.uSlide.value = prefersReducedMotion() ? 1 : 0.0001
+      invalid.current = true
+    }
+    const wait = window.setTimeout(() => {
+      APP_SCREENS.slice(1).forEach((name) =>
+        loader.load(appScreenSrc(name), (t) => {
+          if (!alive) return t.dispose()
+          loaded.set(name, dress(t, sharp))
+          show()
+        }),
+      )
+    }, 1200)
+    const id = window.setInterval(show, 80)
+    return () => {
+      alive = false
+      window.clearTimeout(wait)
+      window.clearInterval(id)
+      loaded.forEach((t, name) => name !== 'home' && t.dispose())
+    }
+  }, [screen, first, material, sharp, slide])
+
+  const time = useRef(0)
+  useFrame((_, dt) => {
+    if (slide.uSlide.value <= 0) return
+    if (invalid.current) {
+      invalid.current = false
+      time.current = slide.uSlide.value >= 1 ? 1 : 0
+    }
+    time.current = Math.min(1, time.current + dt / 0.55)
+    slide.uSlide.value = Math.max(0.0001, 1 - Math.pow(1 - time.current, 3))
+    if (time.current >= 1) {
+      material.emissiveMap = slide.uNext.value
+      slide.uSlide.value = 0
+    }
   })
-  text('Guests', 28, 496, 18, '#9fb4c7')
-  text('2 people', W - 28, 496, 19, '#ffffff', 700, 'right')
-  c.fillStyle = 'rgba(255,255,255,.12)'
-  c.fillRect(28, 520, W - 56, 1)
-  text('Best price applied', 28, 558, 18, '#9fb4c7')
-  text('−25%', W - 28, 558, 19, '#7ddca9', 700, 'right')
-  panel(c, 22, 606, W - 44, 68, 34, '#f9a91b')
-  text('Reserve table', W / 2, 648, 21, '#0c2f4e', 800, 'center')
-  panel(c, W / 2 - 60, H - 22, 120, 5, 3, 'rgba(255,255,255,.55)')
-  panel(c, W / 2 - 46, 16, 92, 26, 13, '#04070b')
-}
 
-/** A phone showing the Hungora app, standing upright with its centre at the origin. */
-export function PhoneModel() {
-  const screen = useMemo(() => drawCard(W * 2, H * 2, bookingScreen), [])
-  const { w, h, d } = PHONE
   return (
     <group>
       <Model parts={phone()} />
-      <mesh position-z={d / 2 + 0.0012}>
-        <planeGeometry args={[w - 0.005, h - 0.005]} />
-        <meshStandardMaterial map={screen} emissiveMap={screen} emissive="#fff" emissiveIntensity={0.75} roughness={0.12} transparent />
+      <mesh geometry={glass} material={material} position-z={d / 2 + 0.00022} />
+      <mesh geometry={island} position={[0, h / 2 - bezel - 0.0066, d / 2 + 0.00034]}>
+        <meshStandardMaterial color="#020304" roughness={0.25} />
       </mesh>
     </group>
   )

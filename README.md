@@ -125,6 +125,8 @@ Every page is set in the same 3D restaurant. All of it is drawn by code in `land
 | `scenes` | One small file per page: which objects that page adds |
 
 - Each page lists its camera positions (`shots`) next to its sections; the camera moves between them as the page scrolls.
+- The phone in the scene shows the app's own screens, from `landing/public/3d/app`. They are drawn in `landing/scripts/app-screens.html`: change that page, photograph each screen at 390 x 844, and save it over the matching `.webp`.
+- Colours and fonts are set once at the top of `landing/src/index.css`. They come from the logo: navy, gold and red.
 - Phones and slower computers get a lighter scene. Devices without 3D, or with data saver on, get a still picture from `landing/public/3d/posters` and the whole page still works.
 - Add `?quality=high`, `mid`, `low` or `none` to any address to see each version.
 - Lights are never added or removed while a page is open. Doing so rebuilds every material and freezes the page; dim them to 0 instead.

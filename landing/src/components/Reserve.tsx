@@ -151,6 +151,7 @@ export default function Reserve({ restaurant: r, error }: { restaurant: Restaura
                 </fieldset>
               ),
           )}
+          {!loading && !loadError && open.length > 0 && <p className="seats__note">Nothing is booked until you confirm on the last step.</p>}
           {!loading && !loadError && !open.length && <p className="lead">No times are left on this day. Please choose another.</p>}
           {loadError && (
             <div className="notice" role="alert">
@@ -160,11 +161,6 @@ export default function Reserve({ restaurant: r, error }: { restaurant: Restaura
               </button>
             </div>
           )}
-          <div className="actions">
-            <a className="btn btn-primary" href="#table" aria-disabled={!time} onClick={(e) => !time && e.preventDefault()}>
-              {time ? 'Choose your table' : 'Pick a time to go on'} {time && <IconArrowRight size={18} />}
-            </a>
-          </div>
         </div>
       </section>
 
@@ -221,13 +217,10 @@ export default function Reserve({ restaurant: r, error }: { restaurant: Restaura
               <p className="seats__note">The room is an illustration. Table numbers, sizes and availability come from {r.name}.</p>
             </>
           )}
-          <div className="actions">
-            <a className="btn btn-primary" href={time ? '#confirm' : '#when'}>
-              {time ? (table ? `Continue with ${table.name || `table ${table.number}`}` : 'Continue') : 'Pick a time first'} <IconArrowRight size={18} />
-            </a>
-          </div>
         </div>
       </section>
+
+      <SoFar date={date} time={time} guests={guests} table={table} />
 
       <section id="confirm" className="card-section">
         <div className="paper confirm">
@@ -266,6 +259,48 @@ export default function Reserve({ restaurant: r, error }: { restaurant: Restaura
         </div>
       </section>
     </>
+  )
+}
+
+/** A strip that follows the guest through the page: what is chosen so far, and the next step. */
+function SoFar({ date, time, guests, table }: { date: string; time: string; guests: number; table?: Table }) {
+  const [at, setAt] = useState('when')
+  useEffect(() => {
+    const watch = new IntersectionObserver((all) => all.forEach((e) => e.isIntersecting && setAt(e.target.id)), { rootMargin: '-50% 0px -49% 0px' })
+    ;['when', 'table', 'confirm'].forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) watch.observe(el)
+    })
+    return () => watch.disconnect()
+  }, [])
+  const day = date ? new Date(`${date}T00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Choose a day'
+  const next = !time ? '#when' : at === 'when' ? '#table' : '#confirm'
+  return (
+    <nav className="sofar" aria-label="Your booking so far" data-hide={at === 'confirm'}>
+      <ol>
+        <li>
+          <a href="#when" aria-current={at === 'when' ? 'step' : undefined}>
+            <small>{time ? day : 'When'}</small>
+            <strong>{time || day}</strong>
+          </a>
+        </li>
+        <li>
+          <a href="#when">
+            <small>Guests</small>
+            <strong>{guests}</strong>
+          </a>
+        </li>
+        <li>
+          <a href="#table" aria-current={at === 'table' ? 'step' : undefined}>
+            <small>Table</small>
+            <strong>{table ? table.name || table.number : 'Any table'}</strong>
+          </a>
+        </li>
+      </ol>
+      <a className="btn" href={next} aria-disabled={!time && at === 'when'}>
+        {!time ? 'Pick a time' : at === 'when' ? 'Choose your table' : 'Continue'}
+      </a>
+    </nav>
   )
 }
 

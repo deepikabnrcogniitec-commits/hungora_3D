@@ -17,8 +17,7 @@
   width: 300px;
   height: 210px;
   object-fit: cover;
-  border: 6px solid #735839;
-  border-radius: 2px;
+  border-radius: 12px;
 }
 .dish__label {
   display: block;
@@ -26,7 +25,7 @@
 }
 .dish__name {
   display: block;
-  font: 400 1.35rem/1.25 var(--display);
+  font: 500 1.08rem/1.3 var(--display);
 }
 .dish__meta {
   display: flex;

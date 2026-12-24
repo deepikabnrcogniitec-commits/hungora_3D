@@ -3,16 +3,55 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { Builder, box, cyl, lathe, model } from '../core/geometry'
 import { cushionShape } from './furniture'
 
-export const PHONE = { w: 0.078, h: 0.162, d: 0.0085 }
+export const PHONE = { w: 0.078, h: 0.1688, d: 0.0084, r: 0.0132, bezel: 0.0026 }
 
-/** Phone body. The lit screen is a separate plane, so each scene can show its own screen. */
+export function roundedRect(w: number, h: number, r: number) {
+  const s = new THREE.Shape()
+  const [x, y] = [w / 2, h / 2]
+  s.moveTo(-x + r, -y)
+  s.lineTo(x - r, -y)
+  s.absarc(x - r, -y + r, r, -Math.PI / 2, 0, false)
+  s.lineTo(x, y - r)
+  s.absarc(x - r, y - r, r, 0, Math.PI / 2, false)
+  s.lineTo(-x + r, y)
+  s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI, false)
+  s.lineTo(-x, -y + r)
+  s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5, false)
+  return s
+}
+
+const slab = (w: number, h: number, d: number, r: number, edge: number) => {
+  const g = new THREE.ExtrudeGeometry(roundedRect(w - edge * 2, h - edge * 2, r - edge), { depth: d - edge * 2, bevelEnabled: true, bevelSize: edge, bevelThickness: edge, bevelSegments: 5, curveSegments: 14 })
+  return g.translate(0, 0, -(d - edge * 2) / 2)
+}
+
+/** Phone body: a titanium band between two sheets of glass, with its keys and cameras. The screen is added on top. */
 export const phone = model(() => {
-  const { w, h, d } = PHONE
-  return new Builder()
-    .add('steel', new RoundedBoxGeometry(w, h, d, 5, 0.004))
-    .add('black', box(w - 0.002, h - 0.002, d + 0.0006, 0.004))
-    .build()
+  const { w, h, d, r } = PHONE
+  const b = new Builder()
+    .add('titanium', slab(w, h, d, r, 0.0016))
+    .add('gloss', new THREE.ShapeGeometry(roundedRect(w - 0.0026, h - 0.0026, r - 0.0013), 16), { p: [0, 0, d / 2 + 0.00008] })
+    .add('gloss', new THREE.ShapeGeometry(roundedRect(w - 0.0026, h - 0.0026, r - 0.0013), 16), { p: [0, 0, -d / 2 - 0.00008], r: [0, Math.PI, 0] })
+  // volume and action keys on the left, power on the right
+  for (const [y, len] of [[0.046, 0.0062], [0.0315, 0.011], [0.0175, 0.011]]) b.add('titanium', box(0.0012, len, 0.0026, 0.0005), { p: [-w / 2 - 0.0002, y, 0] })
+  b.add('titanium', box(0.0012, 0.0175, 0.0026, 0.0005), { p: [w / 2 + 0.0002, 0.026, 0] })
+  // antenna breaks in the band
+  for (const s of [-1, 1]) for (const y of [h / 2 - 0.0185, -h / 2 + 0.0185]) b.add('black', box(0.0004, 0.0009, d - 0.0024), { p: [s * (w / 2 - 0.0001), y, 0] })
+  // cameras
+  b.add('gloss', box(0.034, 0.034, 0.0016, 0.0007), { p: [w / 2 - 0.0212, h / 2 - 0.0212, -d / 2 - 0.0007] })
+  for (const [x, y] of [[0.0133, 0.0287], [0.0133, 0.0137], [0.0287, 0.0212]]) b.add('titanium', cyl(0.0066, 0.0066, 0.0022, 28), { p: [w / 2 - x, h / 2 - y, -d / 2 - 0.0016], r: [Math.PI / 2, 0, 0] })
+  return b.build()
 })
+
+/** A small brass easel that holds the phone up on a table, its foot at the origin. */
+export const phoneStand = model(() =>
+  new Builder()
+    .add('brass', box(0.05, 0.005, 0.07, 0.002), { p: [0, 0.0025, -0.012] })
+    .add('brass', box(0.007, 0.0085, 0.003, 0.0012), { p: [-0.017, 0.0072, 0.0215] })
+    .add('brass', box(0.007, 0.0085, 0.003, 0.0012), { p: [0.017, 0.0072, 0.0215] })
+    .add('brass', box(0.03, 0.105, 0.004, 0.0015), { p: [0, 0.054, -0.0075], r: [-0.16, 0, 0] })
+    .build(),
+)
 
 /** Map pin for discovery. */
 export const pin = model(() =>

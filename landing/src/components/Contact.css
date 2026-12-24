@@ -1,6 +1,6 @@
 .contact__value {
   display: block;
-  font: 400 clamp(1.6rem, 2.7vw, 2.5rem) / 1.25 var(--display);
+  font: 500 clamp(1.3rem, 2.1vw, 1.9rem) / 1.35 var(--display);
   overflow-wrap: anywhere;
 }
 a.contact__value:hover {
@@ -15,12 +15,12 @@ a.contact__value:hover {
 .contact__office iframe {
   width: 100%;
   height: min(62vh, 540px);
-  border: 8px solid #735839;
-  border-radius: 3px;
+  border: 0;
+  border-radius: 12px;
 }
 .contact__slogan {
   margin-top: 44px;
-  font: 400 1.4rem/1.4 var(--display);
+  font: 500 1.15rem/1.4 var(--display);
 }
 .contact__slogan sup {
   font-size: 0.5em;

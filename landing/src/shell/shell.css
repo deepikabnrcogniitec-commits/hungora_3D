@@ -60,7 +60,7 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  background: #062c4c;
+  background: var(--navy);
   animation: lift 1s cubic-bezier(0.76, 0, 0.24, 1) 1.95s forwards;
 }
 .opening .mark {
@@ -73,7 +73,7 @@
 }
 .opening p {
   margin-top: 8px;
-  font: 400 clamp(1.15rem, 2vw, 1.5rem) / 1.3 var(--display);
+  font: 500 clamp(1rem, 1.6vw, 1.25rem) / 1.3 var(--display);
   animation: rise 0.8s var(--ease) 1.05s both;
 }
 .opening .mark__bar {
@@ -158,7 +158,7 @@
 }
 .nav--solid,
 .nav--open {
-  background: rgba(7, 16, 26, 0.94);
+  background: rgba(6, 27, 48, 0.94);
   box-shadow: 0 1px 0 var(--line);
 }
 .nav__inner {
@@ -210,6 +210,17 @@
   min-height: 44px;
   padding: 8px 22px;
 }
+.nav__mine {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: background 0.25s;
+}
+.nav__mine:hover {
+  background: rgba(214, 230, 246, 0.12);
+}
 .nav__burger {
   display: none;
   width: 46px;
@@ -248,14 +259,15 @@
 .nav__menu a:not(.btn) {
   padding: 15px 0;
   border-bottom: 1px solid var(--line);
-  font: 400 1.6rem/1.2 var(--display);
+  font: 500 1.3rem/1.2 var(--display);
 }
 .nav__menu .btn {
   margin-top: 26px;
 }
 @media (max-width: 1160px) {
   .nav__links,
-  .nav__inner > .btn {
+  .nav__inner > .btn,
+  .nav__mine {
     display: none;
   }
   .nav__burger {
@@ -303,7 +315,7 @@
 }
 .footer__main > div:first-child p {
   margin-top: 20px;
-  font: 400 1.3rem/1.35 var(--display);
+  font: 500 1.1rem/1.4 var(--display);
 }
 .footer h3 {
   margin-bottom: 16px;
@@ -328,7 +340,7 @@
 .footer__legal {
   padding: 28px var(--pad) 40px;
   border-top: 1px solid var(--line);
-  color: #a9b1b8;
+  color: #a5b8ca;
   font-size: 0.95rem;
 }
 .footer__legal p {
@@ -347,5 +359,10 @@
   }
   .footer__main > div:first-child {
     grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .stage__load {
+    bottom: 92px;
   }
 }

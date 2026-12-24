@@ -46,8 +46,8 @@ export default defineConfig({
     port: 5190,
     // the hero banner URL comes from the backend's public settings (nginx does this in prod)
     proxy: {
-      '/api': { target: 'http://localhost:5000', changeOrigin: true },
-      '/uploads': { target: 'http://localhost:5000', changeOrigin: true },
+      '/api': { target: process.env.API_URL ?? 'http://localhost:5000', changeOrigin: true },
+      '/uploads': { target: process.env.API_URL ?? 'http://localhost:5000', changeOrigin: true },
     },
   },
   build: {
