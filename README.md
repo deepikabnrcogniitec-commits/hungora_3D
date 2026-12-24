@@ -13,56 +13,80 @@ Hungora is a dine-in booking platform. This repository holds:
 
 See `PROJECT_FLOW.md` for how the pieces fit together.
 
-## How to run the website locally (Windows)
+## How to run the website in PyCharm
 
-You need [Node.js](https://nodejs.org) and [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed.
+You need [Node.js](https://nodejs.org) and [MongoDB](https://www.mongodb.com/try/download/community). MongoDB runs by itself in the background on Windows, so there is nothing to start for it.
 
-Open **Docker Desktop** first, then open **3 PowerShell windows** and run one part in each. Leave all three windows open while you use the site.
+Use two Terminal tabs in PyCharm: one for the backend, one for the website. Keep both open while you use the site.
 
-> **Using PyCharm or VS Code?** You can use its built-in Terminal instead of separate PowerShell windows. Click the **+** in the Terminal panel to open three terminal tabs, one for each part below.
+### Step 1: open the project
 
-### Window 1: the database
+1. In PyCharm choose **File > Open** and pick the folder `C:\Users\deepi\Downloads\hungora 3d`.
+2. Open the Terminal: **View > Tool Windows > Terminal**, or press **Alt+F12**. It starts in the project folder.
 
-The first time only:
+### Step 2: quit Docker Desktop
 
-```powershell
-docker run -d --name hungora-mongo -p 27017:27017 mongo:7
-```
+If Docker Desktop is open, right-click its icon near the clock and choose **Quit Docker Desktop**. An older copy of Hungora runs in Docker and uses the same port, so the website would talk to that one and show no restaurants.
 
-Every time after that:
+### Step 3: start the backend (first tab)
 
-```powershell
-docker start hungora-mongo
-```
-
-> **"Cannot connect to the Docker daemon" or "failed to connect to the docker API"?** Docker Desktop isn't running. Open it, wait until it says *Engine running*, then run the command again.
->
-> **"Port 27017 is already in use"?** MongoDB is already installed and running on this computer. Skip this window; the backend will use that one.
-
-### Window 2: the backend
+The first time only, copy your settings file from the original project and install the packages:
 
 ```powershell
-PS C:\Users\deepi\Downloads\hungora 3d\backend> 
-copy .env.example .env
-npm install
-npm run dev
+cd backend
+copy "..\..\hungora-changed-files\backend\.env" .env
+npm.cmd install
 ```
 
-You only need `copy .env.example .env` and `npm install` the first time. After that, just `cd` into the folder and run `npm run dev`.
-
-The backend is ready when you see **"API running on port 5000"**.
-
-### Window 3: the website
+Then start it. Do this every time, from the `backend` folder:
 
 ```powershell
-PS C:\Users\deepi\Downloads\hungora 3d\landing> 
-npm install
-npm run dev
+npm.cmd run dev
 ```
 
-You only need `npm install` the first time.
+Wait until you see **"API running on port 5000"**. Leave this tab open. Yellow warnings above it are normal.
 
-Then open **http://localhost:5190** in your browser.
+> No `hungora-changed-files` folder on this computer? Use `copy .env.example .env` instead and fill in your own keys.
+
+### Step 4: start the website (second tab)
+
+Click **+** in the Terminal panel to open a second tab. The first time only:
+
+```powershell
+cd landing
+npm.cmd install
+```
+
+Then start it. Do this every time, from the `landing` folder:
+
+```powershell
+npm.cmd run dev
+```
+
+Open **http://localhost:5190** in your browser.
+
+### Next time
+
+1. First tab: `cd backend`, then `npm.cmd run dev`
+2. Second tab: `cd landing`, then `npm.cmd run dev`
+3. Open http://localhost:5190
+
+### Stopping
+
+Click in each tab and press **Ctrl+C**. If it asks *Terminate batch job (Y/N)?*, type `Y` and press Enter.
+
+### If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| `npm.ps1 cannot be loaded because running scripts is disabled` | Type `npm.cmd` instead of `npm`, as in the steps above. |
+| `EADDRINUSE` with port 5000 | Something else is using the port. Quit Docker Desktop, or close another Terminal that is running the backend. |
+| `Port 5190 is in use, trying another one` | The website is already running in another tab. Use that one, or open the `Local` address shown. |
+| The site opens but shows no restaurants | Check that the first tab is still running and that Docker Desktop is closed. |
+| `connect ECONNREFUSED` with port 27017 | MongoDB is stopped. Press Start, open **Services**, right-click **MongoDB** and choose **Start**. |
+| `out of memory`, `The service was stopped`, or a long crash message | The computer is short of memory, often because drive C: is full. Free a few GB on C:, close Docker Desktop and other big programs, then try again. |
+| `Cannot find path` after `cd` | You are already inside that folder, or the tab is in another one. Open a new tab and try again. |
+| A still picture instead of 3D | Turn on hardware acceleration in your browser settings, or add `?quality=low` to the address. |
 
 ### Try the partner form
 
@@ -72,10 +96,6 @@ Then open **http://localhost:5190** in your browser.
 4. You should see **"Application submitted"**.
 
 The old address http://localhost:5190/partner still works and takes you to the new page.
-
-### Stopping
-
-Press **Ctrl+C** in windows 2 and 3. The database keeps running in Docker; stop it with `docker stop hungora-mongo` or by quitting Docker Desktop.
 
 ## Website pages
 
