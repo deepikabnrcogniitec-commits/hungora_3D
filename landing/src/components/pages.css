@@ -580,6 +580,6 @@
     gap: 2px;
   }
   .seats__list {
-    max-height: 60svh;
+    max-height: none;
   }
 }

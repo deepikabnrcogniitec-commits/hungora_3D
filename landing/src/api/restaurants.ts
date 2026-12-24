@@ -59,17 +59,19 @@ export async function listRestaurants(f: Filters, signal?: AbortSignal) {
     return { restaurants: res.data.restaurants, total: res.meta?.pagination?.total ?? res.data.restaurants.length }
   }
 
-  if (!text || !(f.city || f.price || f.rating || f.sort === 'newest')) return get(f.page, PAGE)
+  // Always asks from the start: the backend's order can change between pages when values tie, which repeats some
+  // restaurants and skips others.
+  if (!text || !(f.city || f.price || f.rating || f.sort === 'newest')) return get(1, PAGE * f.page)
 
-  const all: Restaurant[] = []
+  const all = new Map<string, Restaurant>()
   for (let page = 1; ; page++) {
     const r = await get(page, 100)
-    all.push(...r.restaurants)
-    if (all.length >= r.total || !r.restaurants.length) break
+    r.restaurants.forEach((x) => all.set(x._id, x))
+    if (page * 100 >= r.total || !r.restaurants.length) break
   }
-  const found = all.filter((r) => matches(r, f))
+  const found = [...all.values()].filter((r) => matches(r, f))
   if (f.sort === 'newest') found.sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
-  return { restaurants: found.slice((f.page - 1) * PAGE, f.page * PAGE), total: found.length }
+  return { restaurants: found.slice(0, f.page * PAGE), total: found.length }
 }
 
 export const featuredRestaurants = (signal?: AbortSignal) => request<{ restaurants: Restaurant[] }>('/restaurants/featured', { signal }).then((r) => r.data.restaurants)

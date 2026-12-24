@@ -31,7 +31,7 @@ export default function BookPage() {
     const side = x > 2 ? -1 : 1
     return [
       { at: '#when', pos: [-3.4, 2.1, 4.9], look: [1.4, 0.7, 11.5], fov: 48, shift: 0.14 },
-      { at: '#table', pos: [0, 11, 22.4], look: [0, 0, 7.4], fov: 47, shift: -0.2, phone: { pos: [0, 14, 22], look: [0, 0, 6.4], fov: 58, lift: 0.24 } },
+      { at: '#table', pos: [0, 11, 22.4], look: [0, 0, 7.4], fov: 47, shift: -0.2, phone: { pos: [0, 14, 22], look: [0, 0, 7], fov: 72, lift: 0.25 } },
       { at: '#confirm', pos: [x + side * 1.5, 1.75, z + 2.1], look: [x, 0.8, z], fov: 42, shift: 0.24, phone: { fov: 54, lift: 0.26 } },
     ]
   }, [tables, selected])

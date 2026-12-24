@@ -47,7 +47,7 @@ export default function Discover() {
     setState('loading')
     listRestaurants(filters, ctrl.signal)
       .then((r) => {
-        setList((old) => (filters.page === 1 ? r.restaurants : [...old, ...r.restaurants.filter((n) => !old.some((o) => o._id === n._id))]))
+        setList(r.restaurants)
         setTotal(r.total)
         setState('ready')
         if (filters.page === 1) resultStore.set({ active: 0 })

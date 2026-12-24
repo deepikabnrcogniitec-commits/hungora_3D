@@ -94,6 +94,12 @@ export function Opening() {
       return false
     }
   })
+  // the page must never stay covered, even if the browser drops the animation
+  useEffect(() => {
+    if (!show) return
+    const id = window.setTimeout(() => setShow(false), 3200)
+    return () => window.clearTimeout(id)
+  }, [show])
   if (!show) return null
   return (
     <div className="opening" aria-hidden="true" onClick={() => setShow(false)} onAnimationEnd={(e) => e.target === e.currentTarget && setShow(false)}>
