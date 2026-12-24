@@ -72,6 +72,26 @@ export const walnut = once(() => {
   })
 })
 
+/** Long floorboards, each with its own shade and grain. One tile covers 8 boards. */
+export const planks = once(() => {
+  const n = size() * 2
+  const grain = fbm(n, 60, 4, 4, 15)
+  const rnd = random(8)
+  const boards = Array.from({ length: 8 }, () => ({ shade: rnd(), cut: rnd(), slide: Math.floor(rnd() * n) }))
+  return paint(n, true, (i, u, v) => {
+    const b = Math.min(7, Math.floor(u * 8))
+    const x = (u * 8) % 1
+    const { shade, cut, slide } = boards[b]
+    const along = (v + cut) % 1
+    const half = along > 0.5 ? 0.22 : 0
+    const g = grain[(i + slide * n) % (n * n)]
+    const t = clamp(0.18 + shade * 0.42 + half + (g - 0.5) * 0.9)
+    const joint = x < 0.02 || x > 0.98 || along % 0.5 < 0.0025 ? 0.35 : 1
+    const c = mix([62, 38, 24], [140, 94, 60], t)
+    return [c[0] * joint, c[1] * joint, c[2] * joint]
+  })
+})
+
 /** Large stone tiles for the floors, with thin joints. */
 export const stone = once(() => {
   const n = size()

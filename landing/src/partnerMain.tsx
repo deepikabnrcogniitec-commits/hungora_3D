@@ -1,10 +1,4 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
 import PartnerPage from './PartnerPage'
-import './index.css'
+import { mount } from './shell/mount'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <PartnerPage />
-  </React.StrictMode>,
-)
+mount(<PartnerPage />)

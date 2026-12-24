@@ -1,11 +1,9 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
 import App from './App'
-import './index.css'
+import { mount } from './shell/mount'
 
-// Set favicon dynamically using PNG logo
+// Browsers hold on to old favicons, so the logo is set again with a fresh address.
 ;(function setFavicon() {
-  document.querySelectorAll('link[rel*="icon"]').forEach(el => el.remove())
+  document.querySelectorAll('link[rel*="icon"]').forEach((el) => el.remove())
   const link = document.createElement('link')
   link.rel = 'icon'
   link.type = 'image/png'
@@ -13,8 +11,4 @@ import './index.css'
   document.head.appendChild(link)
 })()
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+mount(<App />)

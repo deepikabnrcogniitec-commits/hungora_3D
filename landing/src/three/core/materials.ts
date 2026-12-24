@@ -5,8 +5,8 @@ const std = (p: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardM
 const phys = (p: THREE.MeshPhysicalMaterialParameters) => new THREE.MeshPhysicalMaterial(p)
 
 /** Clear glass that keeps its highlights and edges without the cost of a transmission pass. */
-function glass(colour: string, opacity: number) {
-  const m = phys({ color: colour, roughness: 0.03, metalness: 0, transparent: true, opacity, depthWrite: false, envMapIntensity: 1.6, side: THREE.DoubleSide })
+function glass(colour: string, opacity: number, shine = 1) {
+  const m = phys({ color: colour, roughness: 0.03, metalness: 0, transparent: true, opacity, depthWrite: false, specularIntensity: shine, side: THREE.DoubleSide })
   m.onBeforeCompile = (s) => {
     s.fragmentShader = s.fragmentShader.replace(
       '#include <opaque_fragment>',
@@ -32,25 +32,26 @@ const emissive = (colour: string, intensity: number) => std({ color: '#000', emi
 const makers = {
   marble: () => phys({ map: tex.marble(), roughness: 0.24, clearcoat: 0.5, clearcoatRoughness: 0.12 }),
   walnut: () => std({ map: tex.walnut(), bumpMap: tex.walnut(), bumpScale: 0.6, roughness: 0.46 }),
-  darkwood: () => std({ map: tex.walnut(), color: '#6d5a50', roughness: 0.6 }),
+  darkwood: () => std({ map: tex.walnut(), color: '#8d776a', roughness: 0.6 }),
   stone: () => std({ map: repeat(tex.stone(), 4.5, 2), bumpMap: repeat(tex.stone(), 4.5, 2), bumpScale: 0.5, roughness: 0.32, metalness: 0.04 }),
-  hallfloor: () => std({ map: repeat(tex.walnut(), 5, 4), roughness: 0.36, color: '#a08a7c' }),
+  hallfloor: () => std({ map: repeat(tex.planks(), 13, 5), roughness: 0.38, color: '#b9a393' }),
+  barmarble: () => phys({ map: repeat(tex.marble(), 9, 0.8), roughness: 0.24, clearcoat: 0.5, clearcoatRoughness: 0.12 }),
   planter: () => std({ color: '#7d6a58', bumpMap: tex.plaster(), bumpScale: 1.4, roughness: 0.82 }),
-  plaster: () => std({ color: '#16283b', bumpMap: repeat(tex.plaster(), 3), bumpScale: 1.6, roughness: 0.93 }),
-  ceiling: () => std({ color: '#0d151e', roughness: 1 }),
+  plaster: () => std({ color: '#24415e', bumpMap: repeat(tex.plaster(), 3), bumpScale: 1.6, roughness: 0.93 }),
+  ceiling: () => std({ color: '#1b2836', roughness: 1 }),
   cloth: () => std({ color: '#efe8dc', bumpMap: repeat(tex.linen(), 3), bumpScale: 0.5, roughness: 0.92, side: THREE.DoubleSide }),
   napkin: () => std({ color: '#17395a', bumpMap: repeat(tex.linen(), 2), bumpScale: 0.6, roughness: 0.95 }),
   rope: () => std({ color: '#4a3c32', roughness: 0.88 }),
   cushion: () => std({ color: '#cfc5b6', bumpMap: repeat(tex.linen(), 2), bumpScale: 1.6, roughness: 0.96, side: THREE.DoubleSide }),
-  velvet: () => phys({ color: '#123f75', roughness: 0.78, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color('#5f9be0'), side: THREE.DoubleSide }),
-  brass: () => std({ color: '#c8914a', metalness: 1, roughness: 0.27, envMapIntensity: 1.5 }),
-  bronze: () => std({ color: '#6a4a2c', metalness: 0.95, roughness: 0.36, envMapIntensity: 1.5 }),
-  steel: () => std({ color: '#d6d9dc', metalness: 1, roughness: 0.2, envMapIntensity: 1.6 }),
+  velvet: () => phys({ color: '#17426f', roughness: 0.78, sheen: 1, sheenRoughness: 0.35, sheenColor: new THREE.Color('#5f9be0'), side: THREE.DoubleSide }),
+  brass: () => std({ color: '#d6a95e', metalness: 1, roughness: 0.27, envMapIntensity: 1.5 }),
+  bronze: () => std({ color: '#735839', metalness: 0.95, roughness: 0.36, envMapIntensity: 1.5 }),
+  steel: () => std({ color: '#e4d9c9', metalness: 1, roughness: 0.34, envMapIntensity: 1.6 }),
   black: () => std({ color: '#15171a', metalness: 0.4, roughness: 0.5 }),
   porcelain: () => phys({ color: '#f1ece3', roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.1 }),
   slate: () => std({ color: '#23262a', bumpMap: tex.plaster(), bumpScale: 0.5, roughness: 0.42 }),
   glass: () => glass('#eef6ff', 0.06),
-  pane: () => glass('#9fc0dd', 0.05),
+  pane: () => glass('#9fc0dd', 0.04, 0.25),
   water: () => glass('#dcebf5', 0.16),
   bottle: () => phys({ color: '#1d3a2a', roughness: 0.08, transparent: true, opacity: 0.86, envMapIntensity: 1.4 }),
   amberbottle: () => phys({ color: '#7a3b0d', roughness: 0.1, transparent: true, opacity: 0.86, envMapIntensity: 1.4 }),

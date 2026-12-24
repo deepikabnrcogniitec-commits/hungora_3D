@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useRevealSelf } from '../hooks/useReveal'
+import Room from './Room'
 import { IconArrowRight } from './Icons'
 import './MenuGallery.css'
 
@@ -137,7 +137,7 @@ function Track() {
               />
               <figcaption className="dish__label">
                 <span className="dish__name">{d.name}</span>
-                <span className="dish__meta mono">
+                <span className="dish__meta">
                   <span className="dish__cuisine">{d.cuisine}</span>
                   <span className="dish__price">{d.price}</span>
                 </span>
@@ -151,33 +151,24 @@ function Track() {
 }
 
 export default function MenuGallery() {
-  const headRef = useRevealSelf<HTMLDivElement>()
   const marqueeRef = useRef<HTMLDivElement>(null)
   useZoomMarquee(marqueeRef)
 
   return (
-    <section id="menu" className="section band menu">
-      <div className="display-head menu__head" ref={headRef}>
-        <span className="display-tag">On the pass</span>
-        <h2 className="display-title">
-          Tonight, across
-          <span className="display-title-accent">every kitchen.</span>
-        </h2>
-        <span className="display-rule" aria-hidden="true" />
-        <p className="display-lead">
-          A live crawl of what partner restaurants are plating right now — reserve any of them in the app.
-        </p>
-      </div>
-
+    <Room id="menu" side="wide" className="menu">
+      <span className="label">On the pass</span>
+      <h2>
+        Tonight, across <span className="soft">every kitchen.</span>
+      </h2>
+      <p className="lead">
+        A live crawl of what partner restaurants are plating right now — reserve any of them in the app.
+      </p>
       <div className="menu__marquee" ref={marqueeRef}>
         <Track />
-        <div className="menu__fade menu__fade--l" />
-        <div className="menu__fade menu__fade--r" />
       </div>
-
-      <a href="#download" className="menu__cta">
-        See every menu in the app <IconArrowRight size={15} />
+      <a href="#download" className="link">
+        See every menu in the app <IconArrowRight size={16} />
       </a>
-    </section>
+    </Room>
   )
 }

@@ -1,10 +1,4 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
 import BusinessPage from './BusinessPage'
-import './index.css'
+import { mount } from './shell/mount'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <BusinessPage />
-  </React.StrictMode>,
-)
+mount(<BusinessPage />)

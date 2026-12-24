@@ -1,6 +1,6 @@
-import { useStaggerReveal } from '../hooks/useReveal'
+import { useState } from 'react'
+import Room from './Room'
 import { IconStar } from './Icons'
-import './Testimonials.css'
 
 const testimonials = [
   {
@@ -35,44 +35,36 @@ const testimonials = [
   },
 ]
 
-const initials = (name: string) =>
-  name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase()
-
+/** One diner speaks at a time, set large; the names underneath switch between them. */
 export default function Testimonials() {
-  const grid = useStaggerReveal<HTMLDivElement>({ stagger: 0.1 })
+  const [active, setActive] = useState(0)
+  const t = testimonials[active]
 
   return (
-    <section className="section band testimonials">
-      <div className="display-head">
-        <span className="display-tag">Loved by diners</span>
-        <h2 className="display-title">
-          Real tables.
-          <span className="display-title-accent">Real speed.</span>
-        </h2>
-        <span className="display-rule" aria-hidden="true" />
-      </div>
-
-      <div className="testimonials__track">
-        <div className="testimonials__grid" ref={grid}>
-          {[...testimonials, ...testimonials].map((t, idx) => (
-            <figure className="tcard" key={`${t.name}-${idx}`}>
-              <div className="tcard__stars">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <IconStar key={i} size={14} />
-                ))}
-              </div>
-              <blockquote>{t.quote}</blockquote>
-              <figcaption>
-                <span className="tcard__avatar mono">{initials(t.name)}</span>
-                <span className="tcard__who">
-                  <strong>{t.name}</strong>
-                  <span className="mono">{t.role}</span>
-                </span>
-              </figcaption>
-            </figure>
+    <Room shot="testimonials" className="voices">
+      <span className="label">Loved by diners</span>
+      <h2>
+        Real tables. <span className="soft">Real speed.</span>
+      </h2>
+      <figure className="voices__one" key={t.name} aria-live="polite">
+        <span className="voices__stars" role="img" aria-label="5 out of 5 stars">
+          {Array.from({ length: 5 }, (_, i) => (
+            <IconStar key={i} size={17} />
           ))}
-        </div>
+        </span>
+        <blockquote>{t.quote}</blockquote>
+        <figcaption>
+          <strong>{t.name}</strong>
+          <span>{t.role}</span>
+        </figcaption>
+      </figure>
+      <div className="voices__names" role="group" aria-label="Choose a diner">
+        {testimonials.map((p, i) => (
+          <button type="button" key={p.name} aria-pressed={i === active} onClick={() => setActive(i)}>
+            {p.name}
+          </button>
+        ))}
       </div>
-    </section>
+    </Room>
   )
 }

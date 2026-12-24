@@ -16,11 +16,15 @@ export function DuskEnvironment() {
       </mesh>
       <mesh position-y={-9} rotation-x={-Math.PI / 2}>
         <planeGeometry args={[120, 120]} />
-        <meshBasicMaterial color="#1c120b" />
+        <meshBasicMaterial color="#4a3423" />
       </mesh>
       <Lightformer form="rect" color="#ffb067" intensity={5} position={[8, 6, 6]} scale={[9, 2.2, 1]} target={[0, 0, 0]} />
       <Lightformer form="rect" color="#ffc48a" intensity={3.2} position={[-7, 5, 8]} scale={[5, 1.2, 1]} target={[0, 0, 0]} />
       <Lightformer form="circle" color="#ffd9a8" intensity={9} position={[0, 9, 3]} scale={1.8} target={[0, 0, 0]} />
+      {/* a low ring of lamps, so brass and steel have something warm to reflect from any side */}
+      {[0.3, 1.5, 2.6, 3.7, 4.9].map((a) => (
+        <Lightformer key={a} form="rect" color="#ffbe85" intensity={2.6} position={[Math.sin(a) * 12, -1.2, Math.cos(a) * 12]} scale={[3.4, 2.6, 1]} target={[0, 0, 0]} />
+      ))}
       <Lightformer form="rect" color="#6f9ad6" intensity={1.6} position={[-10, 7, -8]} scale={[12, 4, 1]} target={[0, 0, 0]} />
     </Environment>
   )

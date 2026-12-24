@@ -1,33 +1,16 @@
 import { useState, type FormEvent } from 'react'
-import { useRevealSelf, useStaggerReveal } from '../hooks/useReveal'
-import {
-  IconArrowRight,
-  IconBolt,
-  IconCalendar,
-  IconCheck,
-  IconClock,
-  IconEye,
-  IconFork,
-  IconHandshake,
-  IconMinus,
-  IconPlus,
-  IconQr,
-  IconReceipt,
-  IconScale,
-  IconShield,
-  IconStar,
-  IconTag,
-  IconUsers,
-  IconWallet,
-} from './Icons'
+import Accordion from './Accordion'
+import Room, { Tour } from './Room'
+import { IconArrowRight, IconCheck } from './Icons'
 import './Business.css'
 
 /** Restaurant owners sign in to the owner panel, served by nginx at /owner/. */
 const OWNER_LOGIN = '/owner/'
 const DEMO_EMAIL = 'admin@hungora.com'
 
-/* ---------------------------------------------------------------- hero */
+/* ---------------------------------------------------------------- top: the owner panel on the host stand */
 
+/** The same sample evening that the tablet in the scene shows, for screen readers. */
 const liveBookings = [
   { time: '7:30 PM', guest: 'Table for 4', table: 'T-06', status: 'Confirmed', tone: 'ok' },
   { time: '7:45 PM', guest: 'Anniversary · 2', table: 'T-11', status: 'Held · 4:12', tone: 'hold' },
@@ -35,89 +18,38 @@ const liveBookings = [
   { time: '8:15 PM', guest: 'Table for 3', table: 'T-09', status: 'Pending', tone: 'pend' },
 ]
 
-function Hero() {
-  const copyRef = useRevealSelf<HTMLDivElement>()
-  const mockRef = useRevealSelf<HTMLDivElement>()
-
+function Top() {
   return (
-    <section className="section biz-hero">
-      <div className="biz-hero__copy" ref={copyRef}>
-        <span className="display-tag">Hungora for Business</span>
-        <h1 className="display-title">
-          Run every table,
-          <span className="display-title-accent">grow every night.</span>
-        </h1>
-        <span className="display-rule" aria-hidden="true" />
-        <p className="display-lead">
-          One dashboard for live bookings, tables, menus, offers, QR bill payments and settlements, so your floor runs
-          smoothly and every rupee is accounted for.
-        </p>
-        <div className="biz-hero__actions">
-          <a href="#demo" className="btn btn-primary">
-            Request a free demo <IconArrowRight size={16} />
-          </a>
-          <a href={OWNER_LOGIN} className="btn btn-ghost">
-            Owner login
-          </a>
-        </div>
-        <ul className="biz-hero__proof mono">
-          <li>
-            <IconCheck size={14} /> No double bookings
-          </li>
-          <li>
-            <IconCheck size={14} /> Transparent commission
-          </li>
-          <li>
-            <IconCheck size={14} /> Scheduled settlements
-          </li>
-        </ul>
+    <Room shot="biz-top" className="page-top">
+      <span className="label">Hungora for Business</span>
+      <h1>
+        Run every table, <span className="soft">grow every night.</span>
+      </h1>
+      <p className="lead">
+        One dashboard for live bookings, tables, menus, offers, QR bill payments and settlements, so your floor runs
+        smoothly and every rupee is accounted for.
+      </p>
+      <div className="actions">
+        <a href="#demo" className="btn btn-primary">
+          Request a free demo <IconArrowRight size={18} />
+        </a>
+        <a href={OWNER_LOGIN} className="btn btn-ghost">
+          Owner login
+        </a>
       </div>
-
-      <div className="biz-mock panel--raised" ref={mockRef} aria-label="Preview of the Hungora owner dashboard">
-        <div className="biz-mock__bar">
-          <span />
-          <span />
-          <span />
-          <em className="mono">owner.hungora.com/dashboard</em>
-        </div>
-        <div className="biz-mock__body">
-          <div className="biz-mock__stats">
-            <div>
-              <span className="mono">Covers tonight</span>
-              <strong>128</strong>
-              <small className="up">+18% vs last Fri</small>
-            </div>
-            <div>
-              <span className="mono">Tables live</span>
-              <strong>14/18</strong>
-              <small>4 free at 8:30</small>
-            </div>
-            <div>
-              <span className="mono">Receivable</span>
-              <strong>₹42,860</strong>
-              <small className="up">Next payout Mon</small>
-            </div>
-          </div>
-          <div className="biz-mock__list">
-            <div className="biz-mock__list-head mono">
-              <span>Live bookings</span>
-              <span className="biz-mock__pulse">● Live</span>
-            </div>
-            {liveBookings.map((b) => (
-              <div className="biz-mock__row" key={b.table}>
-                <span className="mono">{b.time}</span>
-                <span>{b.guest}</span>
-                <span className="mono">{b.table}</span>
-                <span className={`biz-mock__status biz-mock__status--${b.tone} mono`}>{b.status}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <span className="biz-mock__toast mono">
-          <IconQr size={14} /> Bill paid · T-04 · ₹2,340
-        </span>
+      <ul className="ticks biz-proof">
+        {['No double bookings', 'Transparent commission', 'Scheduled settlements'].map((t) => (
+          <li key={t}>
+            <IconCheck size={18} /> {t}
+          </li>
+        ))}
+      </ul>
+      <div className="sr-only">
+        Preview of the Hungora owner dashboard. Covers tonight: 128, up 18% on last Friday. Tables live: 14 of 18, 4 free
+        at 8:30. Receivable: ₹42,860, next payout Monday. Live bookings:{' '}
+        {liveBookings.map((b) => `${b.time}, ${b.guest}, ${b.table}, ${b.status}`).join('; ')}. Bill paid, T-04, ₹2,340.
       </div>
-    </section>
+    </Room>
   )
 }
 
@@ -125,130 +57,86 @@ function Hero() {
 
 const pillars = [
   {
-    icon: IconBolt,
     title: 'Real-time floor control',
     body: 'Every booking, hold and seating update lands on your dashboard the moment it happens.',
   },
   {
-    icon: IconScale,
     title: 'Fair, transparent money',
     body: 'Commission is calculated only on what you actually earn. Platform-funded offers never cut your share.',
   },
   {
-    icon: IconHandshake,
     title: 'Guests who come back',
     body: 'Offers, reviews and a smooth pay-at-table experience turn first visits into regulars.',
   },
 ]
 
 function Pillars() {
-  const gridRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.1 })
   return (
-    <section className="section biz-pillars" id="why">
-      <div className="section-head">
-        <span className="eyebrow">What sets us apart</span>
-        <h2>Built for how restaurants actually run.</h2>
-      </div>
-      <div className="biz-pillars__list" ref={gridRef}>
-        {pillars.map(({ icon: Icon, title, body }, i) => (
-          <article className="biz-pillar-item" key={title}>
-            <span className="biz-pillar-num">{String(i + 1).padStart(2, '0')}</span>
-            <div className="biz-pillar-icon">
-              <Icon size={20} />
-            </div>
-            <div className="biz-pillar-content">
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+    <Room id="why" side="wide">
+      <span className="label">What sets us apart</span>
+      <h2>Built for how restaurants actually run.</h2>
+      <Columns items={pillars} />
+    </Room>
   )
 }
 
-/* ---------------------------------------------------------------- feature zigzag timeline */
+const Columns = ({ items }: { items: { title: string; body: string }[] }) => (
+  <div className="columns">
+    {items.map(({ title, body }) => (
+      <div key={title}>
+        <h3>{title}</h3>
+        <p>{body}</p>
+      </div>
+    ))}
+  </div>
+)
+
+/* ---------------------------------------------------------------- the owner panel */
 
 const features = [
   {
-    icon: IconCalendar,
     title: 'Live bookings',
     highlight: 'real-time updates',
     body: 'Accept or decline requests, then mark guests seated and completed. Every step notifies the guest automatically.',
-    img: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=400&fit=crop',
   },
   {
-    icon: IconUsers,
     title: 'Table management',
     highlight: 'floor control',
     body: 'Set up floors, capacities and time slots for every branch, and see availability in real time.',
-    img: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&h=400&fit=crop',
   },
   {
-    icon: IconFork,
     title: 'Menu & pricing',
     highlight: 'full control',
     body: 'Update dishes, prices and availability whenever you like. Guests always see your real menu price.',
-    img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&h=400&fit=crop',
   },
   {
-    icon: IconTag,
     title: 'Offers you control',
     highlight: 'your discounts',
     body: 'Create percentage, flat or BOGO offers with limits, valid days and funding split between you, Hungora or a bank.',
-    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop',
   },
   {
-    icon: IconStar,
     title: 'Reviews',
     highlight: 'verified feedback',
     body: 'Guests are asked to review after their meal, so you hear real feedback from verified diners.',
-    img: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&h=400&fit=crop',
   },
   {
-    icon: IconReceipt,
     title: 'Reports & settlements',
     highlight: 'transparent earnings',
     body: 'Every completed visit becomes a locked invoice with a full discount and commission breakup.',
-    img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop',
   },
 ]
 
-function FeatureGrid() {
-  const headRef = useRevealSelf<HTMLDivElement>()
-  const gridRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.15 })
+function OwnerPanel() {
   return (
-    <section className="section band biz-features" id="features">
-      <div className="display-head" ref={headRef}>
-        <span className="display-tag">The owner panel</span>
-        <h2 className="display-title">
-          Everything your restaurant needs,
-          <span className="display-title-accent">in one place.</span>
+    <div id="features">
+      <Room shot="panel-top">
+        <span className="label">The owner panel</span>
+        <h2>
+          Everything your restaurant needs, <span className="soft">in one place.</span>
         </h2>
-        <span className="display-rule" aria-hidden="true" />
-      </div>
-      <div className="biz-features__timeline" ref={gridRef}>
-        {features.map(({ icon: Icon, title, highlight, body, img }, i) => (
-          <div className={`biz-feature-row ${i % 2 === 1 ? 'biz-feature-row--reverse' : ''}`} key={title}>
-            <div className="biz-feature-content">
-              <span className="biz-feature-num">{String(i + 1).padStart(2, '0')}</span>
-              <div className="biz-feature-icon">
-                <Icon size={24} />
-              </div>
-              <h3>{title}</h3>
-              <p className="biz-feature-highlight">{highlight}</p>
-              <p className="biz-feature-desc">{body}</p>
-            </div>
-            <div className="biz-feature-image">
-              <div className="biz-feature-image-wrap">
-                <img src={img} alt={title} loading="lazy" />
-                <div className="biz-feature-image-overlay" />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+      </Room>
+      <Tour name="tool" items={features} start="right" />
+    </div>
   )
 }
 
@@ -263,25 +151,23 @@ const lifecycle = [
 ]
 
 function Lifecycle() {
-  const headRef = useRevealSelf<HTMLDivElement>()
-  const listRef = useStaggerReveal<HTMLOListElement>({ stagger: 0.08 })
   return (
-    <section className="section biz-flow" id="how">
-      <div className="section-head" ref={headRef}>
-        <span className="eyebrow">How a booking flows</span>
-        <h2>From tap to table, every step tracked.</h2>
-        <p>Each status change updates your dashboard and the guest's app at the same time.</p>
-      </div>
-      <ol className="biz-flow__steps" ref={listRef}>
+    <Room id="how" side="right">
+      <span className="label">How a booking flows</span>
+      <h2>From tap to table, every step tracked.</h2>
+      <p className="lead">Each status change updates your dashboard and the guest's app at the same time.</p>
+      <ol className="rows biz-flow">
         {lifecycle.map(([title, body], i) => (
-          <li className="biz-flow__step" key={title}>
-            <span className="biz-flow__num mono">{String(i + 1).padStart(2, '0')}</span>
-            <strong>{title}</strong>
-            <p>{body}</p>
+          <li key={title}>
+            <span className="step-no">{i + 1}</span>
+            <div>
+              <strong>{title}</strong>
+              <p>{body}</p>
+            </div>
           </li>
         ))}
       </ol>
-    </section>
+    </Room>
   )
 }
 
@@ -289,112 +175,65 @@ function Lifecycle() {
 
 const commissionPoints = [
   {
-    icon: IconScale,
     title: 'Lower Commission',
     body: 'HUNGORA offers a significantly lower commission rate compared to competing platforms.',
   },
   {
-    icon: IconReceipt,
     title: 'Fair Commission Calculation',
     body: 'Commission is charged only on the eligible transaction value after deducting restaurant-funded discounts.',
   },
   {
-    icon: IconShield,
     title: 'HUNGORA-Funded Offers',
     body: "Promotional offers funded by HUNGORA or its banking partners are fully absorbed by HUNGORA and never reduce the restaurant's earnings.",
   },
   {
-    icon: IconEye,
     title: 'Complete Transparency',
     body: 'Every transaction invoice provides a clear, itemised breakdown of the food value, discounts, commission and final settlement amount.',
   },
 ]
 
-/** Illustrative figures for the sample invoice only. They are not rates or business calculations. */
-const invoiceLines = [
-  { label: 'Food value', note: 'Menu price of items ordered', value: '₹1,000.00', kind: 'base' },
-  { label: 'Restaurant-funded discount', note: 'Offer run by your restaurant', value: '− ₹200.00', kind: 'minus' },
-  { label: 'HUNGORA-funded offer', note: 'Absorbed by HUNGORA, not deducted from you', value: '₹100.00', kind: 'absorbed' },
-  { label: 'Eligible transaction value', note: 'Commission is charged on this', value: '₹800.00', kind: 'eligible' },
-  { label: 'HUNGORA commission', note: 'On eligible value only', value: '− ₹80.00', kind: 'minus' },
-] as const
-
 const payoutSteps = ['Pending', 'Processing', 'Generated', 'Paid']
 
 function Earnings() {
-  const copyRef = useRevealSelf<HTMLDivElement>()
-  const cardRef = useRevealSelf<HTMLDivElement>()
   return (
-    <section className="section band biz-earn" id="earnings">
-      <div className="biz-earn__copy" ref={copyRef}>
-        <span className="eyebrow">Beyond reservations</span>
-        <h2>Know exactly what you earn, on every bill.</h2>
-        <ul className="biz-earn__points">
-          {commissionPoints.map(({ icon: Icon, title, body }) => (
-            <li key={title}>
-              <span className="biz-earn__point-icon">
-                <Icon size={18} />
-              </span>
-              <div>
-                <strong>{title}</strong>
-                <p>{body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="biz-earn__payout">
-          <span className="mono biz-earn__payout-label">Settlement cycle</span>
-          <ol>
-            {payoutSteps.map((s, i) => (
-              <li key={s} className={i === payoutSteps.length - 1 ? 'is-done' : ''}>
-                <span className="mono">{s}</span>
-              </li>
-            ))}
-          </ol>
+    <Room id="earnings">
+      <span className="label">Beyond reservations</span>
+      <h2>Know exactly what you earn, on every bill.</h2>
+      <ul className="rows biz-earn">
+        {commissionPoints.map(({ title, body }) => (
+          <li key={title}>
+            <strong>{title}</strong>
+            <p>{body}</p>
+          </li>
+        ))}
+        <li>
+          <strong>Settlement cycle</strong>
+          <p className="biz-payout">{payoutSteps.join(' → ')}</p>
           <p>
             Daily, weekly, bi-weekly or monthly, whichever you choose. Payouts go straight to your bank account with a
             transaction reference and a downloadable report.
           </p>
-        </div>
-      </div>
-
-      <div className="biz-earn__image" ref={cardRef}>
-        <img
-          src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&h=500&fit=crop"
-          alt="Restaurant business success"
-          loading="lazy"
-        />
-      </div>
-    </section>
+        </li>
+      </ul>
+    </Room>
   )
 }
 
 /* ---------------------------------------------------------------- why team up */
 
 const reasons = [
-  { icon: IconEye, title: 'More visibility', body: 'Get discovered by diners searching and booking on the Hungora app.' },
-  { icon: IconShield, title: 'Offers with guardrails', body: 'Usage limits, minimum bill and approval checks keep every offer under control.' },
-  { icon: IconBolt, title: 'Faster table turns', body: 'Pay-at-table and instant status updates free up tables sooner.' },
+  { title: 'More visibility', body: 'Get discovered by diners searching and booking on the Hungora app.' },
+  { title: 'Offers with guardrails', body: 'Usage limits, minimum bill and approval checks keep every offer under control.' },
+  { title: 'Faster table turns', body: 'Pay-at-table and instant status updates free up tables sooner.' },
 ]
 
 function Reasons() {
-  const gridRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.1 })
   return (
-    <section className="section biz-reasons">
-      <div className="section-head">
-        <span className="eyebrow">Why team up with Hungora</span>
-        <h2>Fill more tables without giving up control.</h2>
-      </div>
-      <div className="biz-reasons__grid" ref={gridRef}>
-        {reasons.map(({ icon: Icon, title, body }) => (
-          <article className="biz-reason" key={title}>
-            <Icon size={26} />
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+    <Room shot="reasons" side="wide">
+      <span className="label">Why team up with Hungora</span>
+      <h2>Fill more tables without giving up control.</h2>
+      <Columns items={reasons} />
+    </Room>
   )
 }
 
@@ -436,35 +275,12 @@ const faqs = [
 ]
 
 function Faq() {
-  const [open, setOpen] = useState<number | null>(0)
-  const listRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.05 })
   return (
-    <section className="section band biz-faq" id="faqs">
-      <div className="section-head">
-        <span className="eyebrow">FAQs</span>
+    <section className="card-section card-section--right" id="faqs">
+      <div className="paper">
+        <span className="label">FAQs</span>
         <h2>Questions restaurant owners ask us.</h2>
-      </div>
-      <div className="biz-faq__list" ref={listRef}>
-        {faqs.map((f, i) => {
-          const isOpen = open === i
-          return (
-            <div className={`biz-faq__item panel ${isOpen ? 'is-open' : ''}`} key={f.q}>
-              <button
-                type="button"
-                className="biz-faq__q"
-                aria-expanded={isOpen}
-                aria-controls={`faq-${i}`}
-                onClick={() => setOpen(isOpen ? null : i)}
-              >
-                <span>{f.q}</span>
-                {isOpen ? <IconMinus size={18} /> : <IconPlus size={18} />}
-              </button>
-              <div className="biz-faq__a" id={`faq-${i}`} role="region" hidden={!isOpen}>
-                <p>{f.a}</p>
-              </div>
-            </div>
-          )
-        })}
+        <Accordion id="faq" items={faqs} />
       </div>
     </section>
   )
@@ -477,7 +293,6 @@ const DEMO_ENDPOINT = '/api/partner-applications/demo'
 type DemoStatus = 'idle' | 'sending' | 'done' | 'error'
 
 function Demo() {
-  const cardRef = useRevealSelf<HTMLDivElement>()
   const [status, setStatus] = useState<DemoStatus>('idle')
   const [message, setMessage] = useState('')
 
@@ -539,86 +354,77 @@ function Demo() {
   }
 
   return (
-    <section className="section biz-demo" id="demo">
-      <div className="biz-demo__card" ref={cardRef}>
-        <div className="biz-demo__copy">
-          <span className="eyebrow biz-demo__eyebrow">Ready to join us?</span>
-          <h2>
-            Book your demo. <span>See your restaurant on Hungora.</span>
-          </h2>
-          <p>
-            Tell us a little about your place and our team will walk you through the owner panel, set up your tables
-            and menu, and get you live.
-          </p>
-          <p className="biz-demo__login">
-            Already a partner?{' '}
-            <a href={OWNER_LOGIN}>
-              Sign in to the owner panel <IconArrowRight size={14} />
-            </a>
-          </p>
-        </div>
+    <section className="card-section" id="demo">
+      <div className="paper">
+        <span className="label">Ready to join us?</span>
+        <h2>
+          Book your demo. <span className="soft">See your restaurant on Hungora.</span>
+        </h2>
+        <p className="lead">
+          Tell us a little about your place and our team will walk you through the owner panel, set up your tables and
+          menu, and get you live.
+        </p>
 
-        <form
-          className="biz-demo__form"
-          onSubmit={onSubmit}
-          onInput={() => status !== 'sending' && status !== 'idle' && setStatus('idle')}
-        >
-          <label>
-            <span className="mono">Your name</span>
-            <input name="name" required autoComplete="name" />
-          </label>
-          <label>
-            <span className="mono">Restaurant name</span>
-            <input name="restaurant" required autoComplete="organization" />
-          </label>
-          <div className="biz-demo__pair">
-            <label>
-              <span className="mono">City</span>
+        <form onSubmit={onSubmit} onInput={() => status !== 'sending' && status !== 'idle' && setStatus('idle')}>
+          <div className="fields">
+            <label className="field">
+              <span>Your name</span>
+              <input name="name" required autoComplete="name" />
+            </label>
+            <label className="field">
+              <span>Restaurant name</span>
+              <input name="restaurant" required autoComplete="organization" />
+            </label>
+            <label className="field">
+              <span>City</span>
               <input name="city" required autoComplete="address-level2" />
             </label>
-            <label>
-              <span className="mono">Outlets</span>
+            <label className="field">
+              <span>Outlets</span>
               <select name="outlets" defaultValue="1">
                 <option value="1">1</option>
                 <option value="2-5">2–5</option>
                 <option value="6+">6+</option>
               </select>
             </label>
+            <label className="field full">
+              <span>Phone</span>
+              <input name="phone" type="tel" required autoComplete="tel" pattern="[0-9+\s\-]{8,15}" />
+            </label>
+            <label className="field full">
+              <span>
+                Tell us about your requirements. <em>(optional)</em>
+              </span>
+              <textarea
+                name="notes"
+                rows={4}
+                maxLength={2000}
+                placeholder="Share your questions, restaurant details or requirements with us."
+              />
+            </label>
           </div>
-          <label>
-            <span className="mono">Phone</span>
-            <input name="phone" type="tel" required autoComplete="tel" pattern="[0-9+\s\-]{8,15}" />
-          </label>
-          <label>
-            <span className="mono">
-              Tell us about your requirements. <em>(optional)</em>
-            </span>
-            <textarea
-              name="notes"
-              rows={4}
-              maxLength={2000}
-              placeholder="Share your questions, restaurant details or requirements with us."
-            />
-          </label>
-          <button type="submit" className="btn btn-primary biz-demo__submit" disabled={status === 'sending'}>
+          <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
             {status === 'sending' ? (
               <>Sending…</>
             ) : status === 'done' ? (
               <>
-                <IconCheck size={16} /> Request received
+                <IconCheck size={18} /> Request received
               </>
             ) : (
               <>
-                Request a free demo <IconArrowRight size={16} />
+                Request a free demo <IconArrowRight size={18} />
               </>
             )}
           </button>
           {message && (
-            <p className={`biz-demo__status biz-demo__status--${status}`} role="status">
+            <p className={`biz-status ${status === 'error' ? 'form-error' : ''}`} role="status">
               {message}
             </p>
           )}
         </form>
+        <p className="biz-login">
+          Already a partner? <a href={OWNER_LOGIN}>Sign in to the owner panel</a>
+        </p>
       </div>
     </section>
   )
@@ -627,9 +433,9 @@ function Demo() {
 export default function Business() {
   return (
     <>
-      <Hero />
+      <Top />
       <Pillars />
-      <FeatureGrid />
+      <OwnerPanel />
       <Lifecycle />
       <Earnings />
       <Reasons />

@@ -71,7 +71,7 @@ function BackBar() {
       <mesh position={[0, 0.52, B - 1.25]} material={mat('walnut')} castShadow receiveShadow>
         <boxGeometry args={[9.6, 1.04, 0.55]} />
       </mesh>
-      <mesh position={[0, 1.07, B - 1.3]} material={mat('marble')} castShadow receiveShadow>
+      <mesh position={[0, 1.07, B - 1.3]} material={mat('barmarble')} castShadow receiveShadow>
         <boxGeometry args={[9.9, 0.05, 0.75]} />
       </mesh>
       <mesh position={[0, 0.07, B - 1.54]} material={mat('strip')}>
@@ -179,7 +179,9 @@ export function DiningHall({ furnished = true, chef = true }: { furnished?: bool
       {hallTables.slice(0, Math.max(1, lights - 2)).map(([x, z]) => (
         <pointLight key={`${x}${z}`} position={[x, 1.95, z]} color="#ffbd7a" intensity={4} distance={5.5} decay={1.9} />
       ))}
-      {lights > 2 && <pointLight position={[0, 2.6, B - 1.7]} color="#ffab5c" intensity={6} distance={8} decay={1.8} />}
+      <hemisphereLight args={['#ffd9b0', '#3a2a1e', 0.55]} position={[0, H, mid]} />
+      {lights > 2 && <pointLight position={[0, 2.7, B - 1.9]} color="#ffb870" intensity={16} distance={9} decay={1.6} />}
+      {lights > 3 && [-1, 1].map((s) => <pointLight key={s} position={[s * 6.4, 3.3, mid]} color="#ffb06a" intensity={12} distance={9} decay={1.6} />)}
     </group>
   )
 }

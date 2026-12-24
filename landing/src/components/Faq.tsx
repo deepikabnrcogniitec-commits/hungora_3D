@@ -1,7 +1,5 @@
-import { useState, type ReactNode } from 'react'
-import { useRevealSelf, useStaggerReveal } from '../hooks/useReveal'
-import { IconMinus, IconPlus } from './Icons'
-import './Faq.css'
+import type { ReactNode } from 'react'
+import Accordion from './Accordion'
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
@@ -57,44 +55,16 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
 ]
 
-/** Home page FAQ: a simple accordion in the same style as the Business page FAQ. */
+/** Home page FAQ, printed on a menu card. */
 export default function Faq() {
-  const [open, setOpen] = useState<number | null>(0)
-  const headRef = useRevealSelf<HTMLDivElement>()
-  const listRef = useStaggerReveal<HTMLDivElement>({ stagger: 0.05 })
-
   return (
-    <section id="faq" className="section band faq">
-      <div className="display-head" ref={headRef}>
-        <span className="display-tag">FAQs</span>
-        <h2 className="display-title">
-          Questions?
-          <span className="display-title-accent">We&rsquo;ve got answers.</span>
+    <section id="faq" className="card-section card-section--right">
+      <div className="paper">
+        <span className="label">FAQs</span>
+        <h2>
+          Questions? <span className="soft">We&rsquo;ve got answers.</span>
         </h2>
-        <span className="display-rule" aria-hidden="true" />
-      </div>
-
-      <div className="faq__list" ref={listRef}>
-        {faqs.map((f, i) => {
-          const isOpen = open === i
-          return (
-            <div className={`faq__item panel ${isOpen ? 'is-open' : ''}`} key={f.q}>
-              <button
-                type="button"
-                className="faq__q"
-                aria-expanded={isOpen}
-                aria-controls={`home-faq-${i}`}
-                onClick={() => setOpen(isOpen ? null : i)}
-              >
-                <span>{f.q}</span>
-                {isOpen ? <IconMinus size={18} /> : <IconPlus size={18} />}
-              </button>
-              <div className="faq__a" id={`home-faq-${i}`} role="region" hidden={!isOpen}>
-                <p>{f.a}</p>
-              </div>
-            </div>
-          )
-        })}
+        <Accordion id="home-faq" items={faqs} />
       </div>
     </section>
   )

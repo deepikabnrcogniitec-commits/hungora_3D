@@ -160,7 +160,7 @@ export default function PartnerForm({ open, onClose }: { open: boolean; onClose:
         if (e.target === e.currentTarget) close()
       }}
     >
-      <div className="pform__panel">
+      <div className="pform__panel paper">
         <button type="button" className="pform__close" aria-label="Close" onClick={close}>
           ×
         </button>
@@ -181,37 +181,37 @@ export default function PartnerForm({ open, onClose }: { open: boolean; onClose:
           </div>
         ) : (
           <form ref={formRef} onSubmit={submit} noValidate>
-            <span className="eyebrow">Become a partner</span>
+            <span className="label">Become a partner</span>
             <h3 id="pform-title">Restaurant partnership application</h3>
             <p className="pform__lead">Tell us about your restaurant and we'll get in touch. Fields marked * are required.</p>
 
-            <div className="pform__grid">
-              <div className="pform__field pform__field--full">
+            <div className="fields">
+              <div className="field full">
                 <label htmlFor="pform-restaurantName">Restaurant name *</label>
                 <input {...field('restaurantName')} maxLength={120} autoComplete="organization" />
                 {err('restaurantName')}
               </div>
-              <div className="pform__field">
+              <div className="field">
                 <label htmlFor="pform-ownerName">Owner / contact person *</label>
                 <input {...field('ownerName')} maxLength={80} autoComplete="name" />
                 {err('ownerName')}
               </div>
-              <div className="pform__field">
+              <div className="field">
                 <label htmlFor="pform-phone">Mobile number *</label>
                 <input {...field('phone')} type="tel" inputMode="tel" maxLength={16} autoComplete="tel" placeholder="98765 43210" />
                 {err('phone')}
               </div>
-              <div className="pform__field pform__field--full">
+              <div className="field full">
                 <label htmlFor="pform-email">Email address</label>
                 <input {...field('email')} type="email" maxLength={120} autoComplete="email" />
                 {err('email')}
               </div>
-              <div className="pform__field pform__field--full">
+              <div className="field full">
                 <label htmlFor="pform-address">Restaurant address *</label>
                 <textarea {...field('address')} rows={2} maxLength={300} autoComplete="street-address" />
                 {err('address')}
               </div>
-              <div className="pform__field">
+              <div className="field">
                 <label htmlFor="pform-restaurantType">Restaurant type</label>
                 <select {...field('restaurantType')}>
                   <option value="">Select</option>
@@ -221,12 +221,12 @@ export default function PartnerForm({ open, onClose }: { open: boolean; onClose:
                 </select>
                 {err('restaurantType')}
               </div>
-              <div className="pform__field">
+              <div className="field">
                 <label htmlFor="pform-outlets">Number of outlets</label>
                 <input {...field('outlets')} type="number" inputMode="numeric" min={1} max={1000} step={1} />
                 {err('outlets')}
               </div>
-              <div className="pform__field pform__field--full">
+              <div className="field full">
                 <label htmlFor="pform-additionalInfo">Additional information</label>
                 <textarea {...field('additionalInfo')} rows={3} maxLength={1000} />
                 {err('additionalInfo')}
@@ -234,7 +234,7 @@ export default function PartnerForm({ open, onClose }: { open: boolean; onClose:
             </div>
 
             {status === 'error' && (
-              <p className="pform__error" role="alert">
+              <p className="form-error" role="alert">
                 {apiError}
               </p>
             )}

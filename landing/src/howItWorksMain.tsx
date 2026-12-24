@@ -1,10 +1,4 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
 import HowItWorksPage from './HowItWorksPage'
-import './index.css'
+import { mount } from './shell/mount'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <HowItWorksPage />
-  </React.StrictMode>,
-)
+mount(<HowItWorksPage />)

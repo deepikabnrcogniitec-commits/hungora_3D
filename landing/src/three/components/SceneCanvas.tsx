@@ -5,6 +5,9 @@ import * as THREE from 'three'
 import { getQuality } from '../core/quality'
 import { CameraRig, type Shot } from './CameraRig'
 import { DuskEnvironment } from './Lighting'
+import { stageStore } from '../../shell/stageStore'
+
+THREE.DefaultLoadingManager.onProgress = (_, loaded, total) => stageStore.set({ progress: Math.max(stageStore.get().progress, loaded / total) })
 
 const Effects = lazy(() => import('./Effects'))
 

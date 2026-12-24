@@ -1,8 +1,6 @@
 import { IconArrowRight, IconFacebook, IconInstagram, IconX, IconYoutube } from './Icons'
 import { pageHref } from '../lib/links'
-import './Footer.css'
-
-const logo = '/loggggooo.png'
+import Mark from '../shell/Mark'
 
 type FooterLink = { label: string; href?: string; external?: boolean }
 
@@ -10,6 +8,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Explore HUNGORA',
     links: [
+      { label: 'Find a table', href: '/restaurants' },
       { label: 'About us', href: '#about' },
       { label: 'How it works', href: '/how-it-works' },
       { label: 'Grow With HUNGORA', href: '/grow-with-hungora' },
@@ -23,7 +22,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: 'Grow With HUNGORA', href: '/grow-with-hungora' },
       { label: 'Restaurant Partnership Model', href: '/business' },
-      { label: 'Owner dashboard', href: 'http://localhost:3001', external: true },
+      // the owner panel is served by nginx at /owner/
+      { label: 'Owner dashboard', href: '/owner/', external: true },
       { label: 'Help Centre', href: '/contact' },
     ],
   },
@@ -52,94 +52,84 @@ const pdfLink = { target: '_blank', rel: 'noopener noreferrer' }
 export default function Footer({ onHome = true }: { onHome?: boolean }) {
   return (
     <footer id="contact" className="footer">
-      {/* Download CTA */}
-      <div className="footer__download section">
+      <div className="footer__call">
         <h2>
-          Ready to skip the wait? <span className="accent-gold">Download Hungora.</span>
+          Ready to skip the wait? <span className="soft">Download Hungora.</span>
         </h2>
         <a href="#download" className="btn btn-primary">
-          Get the app <IconArrowRight size={16} />
+          Get the app <IconArrowRight size={18} />
         </a>
       </div>
 
-      {/* For Restaurants CTA - only on business pages */}
       {!onHome && (
-        <div className="footer__cta section">
-          <span className="footer__cta-eyebrow mono">For Restaurants</span>
-          <h2>
-            Grow Your Restaurant <span className="accent">With HUNGORA</span>
-          </h2>
-          <p className="footer__cta-lead">
-            Reach more diners, increase your visibility and grow your restaurant business with HUNGORA&rsquo;s smarter
-            dining platform.
-          </p>
-          <a href="/grow-with-hungora" className="btn btn-primary">
-            Partner With Us <IconArrowRight size={16} />
+        <div className="footer__call">
+          <div>
+            <span className="label">For Restaurants</span>
+            <h2>Grow Your Restaurant With HUNGORA</h2>
+            <p>
+              Reach more diners, increase your visibility and grow your restaurant business with HUNGORA&rsquo;s smarter
+              dining platform.
+            </p>
+          </div>
+          <a href="/grow-with-hungora" className="btn btn-ghost">
+            Partner With Us <IconArrowRight size={18} />
           </a>
         </div>
       )}
 
       <div className="footer__main">
-        <div className="footer__inner">
-          <div className="footer__brand">
-            <a href={pageHref('#top', onHome)} className="footer__logo">
-              <img src={logo} alt="Hungora" />
-            </a>
-            <p className="footer__tagline">The smartest way to dine</p>
-          </div>
+        <div>
+          <a href={pageHref('#top', onHome)} aria-label="Hungora home">
+            <Mark />
+          </a>
+          <p>The smartest way to dine</p>
+        </div>
 
-          <div className="footer__columns">
-            {columns.map((c) => (
-              <div key={c.title}>
-                <h4 className="mono">{c.title}</h4>
-                <ul>
-                  {c.links.map((l) => (
-                    <li key={l.label}>
-                      {!l.href ? (
-                        <span className="footer__text-link">{l.label}</span>
-                      ) : l.external ? (
-                        <a href={l.href} {...pdfLink}>
-                          {l.label}
-                        </a>
-                      ) : (
-                        <a href={pageHref(l.href, onHome)}>{l.label}</a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            <div>
-              <h4 className="mono">Connect With Us</h4>
-              <ul className="footer__socials">
-                {socials.map(({ label, href, Icon }) => (
-                  <li key={label}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Hungora on ${label}`}>
-                      <span className="footer__social-icon">
-                        <Icon size={16} />
-                      </span>
-                      {label}
+        {columns.map((c) => (
+          <div key={c.title}>
+            <h3>{c.title}</h3>
+            <ul>
+              {c.links.map((l) => (
+                <li key={l.label}>
+                  {!l.href ? (
+                    l.label
+                  ) : l.external ? (
+                    <a href={l.href} {...pdfLink}>
+                      {l.label}
                     </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  ) : (
+                    <a href={pageHref(l.href, onHome)}>{l.label}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
+        ))}
+
+        <div>
+          <h3>Connect With Us</h3>
+          <ul>
+            {socials.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Hungora on ${label}`}>
+                  <Icon size={17} />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <div className="footer__bottom">
-        <div className="footer__inner">
-          <p className="footer__legal">
-            By accessing or continuing to use this platform, you agree to abide by our{' '}
-            <a href="/legal/terms-and-conditions.pdf" {...pdfLink}>Terms of Service</a>,{' '}
-            <a href="/legal/cookie-policy.pdf" {...pdfLink}>Cookie Policy</a>,{' '}
-            <a href="/legal/privacy-policy.pdf" {...pdfLink}>Privacy Policy</a>, and Content Guidelines. All third-party trademarks, logos, and brand assets
-            displayed are the property of their respective owners.
-          </p>
-          <span className="mono"><span style={{fontSize: '1.4em', verticalAlign: 'middle'}}>©</span> 2026 HUNGORA™ (Hungora Technologies Private Ltd.). All rights reserved.</span>
-        </div>
+      <div className="footer__legal">
+        <p>
+          By accessing or continuing to use this platform, you agree to abide by our{' '}
+          <a href="/legal/terms-and-conditions.pdf" {...pdfLink}>Terms of Service</a>,{' '}
+          <a href="/legal/cookie-policy.pdf" {...pdfLink}>Cookie Policy</a>,{' '}
+          <a href="/legal/privacy-policy.pdf" {...pdfLink}>Privacy Policy</a>, and Content Guidelines. All third-party
+          trademarks, logos, and brand assets displayed are the property of their respective owners.
+        </p>
+        <p>© 2026 HUNGORA™ (Hungora Technologies Private Ltd.). All rights reserved.</p>
       </div>
     </footer>
   )

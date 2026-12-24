@@ -1,10 +1,4 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
 import FeaturesPage from './FeaturesPage'
-import './index.css'
+import { mount } from './shell/mount'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <FeaturesPage />
-  </React.StrictMode>,
-)
+mount(<FeaturesPage />)

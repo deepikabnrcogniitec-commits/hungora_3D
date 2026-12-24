@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Wordmark from './Wordmark'
+import Mark from '../shell/Mark'
 import { pageHref } from '../lib/links'
-import './Navbar.css'
-
-const logo = '/loggggooo.png'
 
 const links = [
   { label: 'About us', href: '#about' },
@@ -11,73 +9,70 @@ const links = [
   { label: 'Grow with Hungora', href: '/grow-with-hungora' },
   { label: 'Platform Features', href: '/platform-features' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Get the app', href: '#download' },
 ]
 
-/** `onHome` is false on the standalone pages, where #anchors have to point back at the home page. */
+/** `onHome` is false on the other pages, where #anchors have to point back at the home page. */
 export default function Navbar({ onHome = true }: { onHome?: boolean }) {
-  const [scrolled, setScrolled] = useState(false)
-  const [progress, setProgress] = useState(0)
+  const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
+  const bar = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const onScroll = () => {
       const h = document.documentElement
-      setScrolled(h.scrollTop > 20)
+      setSolid(h.scrollTop > 40)
       const max = h.scrollHeight - h.clientHeight
-      setProgress(max > 0 ? h.scrollTop / max : 0)
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.documentElement.style.overflow = ''
+    }
+  }, [open])
+
+  const items = links.map((l) => (
+    <a key={l.href} href={pageHref(l.href, onHome)} aria-current={l.href === window.location.pathname ? 'page' : undefined} onClick={() => setOpen(false)}>
+      {l.label}
+    </a>
+  ))
+
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <div className="navbar__inner">
-        <a href={pageHref('#top', onHome)} className="navbar__brand">
-          <img src={logo} alt="Hungora" className="navbar__brand-icon" />
+    <header className={`nav ${solid ? 'nav--solid' : ''} ${open ? 'nav--open' : ''}`}>
+      <div className="nav__inner">
+        <a href={pageHref('#top', onHome)} className="nav__brand" aria-label="Hungora home">
+          <Mark />
           <Wordmark />
         </a>
-
-        <nav className="navbar__links">
-          {links.map((l) => (
-            <a key={l.href} href={pageHref(l.href, onHome)}>
-              <span className="navbar__link-dot" />
-              {l.label}
-            </a>
-          ))}
+        <nav className="nav__links" aria-label="Main">
+          {items}
         </nav>
-
-        <div className="navbar__cta">
-          <a href="#download" className="btn btn-primary navbar__cta-btn">
-            Get the app
-          </a>
-        </div>
-
-        <button
-          className={`navbar__burger ${open ? 'is-open' : ''}`}
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
+        <a href="/restaurants" className="btn btn-primary">
+          Find a table
+        </a>
+        <button type="button" className="nav__burger" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
           <span />
           <span />
         </button>
       </div>
-
-      <div className="navbar__progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
-
+      <div className="nav__progress" ref={bar} aria-hidden="true" />
       {open && (
-        <div className="navbar__mobile">
-          {links.map((l) => (
-            <a key={l.href} href={pageHref(l.href, onHome)} onClick={() => setOpen(false)}>
-              {l.label}
-            </a>
-          ))}
-          <a href="#download" className="btn btn-primary" onClick={() => setOpen(false)}>
-            Get the app
+        <nav className="nav__menu" aria-label="Menu">
+          {items}
+          <a href="/restaurants" className="btn btn-primary">
+            Find a table
           </a>
-        </div>
+        </nav>
       )}
     </header>
   )
