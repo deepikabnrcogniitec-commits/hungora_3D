@@ -42,6 +42,8 @@ export function CameraRig({ shots, opening }: { shots: Shot[]; opening?: Vec }) 
   const state = useRef(read(shots[0], upright))
   const intro = useRef({ k: opening && !calm && window.scrollY < 80 ? 1 : 0 })
   const pointer = useRef({ x: 0, y: 0 })
+  /** when the shots change under the visitor, how far the camera still has to glide to reach the new ones */
+  const glide = useRef({ k: 0, from: read(shots[0], upright), built: false })
 
   useEffect(() => {
     let timeline: gsap.core.Timeline | null = null
@@ -64,6 +66,7 @@ export function CameraRig({ shots, opening }: { shots: Shot[]; opening?: Vec }) 
     const build = () => {
       const frames = keyframes()
       if (!frames.length) return
+      const was = { ...state.current }
       timeline?.scrollTrigger?.kill()
       timeline?.kill()
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
@@ -71,6 +74,7 @@ export function CameraRig({ shots, opening }: { shots: Shot[]; opening?: Vec }) 
         defaults: { ease: 'sine.inOut' },
         scrollTrigger: { start: 0, end: max, scrub: calm ? true : 1.1 },
       })
+      Object.assign(state.current, frames[0].to)
       timeline.set(state.current, frames[0].to, 0)
       for (let i = 1; i < frames.length; i++) {
         const from = frames[i - 1]
@@ -80,6 +84,14 @@ export function CameraRig({ shots, opening }: { shots: Shot[]; opening?: Vec }) 
         else timeline.fromTo(state.current, from.to, { ...frames[i].to, duration: span, immediateRender: false }, from.y)
       }
       timeline.set({}, {}, max)
+      timeline.progress(Math.min(1, window.scrollY / max))
+      const g = glide.current
+      if (g.built && !calm) {
+        const left = g.k
+        for (const key of Object.keys(was) as (keyof typeof was)[]) g.from[key] = was[key] + g.from[key] * left - state.current[key]
+        gsap.fromTo(g, { k: 1 }, { k: 0, duration: 1.3, ease: 'power2.out', overwrite: true })
+      }
+      g.built = true
     }
 
     // Accordions, images and API data change the page height, so shots are re-measured whenever it does.
@@ -113,7 +125,9 @@ export function CameraRig({ shots, opening }: { shots: Shot[]; opening?: Vec }) 
   const sway = useRef({ x: 0, y: 0 })
 
   useFrame(({ clock, size }, dt) => {
-    const s = state.current
+    const s = { ...state.current }
+    const g = glide.current
+    if (g.k) for (const key of Object.keys(s) as (keyof typeof s)[]) s[key] += g.from[key] * g.k
     const k = intro.current.k
     const ease = 1 - Math.exp(-dt * 2.4)
     sway.current.x += (pointer.current.x - sway.current.x) * ease

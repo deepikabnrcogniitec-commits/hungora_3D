@@ -69,6 +69,7 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
       {open && (
         <nav className="nav__menu" aria-label="Menu">
           {items}
+          <a href="/bookings">My bookings</a>
           <a href="/restaurants" className="btn btn-primary">
             Find a table
           </a>

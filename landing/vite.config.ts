@@ -10,7 +10,7 @@ const moved: Record<string, [string, string]> = {
   features: ['platform-features', 'features.html'],
 }
 
-/** Serve the clean page URLs (/how-it-works, /platform-features, /grow-with-hungora, /contact, /business) from their .html files in dev and preview (nginx does the same), and redirect the moved ones. */
+/** Serve the clean page URLs (/how-it-works, /platform-features, /grow-with-hungora, /contact, /business, /restaurants, /restaurant, /book, /bookings) from their .html files in dev and preview (nginx does the same), and redirect the moved ones. */
 const cleanUrls = (): Plugin => {
   const rewrite = (
     req: { url?: string },
@@ -29,7 +29,7 @@ const cleanUrls = (): Plugin => {
         return next()
       }
     }
-    const m = req.url?.match(/^\/(how-it-works|contact|business)(?=[?#]|$)/)
+    const m = req.url?.match(/^\/(how-it-works|contact|business|restaurants|restaurant|bookings|book)(?=[?#]|$)/)
     if (m) req.url = req.url!.replace(m[0], `${m[0]}.html`)
     next()
   }
@@ -59,6 +59,10 @@ export default defineConfig({
         partner: page('./partner.html'),
         contact: page('./contact.html'),
         business: page('./business.html'),
+        restaurants: page('./restaurants.html'),
+        restaurant: page('./restaurant.html'),
+        book: page('./book.html'),
+        bookings: page('./bookings.html'),
       },
     },
   },

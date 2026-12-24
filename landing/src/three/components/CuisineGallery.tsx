@@ -2,10 +2,10 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { FramedPrint } from './Prints'
+import { overUi } from './overUi'
 import { cuisineStore } from '../cuisineStore'
 import { cuisines } from '../../content/cuisines'
 import { prefersReducedMotion } from '../core/quality'
-
 
 const STEP = (Math.PI * 2) / cuisines.length
 const R = 1.75
@@ -44,7 +44,7 @@ export function CuisineGallery({ centre }: { centre: [number, number, number] })
             rotation-y={a}
             onClick={(e) => {
               // ignore clicks meant for the page's own links and buttons
-              if ((e.nativeEvent.target as Element).closest('a, button, input')) return
+              if (overUi(e)) return
               e.stopPropagation()
               cuisineStore.set({ active: i })
             }}

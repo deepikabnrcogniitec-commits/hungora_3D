@@ -115,7 +115,7 @@ const pots: At[] = [[8.2, 0, 3.2, 0, 1.3], [-8.2, 0, 3.2, 0, 1.3], [2.4, 0, 3.5,
 const lanterns: At[] = [[-4.6, 0, -3.35, 0.2, 1.15], [1.75, 0, -3.35, -0.1, 1.25], [2.15, 0, -3.2, 0.5, 0.85], [5.4, 0, -3.4, 0.3, 1.15], [-1.75, 0, 3.3, 0.2, 1.1], [1.75, 0, 3.3, 0.2, 1.1]]
 
 /** The rooftop terrace: tables under the sky, planting, lanterns and the city beyond the rail. */
-export function Terrace({ furnished = true }: { furnished?: boolean }) {
+export function Terrace({ furnished = true, canopy = true }: { furnished?: boolean; canopy?: boolean }) {
   const { lights } = getQuality()
   const bushes = useMemo(
     () => [
@@ -152,7 +152,7 @@ export function Terrace({ furnished = true }: { furnished?: boolean }) {
       )}
 
       {/* the canopy and its column, on the right as in the Hungora film */}
-      <group dispose={null}>
+      <group dispose={null} visible={canopy}>
         <mesh position={[6.6, 3.35, 0.4]} material={mat('darkwood')} castShadow>
           <boxGeometry args={[5, 0.22, 7.4]} />
         </mesh>

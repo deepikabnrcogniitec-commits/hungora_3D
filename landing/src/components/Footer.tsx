@@ -9,6 +9,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: 'Explore HUNGORA',
     links: [
       { label: 'Find a table', href: '/restaurants' },
+      { label: 'My bookings', href: '/bookings' },
       { label: 'About us', href: '#about' },
       { label: 'How it works', href: '/how-it-works' },
       { label: 'Grow With HUNGORA', href: '/grow-with-hungora' },

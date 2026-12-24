@@ -107,8 +107,8 @@ function Facade() {
   )
 }
 
-/** The indoor dining room: marble tables, blue velvet, brass pendants and a lit bar wall. */
-export function DiningHall({ furnished = true, chef = true }: { furnished?: boolean; chef?: boolean }) {
+/** The indoor dining room: marble tables, blue velvet, brass pendants and a lit bar wall. `open` lifts off the ceiling. */
+export function DiningHall({ furnished = true, chef = true, open = false }: { furnished?: boolean; chef?: boolean; open?: boolean }) {
   const { lights, tier } = getQuality()
   const slats = useMemo(() => {
     const out: At[] = []
@@ -132,7 +132,7 @@ export function DiningHall({ furnished = true, chef = true }: { furnished?: bool
         <mesh rotation-x={-Math.PI / 2} position={[0, 0, mid]} material={mat('hallfloor')} receiveShadow>
           <planeGeometry args={[X * 2, depth]} />
         </mesh>
-        <mesh rotation-x={Math.PI / 2} position={[0, H, mid]} material={mat('ceiling')}>
+        <mesh rotation-x={Math.PI / 2} position={[0, H, mid]} material={mat('ceiling')} visible={!open}>
           <planeGeometry args={[X * 2, depth]} />
         </mesh>
         <mesh position={[0, H / 2, B]} rotation-y={Math.PI} material={mat('plaster')} receiveShadow>
@@ -144,7 +144,7 @@ export function DiningHall({ furnished = true, chef = true }: { furnished?: bool
           </mesh>
         ))}
         {[6, 8.5, 11, 13.5, 16].map((z) => (
-          <mesh key={z} position={[0, H - 0.13, z]} material={mat('darkwood')}>
+          <mesh key={z} position={[0, H - 0.13, z]} material={mat('darkwood')} visible={!open}>
             <boxGeometry args={[X * 2, 0.26, 0.18]} />
           </mesh>
         ))}
@@ -158,7 +158,7 @@ export function DiningHall({ furnished = true, chef = true }: { furnished?: bool
       <Batch parts={banquette()} at={sofas} cast={false} />
       <BackBar />
       <Facade />
-      <Batch parts={pendant()} at={pendants} cast={false} />
+      {!open && <Batch parts={pendant()} at={pendants} cast={false} />}
       {furnished && (
         <>
           <Batch parts={roundTable(0.55)} at={tables} />
