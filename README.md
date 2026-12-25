@@ -114,7 +114,12 @@ The old address http://localhost:5190/partner still works and takes you to the n
 
 ## The 3D website
 
-Every page is set in the same 3D restaurant. All of it is drawn by code in `landing/src/three`; there are no model files.
+Food leads every page. 3D is used where it adds something: the served table that opens each page, the cuisines, the app, and choosing a table. Everything that has to be read sits on bright pages (`landing/src/components/Sheet.tsx`) with large food photos.
+
+- To change a photo, edit `landing/src/content/photos.ts`. The photos are loaded from Unsplash, as on the original site.
+- The 3D dishes are made from food photos too: `landing/src/content/dishes.ts` lists each photo and where the plate sits in it.
+
+The 3D restaurant is drawn by code in `landing/src/three`; there are no model files.
 
 | Folder | What it holds |
 | --- | --- |
