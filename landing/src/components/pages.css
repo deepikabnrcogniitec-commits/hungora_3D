@@ -42,7 +42,7 @@
   min-width: 0;
   min-height: 56px;
   padding: 10px 24px;
-  border: 1px solid rgba(214, 230, 246, 0.5);
+  border: 1px solid rgba(255, 236, 214, 0.5);
   border-radius: 14px;
   background: #fff;
   color: var(--navy);
@@ -86,7 +86,7 @@
   margin-top: 44px;
 }
 .find__now strong {
-  font: 500 1.25rem/1.25 var(--display);
+  font: 400 1.25rem/1.25 var(--display);
   color: var(--gold);
 }
 .find__now span {
@@ -96,28 +96,36 @@
 .results {
   align-items: flex-start;
 }
-.results .room__col {
-  width: min(100%, 640px);
+.results .paper {
+  align-self: flex-start;
+  width: min(100%, 760px);
+  padding: 44px 48px 52px;
+}
+.results .pick span {
+  color: var(--paper-ink-2);
+}
+.results .pick select {
+  color: var(--navy);
 }
 .results__list {
   margin-top: 34px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--paper-line);
   transition: opacity 0.3s;
 }
 .results__list a {
   display: grid;
-  grid-template-columns: 132px 1fr auto;
+  grid-template-columns: 200px 1fr auto;
   gap: 22px;
   align-items: center;
   padding: 18px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--paper-line);
 }
 .results__list img,
 .results__blank {
-  width: 132px;
-  height: 99px;
+  width: 200px;
+  height: 150px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 20px;
 }
 .results__blank {
   display: grid;
@@ -129,17 +137,17 @@
 .results__text,
 .results__facts {
   display: grid;
-  color: var(--ivory-2);
+  color: var(--paper-ink-2);
   line-height: 1.4;
 }
 .results__text strong {
   margin-bottom: 4px;
-  color: var(--ivory);
-  font: 500 1.25rem/1.25 var(--display);
+  color: var(--navy);
+  font: 400 1.45rem/1.25 var(--display);
   transition: color 0.3s;
 }
 .results__list a[data-active='true'] strong {
-  color: var(--gold);
+  color: var(--red);
 }
 .results__facts {
   justify-items: end;
@@ -259,7 +267,7 @@
 }
 .reviews blockquote {
   margin-top: 8px;
-  font: 500 1.15rem/1.45 var(--display);
+  font: 400 1.15rem/1.45 var(--display);
 }
 
 /* booking */
@@ -309,9 +317,9 @@
 .chips label > span {
   display: block;
   padding: 10px 17px;
-  border: 1px solid rgba(214, 230, 246, 0.35);
+  border: 1px solid rgba(255, 236, 214, 0.35);
   border-radius: 12px;
-  background: rgba(6, 32, 56, 0.55);
+  background: rgba(38, 20, 10, 0.6);
   font-weight: 600;
   line-height: 1.35;
   text-align: center;
@@ -319,7 +327,7 @@
 .chips--days label > span {
   width: 72px;
   padding: 9px 0;
-  font: 500 1.25rem/1.25 var(--display);
+  font: 400 1.25rem/1.25 var(--display);
 }
 .chips small {
   display: block;
@@ -335,7 +343,7 @@
 }
 .chips input:disabled + span {
   border-style: dashed;
-  color: #93a7ba;
+  color: #c9b39c;
 }
 .chips input:disabled,
 .seat input:disabled {
@@ -362,7 +370,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(214, 230, 246, 0.45);
+  border: 1px solid rgba(255, 236, 214, 0.45);
   border-radius: 12px;
 }
 .stepper button:disabled {
@@ -372,7 +380,7 @@
 .stepper output {
   min-width: 38px;
   text-align: center;
-  font: 500 1.4rem/1.25 var(--display);
+  font: 400 1.4rem/1.25 var(--display);
 }
 .btn[aria-disabled='true'] {
   opacity: 0.65;
@@ -402,8 +410,8 @@
 }
 .key--off {
   margin-left: 16px;
-  background: #0a2a47;
-  border: 2px solid #7f98b0;
+  background: #3a2212;
+  border: 2px solid #a98a6d;
 }
 .seats__list {
   max-height: 38vh;
@@ -437,7 +445,7 @@
   font-size: 1rem;
 }
 .seat:hover input:enabled + span {
-  background: rgba(214, 230, 246, 0.08);
+  background: rgba(255, 236, 214, 0.08);
 }
 .seat input:checked + span {
   border-color: var(--gold);
@@ -447,7 +455,7 @@
   color: var(--gold);
 }
 .seat input:disabled + span strong {
-  color: #93a7ba;
+  color: #c9b39c;
   font-weight: 400;
   text-decoration: line-through;
 }
@@ -566,15 +574,18 @@
   .find__form .btn {
     padding-inline: 18px;
   }
+  .results .paper {
+    padding: 28px 20px 34px;
+  }
   .results__list a {
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 112px 1fr;
     gap: 4px 16px;
   }
   .results__list img,
   .results__blank {
     grid-row: span 2;
-    width: 96px;
-    height: 96px;
+    width: 112px;
+    height: 112px;
   }
   .results__facts {
     grid-column: 2;

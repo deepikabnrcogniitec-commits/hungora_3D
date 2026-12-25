@@ -17,7 +17,7 @@
   width: 300px;
   height: 210px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 20px;
 }
 .dish__label {
   display: block;
@@ -25,15 +25,15 @@
 }
 .dish__name {
   display: block;
-  font: 500 1.08rem/1.3 var(--display);
+  font: 400 1.08rem/1.3 var(--display);
 }
 .dish__meta {
   display: flex;
   justify-content: space-between;
-  color: var(--ivory-2);
+  color: var(--paper-ink-2);
 }
 .dish__price {
-  color: var(--gold);
+  color: var(--red);
   font-weight: 600;
 }
 @media (max-width: 760px) {

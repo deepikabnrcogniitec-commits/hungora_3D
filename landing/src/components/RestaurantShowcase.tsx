@@ -36,20 +36,18 @@ export default function RestaurantShowcase() {
           {cuisines.map((item, i) => (
             <li key={item.name}>
               <button type="button" aria-pressed={i === active} onClick={() => cuisineStore.set({ active: i })} onPointerEnter={(e) => e.pointerType === 'mouse' && cuisineStore.set({ active: i })}>
-                {item.name}
+                <img src={item.image.replace('w=720&h=720', 'w=144&h=144')} alt="" loading="lazy" width={64} height={64} />
+                <span>
+                  <strong>{item.name}</strong>
+                  <span>{item.tagline}</span>
+                </span>
               </button>
             </li>
           ))}
         </ul>
-        <div className="cuisines__now" aria-live="polite">
-          <img src={c.image} alt={c.name} loading="lazy" width={72} height={72} />
-          <div>
-            <p>{c.tagline}</p>
-            <a href={`/restaurants?cuisine=${encodeURIComponent(c.search)}`} className="link">
-              Explore restaurants <IconArrowRight size={16} />
-            </a>
-          </div>
-        </div>
+        <a href={`/restaurants?cuisine=${encodeURIComponent(c.search)}`} className="btn btn-primary cuisines__go" aria-label={`Explore restaurants: ${c.name}`}>
+          Explore restaurants <IconArrowRight size={18} />
+        </a>
         <p className="cuisines__areas">
           <strong>Now booking</strong> {areas.join(', ')}
         </p>

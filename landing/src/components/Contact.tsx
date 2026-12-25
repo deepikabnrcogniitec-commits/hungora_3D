@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Room from './Room'
+import Sheet from './Sheet'
 import { IconArrowRight, IconCheck } from './Icons'
 import './Contact.css'
 
@@ -32,30 +33,29 @@ export default function Contact() {
         </p>
       </Room>
 
-      <Room shot="contact-ways" side="right" className="contact">
-        <span className="label">Email us</span>
-        <a className="contact__value" href={`mailto:${EMAIL}`}>
-          {EMAIL}
-        </a>
-        <p className="lead">For support, partnerships and press — we reply within one business day.</p>
-        <div className="actions">
-          <a className="btn btn-primary" href={`mailto:${EMAIL}`}>
-            Write to us <IconArrowRight size={18} />
-          </a>
-          <button type="button" className="btn btn-ghost" onClick={copyEmail}>
-            {copied ? (
-              <>
-                <IconCheck size={18} /> Copied
-              </>
-            ) : (
-              'Copy email'
-            )}
-          </button>
-        </div>
-      </Room>
-
-      <Room shot="contact-office" side="wide" className="contact">
-        <div className="contact__office">
+      <Sheet className="contact">
+        <div className="contact__ways">
+          <div>
+            <span className="label">Email us</span>
+            <a className="contact__value" href={`mailto:${EMAIL}`}>
+              {EMAIL}
+            </a>
+            <p className="lead">For support, partnerships and press — we reply within one business day.</p>
+            <div className="actions">
+              <a className="btn btn-primary" href={`mailto:${EMAIL}`}>
+                Write to us <IconArrowRight size={18} />
+              </a>
+              <button type="button" className="btn btn-ghost" onClick={copyEmail}>
+                {copied ? (
+                  <>
+                    <IconCheck size={18} /> Copied
+                  </>
+                ) : (
+                  'Copy email'
+                )}
+              </button>
+            </div>
+          </div>
           <div>
             <span className="label">Chennai office</span>
             <address className="contact__value">
@@ -70,18 +70,18 @@ export default function Contact() {
                 Get directions <IconArrowRight size={18} />
               </a>
             </div>
-            <p className="contact__slogan">
-              HUNGORA<sup>™</sup> <span className="soft">Book Smart. Dine Better.</span>
-            </p>
           </div>
-          <iframe
-            title="Hungora Chennai office on the map"
-            src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
         </div>
-      </Room>
+        <iframe
+          title="Hungora Chennai office on the map"
+          src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+        <p className="contact__slogan">
+          HUNGORA<sup>™</sup> <span className="soft">Book Smart. Dine Better.</span>
+        </p>
+      </Sheet>
     </div>
   )
 }

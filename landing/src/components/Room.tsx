@@ -21,21 +21,3 @@ export default function Room({ id, shot, side = 'left', className = '', children
     </section>
   )
 }
-
-export type StepItem = { title: string; highlight?: string; body: string }
-
-/** A run of sections, one for each step or feature, that the camera visits in turn. */
-export function Tour({ name, items, numbered = false, start = 'left' }: { name: string; items: StepItem[]; numbered?: boolean; start?: 'left' | 'right' }) {
-  return (
-    <>
-      {items.map((s, i) => (
-        <Room key={s.title} shot={`${name}-${i + 1}`} className="room--tour" side={(i % 2 === 0) === (start === 'left') ? 'left' : 'right'}>
-          {numbered && <span className="step-no">{i + 1}</span>}
-          <h3 className="tour__title">{s.title}</h3>
-          {s.highlight && <span className="note">{s.highlight[0].toUpperCase() + s.highlight.slice(1)}</span>}
-          <p className="lead">{s.body}</p>
-        </Room>
-      ))}
-    </>
-  )
-}

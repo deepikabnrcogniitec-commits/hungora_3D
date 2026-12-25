@@ -73,7 +73,7 @@
 }
 .opening p {
   margin-top: 8px;
-  font: 500 clamp(1rem, 1.6vw, 1.25rem) / 1.3 var(--display);
+  font: 400 clamp(1rem, 1.6vw, 1.25rem) / 1.3 var(--display);
   animation: rise 0.8s var(--ease) 1.05s both;
 }
 .opening .mark__bar {
@@ -156,9 +156,23 @@
   view-transition-name: nav;
   transition: background 0.4s, box-shadow 0.4s;
 }
+/* keeps the links readable over a bright kitchen wall */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -60px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(27, 14, 6, 0.86), rgba(27, 14, 6, 0.6) 45%, transparent);
+  transition: opacity 0.3s;
+}
+.nav--solid::before,
+.nav--open::before {
+  opacity: 0;
+}
 .nav--solid,
 .nav--open {
-  background: rgba(6, 27, 48, 0.94);
+  background: rgba(12, 47, 78, 0.97);
   box-shadow: 0 1px 0 var(--line);
 }
 .nav__inner {
@@ -259,7 +273,7 @@
 .nav__menu a:not(.btn) {
   padding: 15px 0;
   border-bottom: 1px solid var(--line);
-  font: 500 1.3rem/1.2 var(--display);
+  font: 400 1.3rem/1.2 var(--display);
 }
 .nav__menu .btn {
   margin-top: 26px;
@@ -282,9 +296,11 @@
 
 /* ---------- footer ---------- */
 .footer {
+  --ivory-2: #c6d6e5;
+  --line: rgba(214, 230, 246, 0.18);
   position: relative;
   z-index: 1;
-  background: var(--night);
+  background: var(--navy);
   border-top: 1px solid var(--line);
 }
 .footer__call {
@@ -315,7 +331,7 @@
 }
 .footer__main > div:first-child p {
   margin-top: 20px;
-  font: 500 1.1rem/1.4 var(--display);
+  font: 400 1.1rem/1.4 var(--display);
 }
 .footer h3 {
   margin-bottom: 16px;
@@ -340,7 +356,7 @@
 .footer__legal {
   padding: 28px var(--pad) 40px;
   border-top: 1px solid var(--line);
-  color: #a5b8ca;
+  color: #bccddd;
   font-size: 0.95rem;
 }
 .footer__legal p {

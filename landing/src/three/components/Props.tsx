@@ -27,7 +27,7 @@ function Card({ big, small }: { big: string; small?: string }) {
         printMark(c, 178, 44, 48)
         c.fillStyle = '#0c2f4e'
         c.textAlign = 'center'
-        c.font = `600 ${big.length > 9 ? 48 : big.length > 4 ? 62 : 118}px Sora, sans-serif`
+        c.font = `400 ${big.length > 9 ? 48 : big.length > 4 ? 62 : 118}px Young Serif, serif`
         c.fillText(big, 200, small ? 262 : 262)
         if (small) {
           c.font = '600 32px Figtree, sans-serif'
@@ -57,7 +57,7 @@ function MenuCard() {
         printMark(c, 68, 62, 74)
         c.fillStyle = '#0c2f4e'
         c.textAlign = 'center'
-        c.font = '500 52px Sora, sans-serif'
+        c.font = '400 52px Young Serif, serif'
         c.textAlign = 'right'
         c.fillText('Menu', 532, 124)
         const rows = [['Idli & filter coffee', '₹110'], ['Ghee roast dosa', '₹150'], ['Medu vada', '₹80'], ['Hyderabadi dum biryani', '₹380'], ['Banana leaf meals', '₹220'], ['Kerala sadya', '₹350'], ['Kuzhi paniyaram', '₹120'], ['Curd rice', '₹110']]

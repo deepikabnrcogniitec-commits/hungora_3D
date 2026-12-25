@@ -146,8 +146,8 @@ export default function Discover() {
         </div>
       </section>
 
-      <section id="results" className="room room--left results">
-        <div className="room__col">
+      <section id="results" className="card-section results">
+        <div className="paper">
           <h2>{state === 'ready' || list.length ? (total === 1 ? '1 restaurant' : `${total} restaurants`) : 'Restaurants'}</h2>
           <div className="results__picks">
             {select('Price', 'price', 'Any price', PRICES)}
@@ -181,7 +181,7 @@ export default function Discover() {
             {list.map((r, i) => (
               <li key={r._id}>
                 <a href={restaurantHref(r)} data-active={i === active} onPointerEnter={() => resultStore.set({ active: i })} onFocus={() => resultStore.set({ active: i })}>
-                  {photo(r) ? <img src={photo(r)} alt="" loading="lazy" width={132} height={99} /> : <span className="results__blank" aria-hidden="true">{r.name[0]}</span>}
+                  {photo(r) ? <img src={photo(r)} alt="" loading="lazy" width={200} height={150} /> : <span className="results__blank" aria-hidden="true">{r.name[0]}</span>}
                   <span className="results__text">
                     <strong>{r.name}</strong>
                     <span>{r.cuisine?.slice(0, 3).join(', ')}</span>

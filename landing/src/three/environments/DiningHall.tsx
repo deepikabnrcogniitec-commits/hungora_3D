@@ -1,14 +1,13 @@
 import { useMemo } from 'react'
-import * as THREE from 'three'
 import { Batch, type At } from '../components/Batch'
-import { Logo } from '../components/Logo'
 import { getQuality } from '../core/quality'
 import { mat } from '../core/materials'
 import { box, type Part } from '../core/geometry'
 import { banquette, roundTable, velvetChair } from '../models/furniture'
-import { bottle, flowers, pendant, squatBottle } from '../models/decor'
+import { flowers, pendant } from '../models/decor'
 import { placeSetting, tableLamp, votive } from '../models/tableware'
 import { Grounding } from './Terrace'
+import { Kitchen } from './Kitchen'
 import { CHEF, CHEF_RADIUS, HALL, TABLE_Y, hallTables, seats, settings } from './layout'
 
 const { x: X, front: F, back: B, height: H } = HALL
@@ -16,73 +15,6 @@ const depth = B - F
 const mid = (F + B) / 2
 
 const slat: Part[] = [{ geo: box(0.055, H - 0.5, 0.06), mat: 'walnut' }]
-const archShape = (w: number, h: number) => {
-  const s = new THREE.Shape()
-  s.moveTo(-w / 2, 0)
-  s.lineTo(w / 2, 0)
-  s.lineTo(w / 2, h - w / 2)
-  s.absarc(0, h - w / 2, w / 2, 0, Math.PI, false)
-  s.closePath()
-  return s
-}
-
-/** The lit back wall: five arched niches of bottles behind the bar. */
-function BackBar() {
-  const arches = [-5.2, -2.6, 0, 2.6, 5.2]
-  const niche = useMemo(() => {
-    const g = new THREE.ShapeGeometry(archShape(1.7, 2.7), 24)
-    const pos = g.attributes.position
-    const uv = g.attributes.uv as THREE.BufferAttribute
-    for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / 1.7 + 0.5, 1 - ((pos.getY(i) * 2.2) / 2.7) % 1)
-    return g
-  }, [])
-  const trim = useMemo(() => {
-    const pts = archShape(1.76, 2.73).getSpacedPoints(80).map((p) => new THREE.Vector3(p.x, p.y, 0))
-    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.026, 8)
-  }, [])
-  const shelves = [0.02, 0.7, 1.38]
-  const bottles = useMemo(() => {
-    const tall: At[] = []
-    const squat: At[] = []
-    arches.forEach((ax, a) =>
-      shelves.forEach((sy, s) => {
-        for (let i = 0; i < 9; i++) {
-          const x = ax - 0.68 + i * 0.17
-          ;((i * 7 + a * 3 + s * 5) % 5 < 2 ? squat : tall).push([x, 1.02 + sy, B - 0.17, i, 1.15 + ((i + a) % 3) * 0.12])
-        }
-      }),
-    )
-    return { tall, squat }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  return (
-    <group dispose={null}>
-      {arches.map((ax) => (
-        <group key={ax} position={[ax, 1, B - 0.03]} rotation-y={Math.PI}>
-          <mesh geometry={niche} material={mat('niche')} />
-          <mesh geometry={trim} material={mat('brass')} />
-          {shelves.map((sy) => (
-            <mesh key={sy} position={[0, sy, 0.14]} material={mat('bronze')}>
-              <boxGeometry args={[1.68, 0.022, 0.24]} />
-            </mesh>
-          ))}
-        </group>
-      ))}
-      <Batch parts={bottle()} at={bottles.tall} cast={false} />
-      <Batch parts={squatBottle()} at={bottles.squat} cast={false} />
-      <mesh position={[0, 0.52, B - 1.25]} material={mat('walnut')} castShadow receiveShadow>
-        <boxGeometry args={[9.6, 1.04, 0.55]} />
-      </mesh>
-      <mesh position={[0, 1.07, B - 1.3]} material={mat('barmarble')} castShadow receiveShadow>
-        <boxGeometry args={[9.9, 0.05, 0.75]} />
-      </mesh>
-      <mesh position={[0, 0.07, B - 1.54]} material={mat('strip')}>
-        <boxGeometry args={[9.6, 0.012, 0.012]} />
-      </mesh>
-      <Logo size={0.56} position={[0, 0.57, B - 1.525]} turn={Math.PI} />
-    </group>
-  )
-}
-
 /** Glazed front between hall and terrace, open in the middle so the camera can walk through. */
 function Facade() {
   const posts: At[] = [-8, -6, -4, -2, 2, 4, 6, 8].map((x) => [x, 0, F])
@@ -109,7 +41,7 @@ function Facade() {
   )
 }
 
-/** The indoor dining room: marble tables, blue velvet, brass pendants and a lit bar wall. `open` lifts off the ceiling. */
+/** The indoor dining room: marble tables, blue velvet, brass pendants and an open kitchen. `open` lifts off the ceiling. */
 export function DiningHall({ furnished = true, chef = true, open = false }: { furnished?: boolean; chef?: boolean; open?: boolean }) {
   const { lights, tier } = getQuality()
   const slats = useMemo(() => {
@@ -158,7 +90,7 @@ export function DiningHall({ furnished = true, chef = true, open = false }: { fu
       </group>
       <Batch parts={slat} at={slats} cast={false} />
       <Batch parts={banquette()} at={sofas} cast={false} />
-      <BackBar />
+      <Kitchen />
       <Facade />
       {!open && <Batch parts={pendant()} at={pendants} cast={false} />}
       {furnished && (
@@ -174,16 +106,16 @@ export function DiningHall({ furnished = true, chef = true, open = false }: { fu
       )}
       {chef && (
         <>
-          <Batch parts={roundTable(CHEF_RADIUS)} at={[[CHEF[0], 0, CHEF[1]]]} />
+          <Batch parts={roundTable(CHEF_RADIUS, 'tablewood')} at={[[CHEF[0], 0, CHEF[1]]]} />
           <Grounding at={[CHEF]} size={3.8} strength={0.85} />
         </>
       )}
       {hallTables.slice(0, Math.max(1, lights - 2)).map(([x, z]) => (
-        <pointLight key={`${x}${z}`} position={[x, 1.95, z]} color="#ffbd7a" intensity={4} distance={5.5} decay={1.9} />
+        <pointLight key={`${x}${z}`} position={[x, 1.95, z]} color="#ffbd7a" intensity={6.5} distance={6.5} decay={1.9} />
       ))}
-      <hemisphereLight args={['#ffd9b0', '#3a2a1e', 0.55]} position={[0, H, mid]} />
-      {lights > 2 && <pointLight position={[0, 2.7, B - 1.9]} color="#ffb870" intensity={16} distance={9} decay={1.6} />}
-      {lights > 3 && [-1, 1].map((s) => <pointLight key={s} position={[s * 6.4, 3.3, mid]} color="#ffb06a" intensity={12} distance={9} decay={1.6} />)}
+      <hemisphereLight args={['#ffdcb4', '#5a3d26', 1.15]} position={[0, H, mid]} />
+      {lights > 2 && <pointLight position={[0, 2.75, B - 1.75]} color="#ffc48a" intensity={19} distance={9} decay={1.6} />}
+      {lights > 3 && [-1, 1].map((s) => <pointLight key={s} position={[s * 6.4, 3.3, mid]} color="#ffb06a" intensity={22} distance={11} decay={1.6} />)}
     </group>
   )
 }

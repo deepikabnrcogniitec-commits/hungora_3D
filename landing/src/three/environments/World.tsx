@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { Terrace } from './Terrace'
 import { DiningHall } from './DiningHall'
-import { Feast } from './Feast'
+import { Feast, Served } from './Feast'
 import { CHEF, TABLE_Y } from './layout'
 import { KeyLight } from '../components/Lighting'
 import { Model } from '../components/Batch'
+import { FoodWall, Festoon } from './FoodWall'
 import { phoneStand } from '../models/objects'
 import { PhoneModel } from '../components/PhoneModel'
 
@@ -15,6 +16,9 @@ export function World({ children }: { children?: ReactNode }) {
       <Terrace />
       <DiningHall />
       <Feast at={CHEF} />
+      <Served />
+      <FoodWall />
+      <Festoon />
       <group position={[-3.62, TABLE_Y + 0.0905, 6.95]} rotation={[-0.16, 0.42, 0]}>
         <PhoneModel />
       </group>

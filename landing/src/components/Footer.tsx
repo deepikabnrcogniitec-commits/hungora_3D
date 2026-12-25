@@ -12,7 +12,6 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { label: 'My bookings', href: '/bookings' },
       { label: 'About us', href: '#about' },
       { label: 'How it works', href: '/how-it-works' },
-      { label: 'Grow With HUNGORA', href: '/grow-with-hungora' },
       { label: 'Platform Features', href: '/platform-features' },
       { label: 'FAQs', href: '#faq' },
       { label: 'Connect', href: '/contact' },

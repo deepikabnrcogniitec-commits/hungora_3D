@@ -19,7 +19,7 @@ export function Batch({ parts, at, cast = true, receive = true }: { parts: Part[
   )
 }
 
-const seeThrough = new Set(['glass', 'pane', 'water', 'bulb', 'flame', 'strip', 'niche'])
+const seeThrough = new Set(['glass', 'pane', 'water', 'bulb', 'flame', 'strip', 'fire'])
 
 function Copies({ part, at, cast, receive }: { part: Part; at: At[]; cast: boolean; receive: boolean }) {
   const ref = useRef<THREE.InstancedMesh>(null)

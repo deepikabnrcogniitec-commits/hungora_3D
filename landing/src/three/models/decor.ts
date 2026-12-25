@@ -44,19 +44,6 @@ export const pot = model(() =>
     .build(),
 )
 
-export const bottle = model(() =>
-  new Builder()
-    .add('bottle', lathe([[0, 0], [0.036, 0], [0.038, 0.006], [0.038, 0.19], [0.03, 0.22], [0.0135, 0.245], [0.0135, 0.3], [0.0155, 0.302], [0.0155, 0.312], [0, 0.312]], 20))
-    .build(),
-)
-
-export const squatBottle = model(() =>
-  new Builder()
-    .add('amberbottle', lathe([[0, 0], [0.048, 0], [0.05, 0.008], [0.05, 0.13], [0.04, 0.155], [0.016, 0.168], [0.016, 0.205], [0, 0.205]], 20))
-    .add('brass', cyl(0.018, 0.018, 0.03, 14), { p: [0, 0.218, 0] })
-    .build(),
-)
-
 /** One pointed leaf with a fold along its spine, growing up +y. */
 export const leaf = model(() => {
   const g = new THREE.BufferGeometry()

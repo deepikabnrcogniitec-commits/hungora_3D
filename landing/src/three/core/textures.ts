@@ -171,22 +171,60 @@ export const blob = once(() => {
   return finish(canvas, true)
 })
 
-/** The glowing back of a wall niche: bright at the shelf lights, falling away upward. */
-export const nicheGlow = once(() => {
+/** Hand-glazed kitchen tiles, stacked upright, each a slightly different cream. */
+export const tiles = once(() => {
   const canvas = document.createElement('canvas')
-  canvas.width = 64
-  canvas.height = 256
+  canvas.width = canvas.height = 512
   const ctx = canvas.getContext('2d')!
-  const g = ctx.createLinearGradient(0, 0, 0, 256)
-  g.addColorStop(0, '#5a3010')
-  g.addColorStop(0.5, '#a8611f')
-  g.addColorStop(1, '#ffc268')
-  ctx.fillStyle = g
-  ctx.fillRect(0, 0, 64, 256)
-  const rnd = random(3)
-  for (let i = 0; i < 60; i++) {
-    ctx.fillStyle = `rgba(255,220,160,${rnd() * 0.05})`
-    ctx.fillRect(rnd() * 64, rnd() * 256, 20, 30)
+  ctx.fillStyle = '#a08a72'
+  ctx.fillRect(0, 0, 512, 512)
+  const rnd = random(11)
+  const w = 512 / 12
+  const h = 512 / 4
+  for (let x = 0; x < 12; x++) {
+    for (let y = 0; y < 4; y++) {
+      const l = 74 + rnd() * 13
+      const g = ctx.createLinearGradient(x * w, y * h, x * w + w, y * h + h)
+      g.addColorStop(0, `hsl(${33 + rnd() * 8} 46% ${l + 4}%)`)
+      g.addColorStop(1, `hsl(${30 + rnd() * 8} 42% ${l - 5}%)`)
+      ctx.fillStyle = g
+      ctx.beginPath()
+      ctx.roundRect(x * w + 1.6, y * h + 1.6, w - 3.2, h - 3.2, 4)
+      ctx.fill()
+    }
+  }
+  return finish(canvas, true)
+})
+
+/** Flames seen through the mouth of the oven. */
+export const fire = once(() => {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 256
+  const ctx = canvas.getContext('2d')!
+  ctx.fillStyle = '#1c0702'
+  ctx.fillRect(0, 0, 256, 256)
+  const bed = ctx.createRadialGradient(128, 130, 4, 128, 130, 130)
+  bed.addColorStop(0, '#ff9a35')
+  bed.addColorStop(0.45, '#b8400c')
+  bed.addColorStop(1, 'rgba(40,8,0,0)')
+  ctx.fillStyle = bed
+  ctx.fillRect(0, 0, 256, 256)
+  const rnd = random(5)
+  ctx.globalCompositeOperation = 'lighter'
+  for (let i = 0; i < 26; i++) {
+    const x = 52 + rnd() * 152
+    const tall = 34 + rnd() * 64 * (1 - Math.abs(x - 128) / 110)
+    const w = 7 + rnd() * 11
+    const g = ctx.createLinearGradient(0, 130, 0, 130 - tall)
+    g.addColorStop(0, 'rgba(255,214,120,0.55)')
+    g.addColorStop(0.5, 'rgba(255,120,20,0.4)')
+    g.addColorStop(1, 'rgba(200,40,0,0)')
+    ctx.fillStyle = g
+    ctx.beginPath()
+    ctx.moveTo(x - w, 132)
+    ctx.quadraticCurveTo(x - w, 130 - tall * 0.5, x + (rnd() - 0.5) * 16, 130 - tall)
+    ctx.quadraticCurveTo(x + w, 130 - tall * 0.5, x + w, 132)
+    ctx.fill()
   }
   return finish(canvas, true)
 })

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Accordion from './Accordion'
+import Sheet, { Head, Plate } from './Sheet'
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
@@ -55,17 +56,17 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
 ]
 
-/** Home page FAQ, printed on a menu card. */
+/** Home page FAQ, beside a plate of food. */
 export default function Faq() {
   return (
-    <section id="faq" className="card-section card-section--right">
-      <div className="paper">
-        <span className="label">FAQs</span>
-        <h2>
+    <Sheet id="faq" className="ask">
+      <div className="ask__head">
+        <Head label="FAQs">
           Questions? <span className="soft">We&rsquo;ve got answers.</span>
-        </h2>
-        <Accordion id="home-faq" items={faqs} />
+        </Head>
+        <Plate dish="thali" className="ask__plate" />
       </div>
-    </section>
+      <Accordion id="home-faq" items={faqs} />
+    </Sheet>
   )
 }

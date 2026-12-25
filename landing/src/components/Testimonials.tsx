@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import Room from './Room'
+import Sheet, { Head } from './Sheet'
+import { useStaggerReveal } from '../hooks/useReveal'
 import { IconStar } from './Icons'
 
 const testimonials = [
@@ -35,36 +35,42 @@ const testimonials = [
   },
 ]
 
-/** One diner speaks at a time, set large; the names underneath switch between them. */
-export default function Testimonials() {
-  const [active, setActive] = useState(0)
-  const t = testimonials[active]
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((n) => n[0])
+    .join('')
+    .toUpperCase()
 
+/** What diners say, all in view at once. */
+export default function Testimonials() {
+  const ref = useStaggerReveal<HTMLDivElement>({ stagger: 0.08 })
   return (
-    <Room shot="testimonials" className="voices">
-      <span className="label">Loved by diners</span>
-      <h2>
+    <Sheet tint className="voices">
+      <Head label="Loved by diners">
         Real tables. <span className="soft">Real speed.</span>
-      </h2>
-      <figure className="voices__one" key={t.name} aria-live="polite">
-        <span className="voices__stars" role="img" aria-label="5 out of 5 stars">
-          {Array.from({ length: 5 }, (_, i) => (
-            <IconStar key={i} size={17} />
-          ))}
-        </span>
-        <blockquote>{t.quote}</blockquote>
-        <figcaption>
-          <strong>{t.name}</strong>
-          <span>{t.role}</span>
-        </figcaption>
-      </figure>
-      <div className="voices__names" role="group" aria-label="Choose a diner">
-        {testimonials.map((p, i) => (
-          <button type="button" key={p.name} aria-pressed={i === active} onClick={() => setActive(i)}>
-            {p.name}
-          </button>
+      </Head>
+      <div className="voices__all" ref={ref}>
+        {testimonials.map((t) => (
+          <figure key={t.name}>
+            <span className="voices__stars" role="img" aria-label="5 out of 5 stars">
+              {Array.from({ length: 5 }, (_, i) => (
+                <IconStar key={i} size={17} />
+              ))}
+            </span>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>
+              <span className="voices__face" aria-hidden="true">
+                {initials(t.name)}
+              </span>
+              <span>
+                <strong>{t.name}</strong>
+                <span>{t.role}</span>
+              </span>
+            </figcaption>
+          </figure>
         ))}
       </div>
-    </Room>
+    </Sheet>
   )
 }

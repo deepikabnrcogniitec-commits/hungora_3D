@@ -64,6 +64,19 @@ export default function SceneCanvas({ shots, opening, children, onReady, onLost 
   const [warm, setWarm] = useState(false)
   const drops = useRef(0)
   const wrapper = useRef<HTMLDivElement>(null)
+  // while a bright page covers the whole screen, nothing is drawn behind it
+  const [seen, setSeen] = useState(true)
+  useEffect(() => {
+    const open = new Set<Element>()
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? open.add(e.target) : open.delete(e.target)))
+      setSeen(open.size > 0)
+    }, { rootMargin: '15% 0px' })
+    const windows = document.querySelectorAll('main > :not(.sheet, .band), main .room, main .card-section')
+    windows.forEach((w) => !w.querySelector('.sheet') && io.observe(w))
+    if (!windows.length) return
+    return () => io.disconnect()
+  }, [])
   const lost = useRef(onLost)
   lost.current = onLost
 
@@ -79,7 +92,7 @@ export default function SceneCanvas({ shots, opening, children, onReady, onLost 
     <div ref={wrapper} style={{ position: 'absolute', inset: 0 }}>
       <Canvas
         dpr={dpr}
-        frameloop={warm ? 'always' : 'never'}
+        frameloop={warm && seen ? 'always' : 'never'}
         shadows={q.shadows ? 'soft' : false}
         gl={{ antialias: !effects, powerPreference: 'high-performance', toneMapping: effects ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping, stencil: false }}
         camera={{ near: 0.03, far: 160, fov: 38 }}

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import PartnerForm from './PartnerForm'
-import Room, { Tour } from './Room'
-import { IconArrowRight } from './Icons'
+import Room from './Room'
+import Sheet, { Plate, Rows, two } from './Sheet'
+import { photos } from '../content/photos'
+import { IconArrowRight, IconCalendar } from './Icons'
 
 const steps = [
   ['Apply', 'Tell us about your restaurant — it takes a few minutes.'],
@@ -13,31 +15,37 @@ const tools = [
   {
     title: 'Live bookings',
     highlight: 'real-time updates',
+    img: photos.host,
     body: 'Accept or decline requests, then mark guests seated and completed. Every step notifies the guest automatically.',
   },
   {
     title: 'Table management',
     highlight: 'floor control',
+    img: photos.fromAbove,
     body: 'Set up floors, capacities and time slots for every branch, and see availability in real time.',
   },
   {
     title: 'Menu & pricing',
     highlight: 'full control',
+    img: photos.spread,
     body: 'Update dishes, prices and availability whenever you like. Guests always see your real menu price.',
   },
   {
     title: 'Offers you control',
     highlight: 'your discounts',
+    img: photos.samosa,
     body: 'Create percentage, flat or BOGO offers with limits, valid days and funding split.',
   },
   {
     title: 'Reviews',
     highlight: 'verified feedback',
+    img: photos.friends,
     body: 'Guests are asked to review after their meal, so you hear real feedback from verified diners.',
   },
   {
     title: 'Reports & settlements',
     highlight: 'transparent earnings',
+    img: photos.chef,
     body: 'Every completed visit becomes a locked invoice with a full discount and commission breakup.',
   },
 ]
@@ -72,21 +80,35 @@ export default function PartnerWithUs() {
         {apply}
       </Room>
 
-      <Room shot="partner-steps" side="right">
-        <ol className="rows">
-          {steps.map(([title, body], i) => (
-            <li key={title}>
-              <h3>
-                {i + 1}. {title}
-              </h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
-        {apply}
-      </Room>
+      <Sheet>
+        <div className="split">
+          <div className="row__photo split__photo">
+            <img src={photos.cafe} alt="A busy restaurant floor with guests seated at wooden tables" loading="lazy" decoding="async" width={1100} height={825} />
+            <span className="row__chip">
+              <IconCalendar size={17} /> New booking confirmed
+            </span>
+            <Plate dish="thali" className="row__plate" />
+          </div>
+          <div>
+            <ol className="rows rows--no">
+              {steps.map(([title, body], i) => (
+                <li key={title}>
+                  <span className="step-no">{two(i + 1)}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {apply}
+          </div>
+        </div>
+      </Sheet>
 
-      <Tour name="tool" items={tools} />
+      <Sheet tint>
+        <Rows items={tools} start={1} />
+      </Sheet>
 
       <PartnerForm open={formOpen} onClose={() => setFormOpen(false)} />
     </div>

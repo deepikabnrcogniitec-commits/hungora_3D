@@ -1,36 +1,32 @@
 .contact__value {
   display: block;
-  font: 500 clamp(1.3rem, 2.1vw, 1.9rem) / 1.35 var(--display);
+  font: 400 clamp(1.3rem, 2.1vw, 1.9rem) / 1.35 var(--display);
   overflow-wrap: anywhere;
 }
 a.contact__value:hover {
-  color: var(--gold);
+  color: var(--red);
 }
-.contact__office {
+.contact__ways {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 60px;
-  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 80px;
 }
-.contact__office iframe {
+.contact iframe {
   width: 100%;
-  height: min(62vh, 540px);
+  height: min(60vh, 520px);
+  margin-top: 64px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 28px;
 }
 .contact__slogan {
-  margin-top: 44px;
-  font: 500 1.15rem/1.4 var(--display);
+  margin-top: 40px;
+  font: 400 1.6rem/1.4 var(--display);
 }
 .contact__slogan sup {
   font-size: 0.5em;
 }
 @media (max-width: 900px) {
-  .contact__office {
+  .contact__ways {
     grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .contact__office iframe {
-    height: 340px;
   }
 }

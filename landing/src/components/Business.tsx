@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import Accordion from './Accordion'
-import Room, { Tour } from './Room'
+import Room from './Room'
+import Sheet, { Columns, Head, Plate, Rows, two } from './Sheet'
+import { photos } from '../content/photos'
 import { IconArrowRight, IconCheck } from './Icons'
 import './Business.css'
 
@@ -72,24 +74,12 @@ const pillars = [
 
 function Pillars() {
   return (
-    <Room id="why" side="wide">
-      <span className="label">What sets us apart</span>
-      <h2>Built for how restaurants actually run.</h2>
-      <Columns items={pillars} />
-    </Room>
+    <Sheet id="why">
+      <Head label="What sets us apart">Built for how restaurants actually run.</Head>
+      <Columns items={pillars} numbered />
+    </Sheet>
   )
 }
-
-const Columns = ({ items }: { items: { title: string; body: string }[] }) => (
-  <div className="columns">
-    {items.map(({ title, body }) => (
-      <div key={title}>
-        <h3>{title}</h3>
-        <p>{body}</p>
-      </div>
-    ))}
-  </div>
-)
 
 /* ---------------------------------------------------------------- the owner panel */
 
@@ -97,46 +87,49 @@ const features = [
   {
     title: 'Live bookings',
     highlight: 'real-time updates',
+    img: photos.host,
     body: 'Accept or decline requests, then mark guests seated and completed. Every step notifies the guest automatically.',
   },
   {
     title: 'Table management',
     highlight: 'floor control',
+    img: photos.brasserie,
     body: 'Set up floors, capacities and time slots for every branch, and see availability in real time.',
   },
   {
     title: 'Menu & pricing',
     highlight: 'full control',
+    img: photos.curry,
     body: 'Update dishes, prices and availability whenever you like. Guests always see your real menu price.',
   },
   {
     title: 'Offers you control',
     highlight: 'your discounts',
+    img: photos.syrup,
     body: 'Create percentage, flat or BOGO offers with limits, valid days and funding split between you, Hungora or a bank.',
   },
   {
     title: 'Reviews',
     highlight: 'verified feedback',
+    img: photos.friends,
     body: 'Guests are asked to review after their meal, so you hear real feedback from verified diners.',
   },
   {
     title: 'Reports & settlements',
     highlight: 'transparent earnings',
+    img: photos.paying,
     body: 'Every completed visit becomes a locked invoice with a full discount and commission breakup.',
   },
 ]
 
 function OwnerPanel() {
   return (
-    <div id="features">
-      <Room shot="panel-top">
-        <span className="label">The owner panel</span>
-        <h2>
-          Everything your restaurant needs, <span className="soft">in one place.</span>
-        </h2>
-      </Room>
-      <Tour name="tool" items={features} start="right" />
-    </div>
+    <Sheet id="features" tint>
+      <Head label="The owner panel">
+        Everything your restaurant needs, <span className="soft">in one place.</span>
+      </Head>
+      <Rows items={features} />
+    </Sheet>
   )
 }
 
@@ -152,22 +145,20 @@ const lifecycle = [
 
 function Lifecycle() {
   return (
-    <Room id="how" side="right">
-      <span className="label">How a booking flows</span>
-      <h2>From tap to table, every step tracked.</h2>
-      <p className="lead">Each status change updates your dashboard and the guest's app at the same time.</p>
-      <ol className="rows biz-flow">
+    <Sheet id="how">
+      <Head label="How a booking flows" lead="Each status change updates your dashboard and the guest's app at the same time.">
+        From tap to table, every step tracked.
+      </Head>
+      <ol className="flow">
         {lifecycle.map(([title, body], i) => (
           <li key={title}>
-            <span className="step-no">{i + 1}</span>
-            <div>
-              <strong>{title}</strong>
-              <p>{body}</p>
-            </div>
+            <span className="step-no">{two(i + 1)}</span>
+            <strong>{title}</strong>
+            <p>{body}</p>
           </li>
         ))}
       </ol>
-    </Room>
+    </Sheet>
   )
 }
 
@@ -196,26 +187,38 @@ const payoutSteps = ['Pending', 'Processing', 'Generated', 'Paid']
 
 function Earnings() {
   return (
-    <Room id="earnings">
-      <span className="label">Beyond reservations</span>
-      <h2>Know exactly what you earn, on every bill.</h2>
-      <ul className="rows biz-earn">
-        {commissionPoints.map(({ title, body }) => (
-          <li key={title}>
-            <strong>{title}</strong>
-            <p>{body}</p>
-          </li>
-        ))}
-        <li>
-          <strong>Settlement cycle</strong>
-          <p className="biz-payout">{payoutSteps.join(' → ')}</p>
-          <p>
-            Daily, weekly, bi-weekly or monthly, whichever you choose. Payouts go straight to your bank account with a
-            transaction reference and a downloadable report.
-          </p>
-        </li>
-      </ul>
-    </Room>
+    <Sheet id="earnings" tint>
+      <div className="split">
+        <div className="row__photo split__photo">
+          <img src={photos.ribs} alt="Glazed ribs served on a board with potatoes and tomatoes" loading="lazy" decoding="async" width={1100} height={825} />
+          <Plate dish="idli" className="row__plate" />
+        </div>
+        <div>
+          <span className="label">Beyond reservations</span>
+          <h2>Know exactly what you earn, on every bill.</h2>
+          <ul className="rows biz-earn">
+            {commissionPoints.map(({ title, body }) => (
+              <li key={title}>
+                <strong>{title}</strong>
+                <p>{body}</p>
+              </li>
+            ))}
+            <li>
+              <strong>Settlement cycle</strong>
+              <ol className="payout">
+                {payoutSteps.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ol>
+              <p>
+                Daily, weekly, bi-weekly or monthly, whichever you choose. Payouts go straight to your bank account with
+                a transaction reference and a downloadable report.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </Sheet>
   )
 }
 
@@ -229,11 +232,10 @@ const reasons = [
 
 function Reasons() {
   return (
-    <Room shot="reasons" side="wide">
-      <span className="label">Why team up with Hungora</span>
-      <h2>Fill more tables without giving up control.</h2>
+    <Sheet>
+      <Head label="Why team up with Hungora">Fill more tables without giving up control.</Head>
       <Columns items={reasons} />
-    </Room>
+    </Sheet>
   )
 }
 
@@ -276,13 +278,13 @@ const faqs = [
 
 function Faq() {
   return (
-    <section className="card-section card-section--right" id="faqs">
-      <div className="paper">
-        <span className="label">FAQs</span>
-        <h2>Questions restaurant owners ask us.</h2>
-        <Accordion id="faq" items={faqs} />
+    <Sheet id="faqs" tint className="ask">
+      <div className="ask__head">
+        <Head label="FAQs">Questions restaurant owners ask us.</Head>
+        <Plate dish="curdrice" className="ask__plate" />
       </div>
-    </section>
+      <Accordion id="faq" items={faqs} />
+    </Sheet>
   )
 }
 

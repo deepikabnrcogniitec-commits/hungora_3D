@@ -76,23 +76,25 @@ export const velvetChair = model(() => {
   return b.build()
 })
 
-const roundTables = new Map<number, Part[]>()
-/** Marble pedestal table with a brass edge. */
-export function roundTable(radius: number): Part[] {
-  let parts = roundTables.get(radius)
+const roundTables = new Map<string, Part[]>()
+/** Marble or wood pedestal table with a brass edge. */
+export function roundTable(radius: number, surfaceOf: 'marble' | 'tablewood' = 'marble'): Part[] {
+  const key = radius + surfaceOf
+  let parts = roundTables.get(key)
   if (!parts) {
     const r = radius
+    const grain = surfaceOf === 'marble' ? 0.7 : 1.6
     const top = lathe([[0, 0.722], [r - 0.004, 0.722], [r - 0.004, 0.744], [r - 0.01, 0.75], [0, 0.75]], 72)
     const pos = top.attributes.position
     const uv = top.attributes.uv as THREE.BufferAttribute
-    for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) * 0.7 + 0.5, pos.getZ(i) * 0.7 + 0.5)
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) * grain + 0.5, pos.getZ(i) * (surfaceOf === 'marble' ? grain : 0.55) + 0.5)
     parts = new Builder()
-      .add('marble', top)
+      .add(surfaceOf, top)
       .add('brass', lathe([[r - 0.006, 0.72], [r + 0.003, 0.72], [r + 0.003, 0.746], [r - 0.006, 0.746]], 72))
       .add('bronze', lathe([[0, 0], [r * 0.52, 0], [r * 0.52, 0.012], [0.07, 0.026], [0.05, 0.05], [0.045, 0.7], [0.14, 0.722], [0, 0.722]], 48))
       .add('brass', lathe([[r * 0.52, 0], [r * 0.53, 0.002], [r * 0.53, 0.012], [r * 0.52, 0.013]], 48))
       .build()
-    roundTables.set(radius, parts)
+    roundTables.set(key, parts)
   }
   return parts
 }

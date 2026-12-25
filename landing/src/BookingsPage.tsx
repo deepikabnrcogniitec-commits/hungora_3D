@@ -4,7 +4,7 @@ import MyBookings from './components/MyBookings'
 import type { Shot } from './three/components/CameraRig'
 import './components/pages.css'
 
-const JourneyScene = lazy(() => import('./three/scenes/JourneyScene'))
+const TableScene = lazy(() => import('./three/scenes/TableScene'))
 
 // the reserved table, with its hourglass
 const reserved = { pos: [3.4, 1.12, 7.95], look: [3.62, 0.86, 6.95], fov: 34, shift: 0.24, phone: { fov: 46, lift: 0.27 } } satisfies Omit<Shot, 'at'>
@@ -15,7 +15,7 @@ const shots: Shot[] = [
 
 export default function BookingsPage() {
   return (
-    <Page stage={{ scene: JourneyScene, shots, poster: 'bookings' }}>
+    <Page stage={{ scene: TableScene, shots, poster: 'bookings' }}>
       <MyBookings />
     </Page>
   )

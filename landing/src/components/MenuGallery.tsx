@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import Room from './Room'
+import Sheet, { Head } from './Sheet'
 import { IconArrowRight } from './Icons'
 import './MenuGallery.css'
 
@@ -155,20 +155,16 @@ export default function MenuGallery() {
   useZoomMarquee(marqueeRef)
 
   return (
-    <Room id="menu" side="wide" className="menu">
-      <span className="label">On the pass</span>
-      <h2>
+    <Sheet id="menu" tint className="menu">
+      <Head label="On the pass" lead="A live crawl of what partner restaurants are plating right now — reserve any of them in the app.">
         Tonight, across <span className="soft">every kitchen.</span>
-      </h2>
-      <p className="lead">
-        A live crawl of what partner restaurants are plating right now — reserve any of them in the app.
-      </p>
+      </Head>
       <div className="menu__marquee" ref={marqueeRef}>
         <Track />
       </div>
       <a href="#download" className="link">
         See every menu in the app <IconArrowRight size={16} />
       </a>
-    </Room>
+    </Sheet>
   )
 }
