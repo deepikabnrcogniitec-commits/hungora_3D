@@ -1,42 +1,49 @@
 import Room from './Room'
-import Sheet, { Rows } from './Sheet'
+import Sheet, { Rows, type RowItem } from './Sheet'
 import { photos } from '../content/photos'
+import { IconAward } from './Icons'
 
-const steps = [
+const steps: RowItem[] = [
   {
     title: 'Discover restaurants',
     highlight: 'curated selection',
     img: photos.diningRoom,
+    app: 'home',
     body: 'Browse through a handpicked selection of top-tier restaurants, hidden gems, and local favorites.',
   },
   {
     title: 'Book your table',
     highlight: 'instant booking',
-    img: photos.plating,
+    img: photos.onPhone,
+    app: 'reserve',
     body: 'Secure your preferred table in a few taps — no calls, no waiting. Choose time, seats, and occasion.',
   },
   {
     title: 'Hold your spot',
     highlight: 'reserved for you',
-    img: photos.terrace,
+    img: photos.laidTable,
+    app: 'confirmed',
     body: 'Your table is held for you. Arrive on time and walk straight in — no queues, no hassle.',
   },
   {
     title: 'Enjoy your meal',
     highlight: 'unforgettable experience',
     img: photos.platters,
+    dish: 'thali',
     body: 'Step into an exceptional dining experience with your table ready and waiting.',
   },
   {
     title: 'Pay seamlessly',
     highlight: 'best price locked',
     img: photos.paying,
+    app: 'bill',
     body: 'Split bills, pay digitally, and unlock the best price with automatic discounts applied.',
   },
   {
     title: 'Earn rewards',
     highlight: 'exclusive benefits',
-    img: photos.syrup,
+    img: photos.gifts,
+    sign: IconAward,
     body: 'Collect points, unlock exclusive offers, and get rewarded for every reservation.',
   },
 ]

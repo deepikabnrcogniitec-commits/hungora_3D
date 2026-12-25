@@ -189,6 +189,7 @@
   margin-right: auto;
 }
 .nav__brand .mark {
+  flex: none;
   width: 32px;
 }
 .wordmark {
@@ -380,5 +381,17 @@
 @media (max-width: 760px) {
   .stage__load {
     bottom: 92px;
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1420px) {
+  .nav__inner {
+    gap: 20px;
+  }
+  .nav__links {
+    gap: 16px;
+  }
+  .nav .wordmark {
+    height: 34px;
   }
 }

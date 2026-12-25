@@ -68,7 +68,7 @@ export const walnut = once(() => {
   return paint(n, true, (i, u) => {
     const ring = 0.5 + 0.5 * Math.sin((u * 9 + bend[i] * 3.4) * Math.PI * 2)
     const t = clamp(ring * 0.45 + grain[i] * 0.7 - 0.1)
-    return mix([64, 36, 21], [132, 82, 48], t)
+    return mix([56, 41, 29], [124, 94, 66], t)
   })
 })
 
@@ -87,7 +87,7 @@ export const planks = once(() => {
     const g = grain[(i + slide * n) % (n * n)]
     const t = clamp(0.18 + shade * 0.42 + half + (g - 0.5) * 0.9)
     const joint = x < 0.02 || x > 0.98 || along % 0.5 < 0.0025 ? 0.35 : 1
-    const c = mix([62, 38, 24], [140, 94, 60], t)
+    const c = mix([56, 42, 31], [130, 100, 73], t)
     return [c[0] * joint, c[1] * joint, c[2] * joint]
   })
 })

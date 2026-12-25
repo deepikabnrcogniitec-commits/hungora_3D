@@ -31,11 +31,11 @@ const emissive = (colour: string, intensity: number) => std({ color: '#000', emi
 /** The shared material library. Every object in every scene draws from this one palette. */
 const makers = {
   marble: () => phys({ map: tex.marble(), roughness: 0.24, clearcoat: 0.5, clearcoatRoughness: 0.12 }),
-  tablewood: () => phys({ map: tex.walnut(), bumpMap: tex.walnut(), bumpScale: 0.5, color: '#f0d2a8', roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3 }),
-  walnut: () => std({ map: tex.walnut(), bumpMap: tex.walnut(), bumpScale: 0.6, roughness: 0.46 }),
+  tablewood: () => phys({ map: tex.walnut(), bumpMap: tex.walnut(), bumpScale: 0.5, color: '#d3d6c4', roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3 }),
+  walnut: () => std({ color: '#e2e2d4', map: tex.walnut(), bumpMap: tex.walnut(), bumpScale: 0.6, roughness: 0.46 }),
   darkwood: () => std({ map: tex.walnut(), color: '#8d776a', roughness: 0.6 }),
   stone: () => std({ map: repeat(tex.stone(), 4.5, 2), bumpMap: repeat(tex.stone(), 4.5, 2), bumpScale: 0.5, roughness: 0.32, metalness: 0.04 }),
-  hallfloor: () => std({ map: repeat(tex.planks(), 13, 5), roughness: 0.42, color: '#e6c9ab' }),
+  hallfloor: () => std({ map: repeat(tex.planks(), 13, 5), roughness: 0.42, color: '#d2cdbd' }),
   barmarble: () => phys({ map: repeat(tex.marble(), 9, 0.8), roughness: 0.24, clearcoat: 0.5, clearcoatRoughness: 0.12 }),
   planter: () => std({ color: '#7d6a58', bumpMap: tex.plaster(), bumpScale: 1.4, roughness: 0.82 }),
   plaster: () => std({ color: '#b98a5c', bumpMap: repeat(tex.plaster(), 3), bumpScale: 1.6, roughness: 0.93 }),

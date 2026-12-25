@@ -28,7 +28,7 @@ export default function AppDownload() {
       id = window.setInterval(() => {
         const i = APP_SCREENS.indexOf(appStore.get().screen)
         appStore.set({ screen: APP_SCREENS[(i + 1) % APP_SCREENS.length] })
-      }, 3600)
+      }, 6000)
     })
     if (box.current) watch.observe(box.current)
     return () => {
@@ -46,7 +46,7 @@ export default function AppDownload() {
         On iOS and Android. Scan the code or grab it from your store to start reserving, unlocking offers, and settling
         bills in seconds.
       </p>
-      <div ref={box}>
+      <div ref={box} className="screens-box">
         <div className="screens" role="group" aria-label="See the app">
           {APP_SCREENS.map((s) => (
             <button

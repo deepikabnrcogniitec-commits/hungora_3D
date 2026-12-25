@@ -6,6 +6,7 @@ import { Model } from './Batch'
 import { PHONE, phone, roundedRect } from '../models/objects'
 import { APP_SCREENS, appScreenSrc, appStore, type AppScreen } from '../appScreens'
 import { prefersReducedMotion } from '../core/quality'
+import { ScreenGlass } from './ScreenGlass'
 
 const dress = (t: THREE.Texture, sharp: number) => {
   t.colorSpace = THREE.SRGBColorSpace
@@ -88,6 +89,25 @@ export function PhoneModel({ screen }: { screen?: AppScreen }) {
     }
   }, [screen, first, material, sharp, slide])
 
+  // Up close, the browser draws the screen itself so that small text stays sharp.
+  const host = useThree((s) => s.gl.domElement.parentElement)
+  const body = useRef<THREE.Group>(null)
+  const sharpGlass = useRef<ScreenGlass | null>(null)
+  useEffect(() => {
+    if (!host || screen) return
+    const g = (sharpGlass.current = new ScreenGlass(host))
+    return () => {
+      g.dispose()
+      sharpGlass.current = null
+    }
+  }, [host, screen])
+  // after the camera rig has moved, before the frame is drawn
+  useFrame(({ camera, size }) => {
+    if (!body.current || !sharpGlass.current) return
+    camera.updateMatrixWorld()
+    sharpGlass.current.update(body.current, camera, size, appStore.get().screen)
+  })
+
   const time = useRef(0)
   useFrame((_, dt) => {
     if (slide.uSlide.value <= 0) return
@@ -104,7 +124,7 @@ export function PhoneModel({ screen }: { screen?: AppScreen }) {
   })
 
   return (
-    <group>
+    <group ref={body}>
       <Model parts={phone()} />
       <mesh geometry={glass} material={material} position-z={d / 2 + 0.00022} />
       <mesh geometry={island} position={[0, h / 2 - bezel - 0.0066, d / 2 + 0.00034]}>

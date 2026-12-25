@@ -1,5 +1,5 @@
 import Sheet, { Columns, Head, Plate, Rows } from './Sheet'
-import { IconCheck } from './Icons'
+import { IconCheck, IconScale } from './Icons'
 import { photos } from '../content/photos'
 import banner from '../assets/banner.png'
 
@@ -67,8 +67,8 @@ export default function About() {
         </Head>
         <Rows
           items={[
-            { label: 'For diners', title: 'Dining made transparent', img: photos.plating, alt: 'Diners enjoying meal', extra: <Points items={dinerBenefits} /> },
-            { label: 'For restaurant partners', title: 'Partnership, not commission', img: photos.chef, alt: 'A chef plating dishes under copper lamps', dish: 'grill', extra: <Points items={partnerBenefits} /> },
+            { label: 'For diners', title: 'Dining made transparent', img: photos.plating, alt: 'Diners enjoying meal', dish: 'paniyaram', extra: <Points items={dinerBenefits} /> },
+            { label: 'For restaurant partners', title: 'Partnership, not commission', img: photos.host, alt: 'A smiling chef in the dining room', sign: IconScale, extra: <Points items={partnerBenefits} /> },
           ]}
         />
       </Sheet>

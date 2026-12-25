@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import Accordion from './Accordion'
 import Room from './Room'
-import Sheet, { Columns, Head, Plate, Rows, two } from './Sheet'
+import Sheet, { Columns, Head, Plate, Rows, two, type RowItem } from './Sheet'
 import { photos } from '../content/photos'
-import { IconArrowRight, IconCheck } from './Icons'
+import { IconArrowRight, IconCalendar, IconCheck, IconReceipt, IconStar, IconTag, IconUsers } from './Icons'
 import './Business.css'
 
 /** Restaurant owners sign in to the owner panel, served by nginx at /owner/. */
@@ -83,41 +83,47 @@ function Pillars() {
 
 /* ---------------------------------------------------------------- the owner panel */
 
-const features = [
+const features: RowItem[] = [
   {
     title: 'Live bookings',
     highlight: 'real-time updates',
-    img: photos.host,
+    img: photos.counter,
+    sign: IconCalendar,
     body: 'Accept or decline requests, then mark guests seated and completed. Every step notifies the guest automatically.',
   },
   {
     title: 'Table management',
     highlight: 'floor control',
-    img: photos.brasserie,
+    img: photos.room,
+    sign: IconUsers,
     body: 'Set up floors, capacities and time slots for every branch, and see availability in real time.',
   },
   {
     title: 'Menu & pricing',
     highlight: 'full control',
     img: photos.curry,
+    dish: 'thali',
     body: 'Update dishes, prices and availability whenever you like. Guests always see your real menu price.',
   },
   {
     title: 'Offers you control',
     highlight: 'your discounts',
-    img: photos.syrup,
+    img: photos.offerBoard,
+    sign: IconTag,
     body: 'Create percentage, flat or BOGO offers with limits, valid days and funding split between you, Hungora or a bank.',
   },
   {
     title: 'Reviews',
     highlight: 'verified feedback',
     img: photos.friends,
+    sign: IconStar,
     body: 'Guests are asked to review after their meal, so you hear real feedback from verified diners.',
   },
   {
     title: 'Reports & settlements',
     highlight: 'transparent earnings',
-    img: photos.paying,
+    img: photos.receipt,
+    sign: IconReceipt,
     body: 'Every completed visit becomes a locked invoice with a full discount and commission breakup.',
   },
 ]

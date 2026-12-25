@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import PartnerForm from './PartnerForm'
 import Room from './Room'
-import Sheet, { Plate, Rows, two } from './Sheet'
+import Sheet, { Plate, Rows, two, type RowItem } from './Sheet'
 import { photos } from '../content/photos'
-import { IconArrowRight, IconCalendar } from './Icons'
+import { IconArrowRight, IconCalendar, IconReceipt, IconStar, IconTag, IconUsers } from './Icons'
 
 const steps = [
   ['Apply', 'Tell us about your restaurant — it takes a few minutes.'],
@@ -11,41 +11,47 @@ const steps = [
   ['Go live', 'Guests start booking. You watch it happen in real time.'],
 ]
 
-const tools = [
+const tools: RowItem[] = [
   {
     title: 'Live bookings',
     highlight: 'real-time updates',
-    img: photos.host,
+    img: photos.counter,
+    sign: IconCalendar,
     body: 'Accept or decline requests, then mark guests seated and completed. Every step notifies the guest automatically.',
   },
   {
     title: 'Table management',
     highlight: 'floor control',
-    img: photos.fromAbove,
+    img: photos.room,
+    sign: IconUsers,
     body: 'Set up floors, capacities and time slots for every branch, and see availability in real time.',
   },
   {
     title: 'Menu & pricing',
     highlight: 'full control',
     img: photos.spread,
+    dish: 'idli',
     body: 'Update dishes, prices and availability whenever you like. Guests always see your real menu price.',
   },
   {
     title: 'Offers you control',
     highlight: 'your discounts',
-    img: photos.samosa,
+    img: photos.offerBoard,
+    sign: IconTag,
     body: 'Create percentage, flat or BOGO offers with limits, valid days and funding split.',
   },
   {
     title: 'Reviews',
     highlight: 'verified feedback',
     img: photos.friends,
+    sign: IconStar,
     body: 'Guests are asked to review after their meal, so you hear real feedback from verified diners.',
   },
   {
     title: 'Reports & settlements',
     highlight: 'transparent earnings',
-    img: photos.chef,
+    img: photos.receipt,
+    sign: IconReceipt,
     body: 'Every completed visit becomes a locked invoice with a full discount and commission breakup.',
   },
 ]

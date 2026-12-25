@@ -33,7 +33,7 @@
   color: var(--paper-ink-2);
 }
 .dish__price {
-  color: var(--red);
+  color: var(--gold-ink);
   font-weight: 600;
 }
 @media (max-width: 760px) {

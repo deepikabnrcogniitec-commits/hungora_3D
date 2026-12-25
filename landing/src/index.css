@@ -1,6 +1,6 @@
 /* ============================================================
-   HUNGORA. Everything here comes from the logo: its navy, gold
-   and red, its rounded corners, and the spoon as the marker.
+   HUNGORA. Everything here comes from the logo: its navy and
+   gold (red stays in the logo itself), its rounded corners, and the spoon as the marker.
    Two surfaces. "Room": the 3D restaurant, with a few words set
    on it, kept for moments worth looking at. "Sheet": a bright
    page led by food photography, for everything worth reading.
@@ -15,7 +15,8 @@
   --navy: #0c2f4e;
   --gold: #f9a91b;
   --brass: #ffc25c;
-  --red: #cd302b;
+  /* gold, dark enough to read on white and cream */
+  --gold-ink: #9a5b00;
   --ivory: #fffaf2;
   --ivory-2: #ecdfd0;
   --line: rgba(255, 232, 204, 0.22);
@@ -155,6 +156,11 @@ p {
   line-height: 1.25;
   transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.2s var(--ease);
 }
+/* keeps short labels on one line when the menu is tight */
+.nav .btn,
+header .btn {
+  white-space: nowrap;
+}
 .btn:active {
   transform: scale(0.97);
 }
@@ -183,11 +189,11 @@ p {
   cursor: default;
 }
 .paper .btn-primary {
-  background: var(--red);
-  color: #fff;
+  background: var(--gold);
+  color: var(--navy);
 }
 .paper .btn-primary:hover {
-  background: #ab2320;
+  background: #ffbd45;
 }
 .paper .btn-ghost {
   border-color: var(--paper-line);
@@ -354,14 +360,14 @@ h2 .soft {
 }
 .paper .label,
 .paper .soft {
-  color: var(--red);
+  color: var(--gold-ink);
 }
 .paper .step-no,
 .paper .ticks svg {
   color: #d98200;
 }
 .paper .note {
-  color: var(--red);
+  color: var(--gold-ink);
 }
 .paper .rows,
 .paper .rows > *,
@@ -415,6 +421,9 @@ div:has(> .sheet:last-child) + .sheet {
 .rowset {
   display: grid;
   gap: clamp(72px, 7.5vw, 108px);
+}
+.row--app + .row--app {
+  margin-top: 48px;
 }
 .sheet__head + .rowset {
   margin-top: clamp(40px, 4.5vw, 64px);
@@ -610,8 +619,8 @@ div:has(> .sheet:last-child) + .sheet {
 .values__plate {
   position: absolute !important;
   right: clamp(-190px, -8vw, -60px);
-  top: -150px;
-  width: clamp(220px, 27vw, 400px);
+  top: clamp(-190px, -11vw, -120px);
+  width: clamp(210px, 21vw, 330px);
 }
 
 /* ---------- accordion on paper ---------- */
@@ -926,41 +935,147 @@ div:has(> .sheet:last-child) + .sheet {
   .footer__legal {
     padding-bottom: 110px;
   }
-  /* the phone stands above, its controls below, both on screen together */
+}
+
+/* Upright screens: the phone fills the view, its buttons sit right under it, and the words follow.
+   The camera frames it to match (downloadShot.phone in three/shots.ts). */
+@media (max-aspect-ratio: 85 / 100) {
   .download.room {
-    min-height: 118svh;
-    padding-top: 52svh;
+    align-items: flex-start;
+    min-height: 0;
+    padding-top: 73svh;
   }
   .download.room::before {
-    inset: 50svh 0 0;
-    -webkit-mask-image: linear-gradient(transparent, #000 16svh);
-    mask-image: linear-gradient(transparent, #000 16svh);
+    inset: 70svh 0 0;
+    background: rgba(27, 14, 6, 0.88);
+    -webkit-mask-image: linear-gradient(transparent, #000 9svh);
+    mask-image: linear-gradient(transparent, #000 9svh);
   }
-  .download .lead,
+  .download .room__col {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .download .screens-box {
+    order: -2;
+    margin-bottom: 34px;
+  }
+  .download .screens__flat {
+    order: -3;
+  }
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 6px;
+    margin-top: 0;
+  }
+  .screens button {
+    padding-inline: 4px;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+  .screens__say {
+    min-height: 0;
+    margin-top: 10px;
+  }
   .download__qr {
     display: none;
   }
-  .screens {
-    flex-wrap: nowrap;
-    margin: 18px calc(var(--pad) * -1) 0;
-    padding-inline: var(--pad);
-    overflow-x: auto;
-    scrollbar-width: none;
+}
+
+/* the phone's screen, laid over the 3D one by three/components/ScreenGlass.ts */
+.app-glass {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  border-radius: 14.5% / 6.5%;
+  background: #04101c;
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.app-glass.is-near {
+  opacity: 1;
+}
+.app-glass img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.app-glass img.is-on {
+  visibility: visible;
+}
+.app-glass::after {
+  content: '';
+  position: absolute;
+  left: 34.5%;
+  top: 2%;
+  width: 31%;
+  height: 4%;
+  border-radius: 99px;
+  background: #020304;
+}
+
+/* what sits on the corner of a photo when the point is not about food */
+.row__sign {
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 8.4vw, 116px);
+  aspect-ratio: 1;
+  border: 7px solid var(--paper);
+  border-radius: 32px;
+  background: var(--navy);
+  color: var(--gold);
+}
+.sheet--tint .row__sign {
+  border-color: var(--tint);
+}
+.row--flip .row__sign {
+  right: auto;
+  left: -40px;
+}
+.row__app {
+  position: absolute;
+  right: -72px;
+  bottom: -46px;
+  width: clamp(170px, 19vw, 262px);
+  height: auto;
+  border: 6px solid #0b1722;
+  border-radius: clamp(26px, 3vw, 40px);
+  box-shadow: 0 26px 50px -14px rgba(12, 47, 78, 0.5);
+}
+.row--flip .row__app {
+  right: auto;
+  left: -72px;
+}
+
+@media (max-width: 760px) {
+  .row .row__sign {
+    right: 16px;
+    bottom: -34px;
+    left: auto;
+    width: 78px;
+    border-radius: 24px;
   }
-  .screens button {
-    flex: none;
-    padding-inline: 14px;
-  }
-  .screens__say {
-    margin-top: 10px;
-  }
-  .download .actions {
-    margin-top: 8px;
-  }
-  .download .actions .btn {
-    width: 100%;
+  .row .row__app {
+    position: relative;
+    display: block;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: min(270px, 74vw);
+    margin: -110px auto 0;
   }
 }
+
 /* one weight only: never let the browser fake a bold display face */
 :root {
   font-synthesis: none;

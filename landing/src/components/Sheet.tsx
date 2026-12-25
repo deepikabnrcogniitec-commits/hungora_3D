@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useStaggerReveal } from '../hooks/useReveal'
 import { dishes, type DishName } from '../content/dishes'
 import { unsplash } from '../content/photos'
+import { appScreenSrc, type AppScreen } from '../three/appScreens'
 
 export const two = (n: number) => String(n).padStart(2, '0')
 
@@ -53,19 +54,26 @@ export function Plate({ dish, className = '' }: { dish: Round; className?: strin
   )
 }
 
-const served: Round[] = ['paniyaram', 'curdrice', 'thali', 'podi', 'idli', 'paneer', 'grill']
+type Icon = (p: { size?: number }) => ReactNode
 
-export type RowItem = { title: string; label?: string; highlight?: string; body?: string; img: string; alt?: string; extra?: ReactNode; dish?: Round | null; inset?: { src: string; alt: string }; chip?: ReactNode }
+/** What sits on the corner of the photo has to belong to the point: a dish, the app's own screen, or a plain sign. */
+export type RowItem = { title: string; label?: string; highlight?: string; body?: string; img: string; alt?: string; extra?: ReactNode; dish?: Round; app?: AppScreen; sign?: Icon; inset?: { src: string; alt: string }; chip?: ReactNode }
+
+function Corner({ item }: { item: RowItem }) {
+  if (item.inset) return <img className="row__inset" src={item.inset.src} alt={item.inset.alt} loading="lazy" decoding="async" width={210} height={210} />
+  if (item.app) return <img className="row__app" src={appScreenSrc(item.app)} alt="" loading="lazy" decoding="async" width={975} height={2110} />
+  if (item.sign) return <span className="row__sign" aria-hidden="true"><item.sign size={44} /></span>
+  return item.dish ? <Plate dish={item.dish} className="row__plate" /> : null
+}
 
 function Row({ item, i, numbered, flip }: { item: RowItem; i: number; numbered: boolean; flip: boolean }) {
   const ref = useStaggerReveal<HTMLDivElement>({ stagger: 0.12 })
-  const dish = item.dish === undefined ? served[i % served.length] : item.dish
   return (
-    <article className={`row ${flip ? 'row--flip' : ''}`} ref={ref}>
+    <article className={`row ${flip ? 'row--flip' : ''} ${item.app ? 'row--app' : ''}`} ref={ref}>
       <div className="row__photo">
         <img src={item.img} alt={item.alt ?? item.title} loading="lazy" decoding="async" width={1100} height={825} />
         {item.chip && <span className="row__chip">{item.chip}</span>}
-        {item.inset ? <img className="row__inset" src={item.inset.src} alt={item.inset.alt} loading="lazy" decoding="async" width={210} height={210} /> : dish && <Plate dish={dish} className="row__plate" />}
+        <Corner item={item} />
       </div>
       <div className="row__words">
         {numbered && <span className="step-no">{two(i + 1)}</span>}
@@ -79,7 +87,7 @@ function Row({ item, i, numbered, flip }: { item: RowItem; i: number; numbered: 
   )
 }
 
-/** Steps or features explained one at a time: a large photograph, a plate of food and a few clear words. */
+/** Steps or features explained one at a time: a large photograph, something that shows the point, and a few clear words. */
 export function Rows({ items, numbered = true, start = 0 }: { items: RowItem[]; numbered?: boolean; start?: number }) {
   return (
     <div className="rowset">

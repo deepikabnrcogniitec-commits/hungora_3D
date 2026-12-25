@@ -7,7 +7,6 @@ const at = (id: string) => unsplash(`photo-${id}`, 1100, 825, 'entropy')
 /** Food and dining photographs that lead the reading sections. */
 export const photos = {
   plating: at('1414235077428-338989a2e8c0'),
-  chef: at('1577219491135-ce391730fb2c'),
   flames: at('1600565193348-f74bd3c7ccdf'),
   host: at('1581299894007-aaa50297cf16'),
   diningRoom: at('1517248135467-4c7edcad34c4'),
@@ -26,5 +25,14 @@ export const photos = {
   samosa: at('1601050690597-df0568f70950'),
   steak: at('1600891964092-4316c288032e'),
   ribs: at('1544025162-d76694265947'),
+  // the business side: each one shows the point it stands beside
+  receipt: at('1556740749-887f6717d7e4'),
+  counter: at('1556742393-d75f468bfcb0'),
+  phonePay: at('1556742031-c6961e8560b0'),
+  onPhone: at('1512428559087-560fa5ceab42'),
+  gifts: at('1607344645866-009c320b63e0'),
+  laidTable: at('1544148103-0773bf10d330'),
+  offerBoard: at('1559925393-8be0ec4767c8'),
+  room: at('1564758866811-4780aa0a1f49'),
   paying: at('1556742049-0cfed4f6a45d'),
 }
